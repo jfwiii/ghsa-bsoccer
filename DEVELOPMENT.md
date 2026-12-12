@@ -60,6 +60,16 @@ Steps 2–7 require comparing subsets of tied teams iteratively, which is a non-
 ### 2. Bracket ingest hard-codes the 2025-2026 bracket paths
 **Detail:** `BRACKET_PATHS` in the bracket ingest module needs the season derived from `archive.season_label()` before next spring.
 
+### 3. Playoff qualifiers: private schools in public-class regions
+**Detail:** Region places count private schools, but in classes where privates play in the Private bracket the 5th–7th-place public school can qualify (2025-26: Stephens County 5th in 8-AA, Cook 6th in 3-AA, Dade County 6th in 7-A DI). Which classes send privates to the Private bracket differs (AAAA privates such as Blessed Trinity and Marist played in the AAAA bracket), and A DII takes 3 per region but some 4th places got in. Seeds/qualifiers should follow GHSA's rules per class; until then the Brackets tab shows region·place only for places 1–4.
+**Files:** region seeding in `scripts/run_full_pipeline.py`; `public/index.html` `seedLabel()`.
+
+### 4. Alignment scraper still mis-parses Class A headings
+**Detail:** `pipeline/regions.py` repairs the scraped map after the fact. The proper fix is in the alignment scraper's heading parser (it only knows the AAAAAA…AA heading format). Check again when the 2026-28 alignment (7A) is published, since `repair_region_map` relies on the current heading text.
+
+### 5. Unresolved playoff names
+**Detail:** Tallulah Falls, Fugees Academy and Manchester (9 of 877 historical playoff games) aren't in the 2025-26 team list; add them to `pipeline/name_overrides.json` if they turn up under other names.
+
 ---
 
 ## Known Issues / Bugs
