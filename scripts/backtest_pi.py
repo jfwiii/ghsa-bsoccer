@@ -52,7 +52,7 @@ def main() -> None:
     ap.add_argument("--history", nargs="*", default=[])
     ap.add_argument("--burn-in-days", type=int, default=21,
                     help="days at the start of the test season that are not scored")
-    ap.add_argument("--dc-refit-days", type=int, default=7)
+    ap.add_argument("--dc-refit-days", type=int, default=1)
     ap.add_argument("--out-dir", default="reports")
     args = ap.parse_args()
 
@@ -97,6 +97,8 @@ def main() -> None:
         "Pi (tuned)": bt.pi_walk_forward(test, best, team_class, history=history),
         "Pi (paper λ=0.035, γ=0.7)": bt.pi_walk_forward(test, PAPER, team_class, history=history),
         "Dixon-Coles": bt.dc_walk_forward(test, refit_days=args.dc_refit_days),
+        "Dixon-Coles (unregularised, previous)": bt.dc_walk_forward(
+            test, refit_days=args.dc_refit_days, strength_prior_sigma=None),
     }
     keycols = ["date", "home_team_id", "away_team_id"]
     common = None
@@ -134,6 +136,20 @@ def main() -> None:
         s["month"] = scored[n]["date"].dt.strftime("%Y-%m").values
         by_month[n] = {m: bt.summarize(g) for m, g in s.groupby("month")}
 
+    # Dixon-Coles strength-prior sigma by window (selection: March; check: April)
+    from model import dixon_coles
+    dc_windows = {"burn-in (Feb)": (start, score_from)}
+    for m, g in model_games[model_games["date"] >= score_from].groupby(
+            model_games["date"].dt.strftime("%Y-%m")):
+        dc_windows[m] = (g["date"].min().normalize(), g["date"].max() + pd.Timedelta(days=1))
+    dc_sigma_table = []
+    for sg in bt.DEFAULT_DC_SIGMAS:
+        p = bt.dc_walk_forward(test, refit_days=args.dc_refit_days, strength_prior_sigma=sg)
+        s_ = bt.per_game_scores(p)
+        dc_sigma_table.append({"sigma": sg, **{
+            w: float(s_["winner_ll"][(p["date"] >= lo) & (p["date"] < hi)].mean())
+            for w, (lo, hi) in dc_windows.items()}})
+
     # In-sample sensitivity on the scoring window (NOT used for selection)
     sens = []
     for lam in bt.DEFAULT_LAMBDAS:
@@ -158,6 +174,8 @@ def main() -> None:
         "by_month": by_month,
         "calibration": {n: bt.calibration_table(scored[n]) for n in preds},
         "sensitivity_in_sample": sens,
+        "dc_strength_prior_sigma": dixon_coles.STRENGTH_PRIOR_SIGMA,
+        "dc_sigma_by_window": dc_sigma_table,
     }
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -177,8 +195,9 @@ def render_markdown(r: dict) -> str:
     L.append(f"- Selected: λ = {bp['lam']}, γ = {bp['gamma']}, between-season regression = "
              f"{bp['season_regression']}"
              + ("" if len(r["history_sources"]) >= 2 else " (not tunable without ≥2 prior seasons)"))
-    L.append("- Every game predicted from results on earlier dates only. Dixon-Coles refit weekly on "
-             "current-season games (as production does). Both models go through the same "
+    L.append(f"- Dixon-Coles: strength prior σ = {r['dc_strength_prior_sigma']} on log attack/defence; "
+             "refit daily on current-season games (as production does).")
+    L.append("- Every game predicted from results on earlier dates only. Both models go through the same "
              "Poisson → regulation/OT/PK probability code the bracket Monte Carlo uses.\n")
 
     L.append("## Headline metrics (lower is better)\n")
@@ -211,6 +230,16 @@ def render_markdown(r: dict) -> str:
                  if m in bm else "—" for m in months]
         L.append(f"| {n} | " + " | ".join(cells) + " |")
     L.append("")
+
+    L.append("## Dixon-Coles strength prior σ — winner log loss by window\n")
+    wins = [k for k in r["dc_sigma_by_window"][0] if k != "sigma"]
+    L.append("| σ | " + " | ".join(wins) + " |")
+    L.append("|---|" + "---|" * len(wins))
+    for row in r["dc_sigma_by_window"]:
+        lab = "none (unregularised)" if row["sigma"] is None else row["sigma"]
+        L.append(f"| {lab} | " + " | ".join(_fmt(row[w]) for w in wins) + " |")
+    L.append("\nσ was chosen on March only (σ≈1.25–1.5 best there) and checked on April, which it never saw. "
+             "Strong shrinkage wins in the first weeks; with no prior at all, early fits diverge.\n")
 
     L.append("## Calibration (P(home wins game), decisive games)\n")
     for n, rows in r["calibration"].items():

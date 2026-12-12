@@ -162,10 +162,19 @@ def pi_walk_forward(test_games: pd.DataFrame,
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 
 
+_UNSET = object()
+
+
 def dc_walk_forward(test_games: pd.DataFrame,
-                    refit_days: int = 7,
-                    min_train_games: int = 50) -> pd.DataFrame:
-    """Predict each game with a Dixon-Coles fit on earlier current-season games."""
+                    refit_days: int = 1,
+                    min_train_games: int = 50,
+                    strength_prior_sigma=_UNSET) -> pd.DataFrame:
+    """Predict each game with a Dixon-Coles fit on earlier current-season games.
+
+    strength_prior_sigma: passed to dixon_coles.fit (None = unregularised);
+    omitted → the module default.
+    """
+    fit_kw = {} if strength_prior_sigma is _UNSET else {"strength_prior_sigma": strength_prior_sigma}
     df = pi_ratings._model_games(test_games)
     frames: list[pd.DataFrame] = []
     dc_result: Optional[dict] = None
@@ -176,7 +185,7 @@ def dc_walk_forward(test_games: pd.DataFrame,
             if len(train) >= min_train_games:
                 log.info("DC refit as of %s on %d games", d.date(), len(train))
                 m = massey.fit(train, None)
-                dc_result = dixon_coles.fit(train, m)
+                dc_result = dixon_coles.fit(train, m, **fit_kw)
                 last_fit = d
         if dc_result is None:
             continue
@@ -295,3 +304,21 @@ def grid_search(tune_seasons: list[pd.DataFrame],
                          lam, gam, r, ll.mean(), len(ll))
     results.sort(key=lambda g: g.winner_log_loss)
     return results
+
+
+DEFAULT_DC_SIGMAS = (0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, None)
+
+
+def dc_sigma_search(games: pd.DataFrame,
+                    score_window: tuple[pd.Timestamp, pd.Timestamp],
+                    sigmas=DEFAULT_DC_SIGMAS, refit_days: int = 1) -> list[dict]:
+    """Winner log loss of walk-forward Dixon-Coles per strength-prior sigma."""
+    lo, hi = score_window
+    out = []
+    for sg in sigmas:
+        pred = dc_walk_forward(games, refit_days=refit_days, strength_prior_sigma=sg)
+        pred = pred[(pred["date"] >= lo) & (pred["date"] < hi)]
+        ll = per_game_scores(pred)["winner_ll"].dropna()
+        out.append({"sigma": sg, "winner_log_loss": float(ll.mean()), "n": int(len(ll))})
+        log.info("DC sigma=%s -> winner LL %.4f (n=%d)", sg, ll.mean(), len(ll))
+    return sorted(out, key=lambda r: r["winner_log_loss"])

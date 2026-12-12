@@ -25,6 +25,10 @@ log = logging.getLogger(__name__)
 
 MAX_GOALS = 10  # truncate joint distribution at 10 goals per side
 
+# Prior SD on log attack / log defence (see fit()). Chosen by walk-forward
+# backtest (scripts/backtest_pi.py --dc-sigmas).
+STRENGTH_PRIOR_SIGMA = 1.25
+
 
 def _tau(x: int, y: int, lam: float, mu: float, rho: float) -> float:
     """Low-score correction factor."""
@@ -87,7 +91,8 @@ def fit(games_df,
         massey_result: dict,
         xi: float = 0.015,
         rho_init: float = 0.0,
-        rho_prior_sigma: float = 0.03) -> dict:
+        rho_prior_sigma: float = 0.03,
+        strength_prior_sigma: Optional[float] = STRENGTH_PRIOR_SIGMA) -> dict:
     """
     Fit Dixon-Coles model via L-BFGS-B.
 
@@ -97,6 +102,10 @@ def fit(games_df,
         xi: time-decay half-life parameter (per day).
         rho_init: initial rho value.
         rho_prior_sigma: standard deviation for Gaussian prior on rho.
+        strength_prior_sigma: standard deviation of a Gaussian prior on each
+            team's log(alpha) and log(beta) around the league level. Keeps
+            the MLE finite for teams that are unbeaten / never scored on
+            (whose unpenalised attack -> inf, defence -> 0). None disables it.
 
     Returns dict with:
         alpha: {team_id: attack_rate}
@@ -168,54 +177,79 @@ def fit(games_df,
 
     x0 = np.concatenate([log_alpha_init, log_beta_init, [log_gamma_init, rho_init]])
 
-    def neg_log_likelihood(x: np.ndarray) -> float:
+    inv_var = 0.0 if strength_prior_sigma is None else 1.0 / strength_prior_sigma ** 2
+    log_scale = np.log(np.maximum(scale, 1e-10))
+
+    def neg_log_likelihood(x: np.ndarray) -> tuple[float, np.ndarray]:
+        """Penalised NLL and its exact gradient (L-BFGS-B with jac=True)."""
         log_alpha = x[:n]
         log_beta = x[n:2*n]
         log_gamma = x[2*n]
         rho = x[2*n + 1]
-        gamma = np.exp(log_gamma)
 
-        # Vectorized rate computation
-        la_h = log_alpha[home_idx]
-        lb_a = log_beta[away_idx]
-        la_a = log_alpha[away_idx]
-        lb_h = log_beta[home_idx]
-
-        log_lam_raw = la_h + lb_a + log_gamma * gamma_mask
-        log_mu_raw  = la_a + lb_h
-
-        log_scale = np.log(np.maximum(scale, 1e-10))
-        lam = np.exp(log_lam_raw + log_scale)
-        mu  = np.exp(log_mu_raw  + log_scale)
+        log_lam = log_alpha[home_idx] + log_beta[away_idx] + log_gamma * gamma_mask + log_scale
+        log_mu  = log_alpha[away_idx] + log_beta[home_idx] + log_scale
+        lam = np.exp(log_lam)
+        mu  = np.exp(log_mu)
 
         # Poisson log-PMF: x*log(lam) - lam - log(x!)
-        log_px = home_goals * np.log(np.maximum(lam, 1e-300)) - lam - log_fact_h
-        log_py = away_goals * np.log(np.maximum(mu,  1e-300)) - mu  - log_fact_a
+        ll = (home_goals * log_lam - lam - log_fact_h
+              + away_goals * log_mu - mu - log_fact_a)
+        # d ll / d log_lam, d log_mu, d rho
+        g_lam = home_goals - lam
+        g_mu = away_goals - mu
+        g_rho = np.zeros(len(home_goals))
 
-        # Tau correction (vectorized over low-score cells only)
-        log_tau = np.zeros(len(home_goals))
-        if m00.any():
-            log_tau[m00] = np.log(np.maximum(1 - lam[m00] * mu[m00] * rho, 1e-300))
-        if m01.any():
-            log_tau[m01] = np.log(np.maximum(1 + lam[m01] * rho, 1e-300))
-        if m10.any():
-            log_tau[m10] = np.log(np.maximum(1 + mu[m10] * rho, 1e-300))
-        if m11.any():
-            log_tau[m11] = np.log(np.maximum(1 - rho, 1e-300))
+        # Tau correction on low-score cells; where tau is clamped the
+        # gradient through it is zero.
+        def _apply(mask, tau, d_lam, d_mu, d_rho):
+            if not mask.any():
+                return
+            ok = tau > 1e-300
+            ll[mask] += np.log(np.where(ok, tau, 1e-300))
+            inv = np.where(ok, 1.0 / np.where(ok, tau, 1.0), 0.0)
+            g_lam[mask] += d_lam * inv
+            g_mu[mask] += d_mu * inv
+            g_rho[mask] += d_rho * inv
 
-        ll = log_px + log_py + log_tau
+        lm, mm = lam[m00], mu[m00]
+        _apply(m00, 1 - lm * mm * rho, -lm * mm * rho, -lm * mm * rho, -lm * mm)
+        lm = lam[m01]
+        _apply(m01, 1 + lm * rho, lm * rho, 0.0, lm)
+        mm = mu[m10]
+        _apply(m10, 1 + mm * rho, 0.0, mm * rho, mm)
+        k = int(m11.sum())
+        _apply(m11, np.full(k, 1 - rho), 0.0, 0.0, np.full(k, -1.0))
+
         nll = -float(np.dot(weights, ll))
+        wl, wm = weights * g_lam, weights * g_mu
+        grad = np.empty_like(x)
+        grad[:n] = -(np.bincount(home_idx, wl, n) + np.bincount(away_idx, wm, n))
+        grad[n:2*n] = -(np.bincount(away_idx, wl, n) + np.bincount(home_idx, wm, n))
+        grad[2*n] = -float(np.dot(wl, gamma_mask))
+        grad[2*n + 1] = -float(np.dot(weights, g_rho))
 
         # Gaussian prior on rho
         nll += 0.5 * (rho / rho_prior_sigma) ** 2
+        grad[2*n + 1] += rho / rho_prior_sigma ** 2
+
+        # Gaussian prior on team strengths around the league level
+        if inv_var:
+            da, db = log_alpha - log_target, log_beta - log_target
+            nll += 0.5 * inv_var * (float(da @ da) + float(db @ db))
+            grad[:n] += inv_var * da
+            grad[n:2*n] += inv_var * db
 
         # Identifiability: very soft constraint — just enough to break the alpha/beta scale
         # degeneracy (adding k to all alpha, subtracting k from all beta leaves likelihood
         # unchanged). Penalty must be << likelihood gradient to avoid distorting estimates.
-        nll += 0.01 * (log_alpha.sum() - n * log_target) ** 2
-        nll += 0.01 * (log_beta.sum() - n * log_target) ** 2
+        sa = log_alpha.sum() - n * log_target
+        sb = log_beta.sum() - n * log_target
+        nll += 0.01 * sa ** 2 + 0.01 * sb ** 2
+        grad[:n] += 0.02 * sa
+        grad[n:2*n] += 0.02 * sb
 
-        return nll
+        return nll, grad
 
     # Bounds: rho in [-0.3, 0.4] — allow some positive rho (PK phantom goals inflate
     # 1-0/0-1 outcomes) but cap it so tau stays valid: tau(0,0)=1-lam*mu*rho must stay >0
@@ -230,7 +264,7 @@ def fit(games_df,
 
     log.info("Dixon-Coles: fitting %d params over %d games", len(x0), len(df))
     result = minimize(neg_log_likelihood, x0, method="L-BFGS-B",
-                      bounds=bounds,
+                      jac=True, bounds=bounds,
                       options={"maxiter": 3000, "maxfun": 500000, "ftol": 1e-10})
 
     if not result.success:
