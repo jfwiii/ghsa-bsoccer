@@ -180,3 +180,21 @@ def test_fit_stays_finite_for_unbeaten_shutout_team():
     assert res["beta"][99] > 0.01
     pm = predict_matchup(99, 1, False, res)
     assert 0.5 < pm["p_home_win"] < 0.999
+
+
+def test_prior_center_pulls_early_fit_toward_preseason():
+    from model import dixon_coles
+    games = _synthetic_games(seed=3, n_teams=10, n_games=12)   # very few games
+    ids = sorted(set(games.home_team_id) | set(games.away_team_id))
+    flat = dixon_coles.fit(games, {"ratings": {}})
+    gap = lambda r: r["rating"][ids[0]] / r["rating"][ids[1]]  # noqa: E731
+    assert gap(flat) > 1                       # the few games favour ids[0]
+    # preseason says the opposite: ids[0] weak, ids[1] strong
+    pre = {"alpha": {t: 1.3 for t in ids}, "beta": {t: 1.3 for t in ids}}
+    pre["alpha"][ids[0]], pre["beta"][ids[0]] = 0.6, 3.0
+    pre["alpha"][ids[1]], pre["beta"][ids[1]] = 3.0, 0.6
+    cen = dixon_coles.fit(games, {"ratings": {}}, prior_center=pre, prior_center_sigma=0.3)
+    assert gap(cen) < 1                        # the preseason prior wins early on
+    # with no centre for these teams the fit is unchanged
+    same = dixon_coles.fit(games, {"ratings": {}}, prior_center={"alpha": {}, "beta": {}})
+    assert abs(gap(same) - gap(flat)) < 1e-9

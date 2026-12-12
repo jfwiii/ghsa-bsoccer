@@ -45,3 +45,22 @@ def test_resolve_whole_names_only():
     out = regions.resolve_region_alignments(RAW, teams)
     # "Savannah" (A DII) no longer lands on Savannah Arts Academy
     assert out == {1: "7-AA", 2: "8-AA", 3: "8-AA", 4: "1-A DI", 6: "8-A DI"}
+
+
+PAGE = """<html><h1 class="title">2026-2027 Region Alignments</h1>
+<div><p><strong>AAAAAAA (52)</strong></p><p><strong>1-AAAAAAA (5)</strong></p>
+<p>Camden County</p><p>Lowndes</p>
+<p><strong>A (71)</strong></p><p><strong>1-A (15)</strong></p>
+<p>Baker County **</p><p>Pelham</p><p><strong>8-A (9)</strong></p><p>Towns County NR</p>
+<p>457 Schools</p><p>** - Schools Not Playing Varsity Football (42)</p></div></html>"""
+
+
+def test_parse_alignment_page():
+    assert regions.parse_alignment_page(PAGE) == {
+        "Camden County": ("1-AAAAAAA", "AAAAAAA"),
+        "Lowndes": ("1-AAAAAAA", "AAAAAAA"),
+        "Baker County": ("1-A", "A"),
+        "Pelham": ("1-A", "A"),
+        "Towns County": ("8-A", "A"),
+    }
+    assert regions.parse_alignment_page("<html>nothing</html>") == {}

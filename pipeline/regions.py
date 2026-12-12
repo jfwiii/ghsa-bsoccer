@@ -96,3 +96,64 @@ def save_region_map(region_map: dict, season_dir: Path) -> Path:
     path = season_dir / "region_alignments.json"
     path.write_text(json.dumps(region_map, indent=1))
     return path
+
+
+# ---------------------------------------------------------------------------
+# GHSA's own alignment page (/<season>-region-alignments), 2026-27 on
+# ---------------------------------------------------------------------------
+
+_PAGE_REGION = re.compile(r"^(\d+)-(A+)\s*\(\d+\)$")
+_PAGE_CLASS = re.compile(r"^(A+)\s*\(\d+\)$")
+_PAGE_END = re.compile(r"^\d+ Schools$")
+
+
+def parse_alignment_page(page_html: str) -> dict[str, tuple[str, str]]:
+    """
+    {school: (region_label, class)} from GHSA's region-alignment page, in page
+    order, e.g. "Camden County": ("1-AAAAAAA", "AAAAAAA"), "Pelham": ("1-A", "A").
+    The "**" (no varsity football) and "NR" markers are dropped. These are the
+    football regions; Class A soccer is an area sport and may differ.
+    """
+    import html as html_mod
+    body = re.sub(r"<script.*?</script>|<style.*?</style>", "", page_html, flags=re.S)
+    lines = [re.sub(r"\s+", " ", html_mod.unescape(x)).strip()
+             for x in re.sub(r"<[^>]+>", "\n", body).split("\n")]
+    lines = [x for x in lines if x]
+    try:
+        start = next(i for i, x in enumerate(lines) if re.search(r"Region Alignments$", x)
+                     and i + 1 < len(lines) and _PAGE_CLASS.match(lines[i + 1]))
+    except StopIteration:
+        return {}
+    out: dict[str, tuple[str, str]] = {}
+    current: Optional[tuple[str, str]] = None
+    for x in lines[start + 1:]:
+        if _PAGE_END.match(x):
+            break
+        m = _PAGE_REGION.match(x)
+        if m:
+            current = (f"{m.group(1)}-{m.group(2)}", m.group(2))
+            continue
+        if _PAGE_CLASS.match(x):
+            current = None
+            continue
+        if current is not None:
+            name = re.sub(r"\s+(\*\*|NR)$", "", x).strip()
+            out[name] = current
+    return out
+
+
+def fetch_alignment_page(label: str, session=None) -> Optional[dict[str, tuple[str, str]]]:
+    """GHSA's alignment for a season ('2026-27'), or None if not published."""
+    import requests
+    from pipeline.playoff_history import BASE_URL, USER_AGENT, season_long
+    session = session or requests.Session()
+    session.headers.setdefault("User-Agent", USER_AGENT)
+    url = f"{BASE_URL}/{season_long(label)}-region-alignments"
+    try:
+        page = session.get(url, timeout=30)
+        page.raise_for_status()
+    except requests.RequestException as e:
+        log.info("alignment page %s unavailable: %s", url, e)
+        return None
+    parsed = parse_alignment_page(page.text)
+    return parsed or None

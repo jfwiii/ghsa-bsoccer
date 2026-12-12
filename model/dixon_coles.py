@@ -92,7 +92,9 @@ def fit(games_df,
         xi: float = 0.015,
         rho_init: float = 0.0,
         rho_prior_sigma: float = 0.03,
-        strength_prior_sigma: Optional[float] = STRENGTH_PRIOR_SIGMA) -> dict:
+        strength_prior_sigma: Optional[float] = STRENGTH_PRIOR_SIGMA,
+        prior_center: Optional[dict] = None,
+        prior_center_sigma: Optional[float] = None) -> dict:
     """
     Fit Dixon-Coles model via L-BFGS-B.
 
@@ -106,6 +108,14 @@ def fit(games_df,
             team's log(alpha) and log(beta) around the league level. Keeps
             the MLE finite for teams that are unbeaten / never scored on
             (whose unpenalised attack -> inf, defence -> 0). None disables it.
+        prior_center: optional preseason model ({"alpha": {id: a}, "beta":
+            {id: b}}, e.g. model.preseason.regress()). Teams in it get their
+            strength prior centred on their preseason attack/defence (shifted
+            to this season's scoring level) instead of the league average, so
+            early-season fits start from last season. The prior's weight is
+            fixed, so its pull fades naturally as a team's games accumulate.
+        prior_center_sigma: prior sd for those teams (default
+            strength_prior_sigma).
 
     Returns dict with:
         alpha: {team_id: attack_rate}
@@ -178,6 +188,26 @@ def fit(games_df,
     x0 = np.concatenate([log_alpha_init, log_beta_init, [log_gamma_init, rho_init]])
 
     inv_var = 0.0 if strength_prior_sigma is None else 1.0 / strength_prior_sigma ** 2
+    # Per-team prior centre and precision.
+    center_a = np.full(n, log_target)
+    center_b = np.full(n, log_target)
+    prec = np.full(n, inv_var)
+    if prior_center:
+        pa = {int(t): np.log(v) for t, v in prior_center.get("alpha", {}).items()}
+        pb = {int(t): np.log(v) for t, v in prior_center.get("beta", {}).items()}
+        known = [i for i, t in enumerate(all_ids) if t in pa and t in pb]
+        if known:
+            # re-level to this season's scoring: preseason means sit at log_target
+            off_a = log_target - np.mean([pa[all_ids[i]] for i in known])
+            off_b = log_target - np.mean([pb[all_ids[i]] for i in known])
+            sig = prior_center_sigma or strength_prior_sigma or 1.0
+            for i in known:
+                center_a[i] = pa[all_ids[i]] + off_a
+                center_b[i] = pb[all_ids[i]] + off_b
+                prec[i] = 1.0 / sig ** 2
+            log_alpha_init[known] = center_a[known]
+            log_beta_init[known] = center_b[known]
+            x0 = np.concatenate([log_alpha_init, log_beta_init, [log_gamma_init, rho_init]])
     log_scale = np.log(np.maximum(scale, 1e-10))
 
     def neg_log_likelihood(x: np.ndarray) -> tuple[float, np.ndarray]:
@@ -234,11 +264,11 @@ def fit(games_df,
         grad[2*n + 1] += rho / rho_prior_sigma ** 2
 
         # Gaussian prior on team strengths around the league level
-        if inv_var:
-            da, db = log_alpha - log_target, log_beta - log_target
-            nll += 0.5 * inv_var * (float(da @ da) + float(db @ db))
-            grad[:n] += inv_var * da
-            grad[n:2*n] += inv_var * db
+        if prec.any():
+            da, db = log_alpha - center_a, log_beta - center_b
+            nll += 0.5 * (float(prec @ (da * da)) + float(prec @ (db * db)))
+            grad[:n] += prec * da
+            grad[n:2*n] += prec * db
 
         # Identifiability: very soft constraint — just enough to break the alpha/beta scale
         # degeneracy (adding k to all alpha, subtracting k from all beta leaves likelihood

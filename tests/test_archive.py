@@ -62,3 +62,12 @@ def test_load_season_ratings_skips_playoff_rows(tmp_path):
     p.write_text(json.dumps(data))
     _, games, _, _ = archive.load_season_ratings(p)
     assert len(games) == 2          # playoff rows come from playoff_games.csv instead
+
+
+def test_soccer_index_guard():
+    import scripts.run_full_pipeline as r
+    bball = "<h2>2026-2027 GHSA Boys Basketball Schedule</h2>"
+    assert r.soccer_index_status("2026-27", bball) == (False, "2026-2027 GHSA Boys Basketball Schedule")
+    assert r.soccer_index_status("2026-27", "<h2>2026-2027 GHSA Boys Soccer Schedule</h2>")[0]
+    assert not r.soccer_index_status("2026-27", "<h2>2025-2026 GHSA Boys Soccer Schedule</h2>")[0]
+    assert not r.soccer_index_status("2026-27", "nothing here")[0]

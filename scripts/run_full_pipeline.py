@@ -391,6 +391,31 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
             log.error("Bracket simulation failed: %s", e)
 
 
+def soccer_index_status(label: str, page_text: str | None = None) -> tuple[bool, str]:
+    """
+    Is GHSA's boys-soccer rankings page showing this season's boys soccer?
+
+    Out of season the boys-soccer URL redirects to the general rankings page,
+    which shows whatever sport is current (boys basketball in December), so a
+    scrape would silently rate the wrong sport. Returns (ok, heading seen).
+    """
+    import re as _re
+    import requests
+    import pipeline.scrape_ghsa as sg
+    if page_text is None:
+        try:
+            resp = requests.get(sg.INDEX_URL, timeout=30,
+                                headers={"User-Agent": playoff_history.USER_AGENT})
+            resp.raise_for_status()
+            page_text = resp.text
+        except requests.RequestException as e:
+            return False, f"fetch failed: {e}"
+    heads = _re.findall(r"\d{4}-\d{4} GHSA [A-Za-z' ]+", page_text)
+    season = playoff_history.season_long(label)
+    ok = any(h.startswith(season) and "Boys Soccer" in h for h in heads)
+    return ok, (heads[0].strip() if heads else "no season heading")
+
+
 def ingest_season_brackets(teams_df: pd.DataFrame) -> list[dict] | None:
     """
     This season's brackets with any results. The classes and bracket URLs come
@@ -475,6 +500,14 @@ def main():
     import pipeline.scrape_ghsa as scrape_ghsa_module
     scrape_ghsa_module.SEASON_YEAR = archive_module.season_end_year()
 
+    if not mini:
+        ok, seen = soccer_index_status(archive_module.season_label())
+        if not ok:
+            log.warning("GHSA's boys-soccer rankings page isn't showing %s boys soccer yet "
+                        "(it shows: %s). Nothing scraped; the site is left as it is.",
+                        archive_module.season_label(), seen)
+            return
+
     # -----------------------------------------------------------------------
     # M1: GHSA scrape
     # -----------------------------------------------------------------------
@@ -484,7 +517,11 @@ def main():
 
     log.info("=== M1b: Region alignments ===")
     try:
-        region_map = scrape_region_alignments()
+        # GHSA's own alignment page for the season (2026-27 on); the older
+        # alignment scraper, whose Class A headings need repair, as fallback.
+        region_map = regions_module.fetch_alignment_page(archive_module.season_label())
+        if region_map is None:
+            region_map = scrape_region_alignments()
         if not mini:
             regions_module.save_region_map(
                 region_map, archive_module.SEASONS_DIR / archive_module.season_label())
