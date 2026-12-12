@@ -45,14 +45,14 @@
 **Backtest:** `python scripts/backtest_pi.py [--history <older seasons, oldest first>]` → `reports/pi_backtest.md`. Walk-forward on last season vs weekly-refit Dixon-Coles; grid-searches λ/γ (and regression when ≥2 prior seasons are given).
 **Status of evidence:** with 3 playoff-only prior seasons (631 games) as warm-up, Pi still trails Dixon-Coles by 0.174 ± 0.021 winner log loss on 2025-26 (playoffs included); warm-up improves Pi only slightly (0.615 → 0.608). Playoff games are all within one class, so the warm-up says little about cross-class strength. ghsa.net keeps no boys-soccer archive: out of season every boys-soccer URL, including team pages, redirects to the hub. MaxPreps returns 403 to automated requests (team schedule pages, robots.txt) and the Wayback Machine is unreachable through the sandbox proxy. Full prior regular seasons will accumulate in `seasons/` from 2026-27 on.
 
-### 3. Playoff qualifiers: private schools in public-class regions
-**Detail:** Region places count private schools, but in classes where privates play in the Private bracket the 5th–7th-place public school can qualify (2025-26: Stephens County 5th in 8-AA, Cook 6th in 3-AA, Dade County 6th in 7-A DI). Which classes send privates to the Private bracket differs (AAAA privates such as Blessed Trinity and Marist played in the AAAA bracket), and A DII takes 3 per region but some 4th places got in. Seeds/qualifiers should follow GHSA's rules per class; until then the Brackets tab shows region·place only for places 1–4.
+### 1. Playoff qualifiers: private schools in public-class regions
+**Detail:** Region places count private schools, but in classes where privates play in the Private bracket the 5th–7th-place public school can qualify (2025-26: Stephens County 5th in 8-AA, Cook 6th in 3-AA, Dade County 6th in 7-A DI). Which classes send privates to the Private bracket differs (AAAA privates such as Blessed Trinity and Marist played in the AAAA bracket), and A DII takes 3 per region but some 4th places got in. Seeds/qualifiers should follow GHSA's rules per class; until then the Brackets tab shows region·place only for places 1–4. **Moot from 2026-27:** only region champions qualify automatically, everyone else by PSR (see below); keep for re-modelling 2025-26 only.
 **Files:** region seeding in `scripts/run_full_pipeline.py`; `public/index.html` `seedLabel()`.
 
-### 4. Alignment scraper still mis-parses Class A headings
+### 2. Alignment scraper still mis-parses Class A headings
 **Detail:** `pipeline/regions.py` repairs the scraped map after the fact. The proper fix is in the alignment scraper's heading parser (it only knows the AAAAAA…AA heading format). Check again when the 2026-28 alignment (7A) is published, since `repair_region_map` relies on the current heading text.
 
-### 5. Unresolved playoff names
+### 3. Unresolved playoff names
 **Detail:** Tallulah Falls, Fugees Academy and Manchester (9 of 877 historical playoff games) aren't in the 2025-26 team list; add them to `pipeline/name_overrides.json` if they turn up under other names.
 
 ---
@@ -63,21 +63,26 @@ _(No open bugs.)_
 
 ---
 
-## Future Season (2026–2027 school year)
+## 2026–27 Season Plan
 
-### 7A Classification and New Region Alignments
-**Detail:** GHSA is adding a 7A (AAAAAAA) classification and reshuffling all regions for 2026–2028. New alignments are published at the [GHSA reclassification PDF](https://www.ghsa.net/sites/default/files/documents/reclassification/GHSA_Proposed_Region_Alignment_for_2026-2028_11-10-2025.pdf).  
-**Impact:** Region alignment scraper URL, class normalization map, bracket structure, and all display labels will need updating. The PDF should be reviewed before the 2026–2027 season to confirm final assignments.
+Season dates (GHSA 2026-27 calendar): practice Jan 25, first games Feb 8, 18-game limit, PSR minimum 14 games, region/area winners by Apr 15, Rd 1 Apr 20-23, Rd 2 Apr 27-30, QF May 3-4, SF May 6-7, finals May 11-14.
 
-### Prior-Season Ratings as Bayesian Prior
-**Detail:** Early in the 2026–2027 season, Dixon-Coles will have few games to fit on. Using the 2025–2026 final ratings as an informative prior (e.g., shrinking new α/β estimates toward last year's values, weighted by a prior strength that decays as new games accumulate) would produce more stable early-season ratings.  
-**Files:** `model/dixon_coles.py` — model fitting; `public/ratings.json` from the prior season would need to be stored and loaded.
+### What GHSA has published (checked Dec 12, 2026)
+- **Classes:** 7A (AAAAAAA) through 2A in regions; **Class A is one class (no DI/DII) and an "Area" sport in soccer**; Private. GHSA's team list already reports 2026-27 classes (418 teams). 380 of the 391 teams rated in 2025-26 keep their team id; 38 are new (mostly small Class A schools), 11 are gone. 140 teams moved up a class.
+- **Alignments:** `/2026-2027-region-alignments` lists every class and region ("1-AAAAAAA (5)", …, "1-A (15)"), schools marked `**` (no varsity football) or `NR`. These are the football regions; the constitution says Class A soccer plays in Areas, which may be grouped differently — confirm before trusting Class A groupings. Our alignment scraper still reads the 2024-26 page.
+- **Playoff format (Constitution, Soccer + Appendix PSR):** each region/area champion qualifies and hosts a first-round game; all other qualifiers come from PSR ranking. Region champions are seeded first in PSR order; the rest fill seeds by PSR. PSR = 0.35·WP + 0.35·OWP + 0.30·OOWP (non-GHSA wins count 0.9, capped at 20% of contests; OWP excludes games against the team; tiebreak h2h → WP → OWP → OOWP → coin toss). All 8 boys brackets (7A … A, Private) are 32 teams and already exist (empty).
+- **Region tiebreakers** are unchanged (see `pipeline/tiebreak.py`).
+- **Schedules:** none posted yet (a 2026-27 scrape finds 0 games); schools enter them in GHSA's MIS, probably in late January. MaxPreps has schedules but returns 403. In 2025-26 every region was a single round robin, so region matchups (not dates) are known from the alignment alone.
 
-### Playoff Probability Tab (New Format)
-**Detail:** Starting 2026–2027, only region champions are guaranteed a state playoff seed; remaining spots are filled by PSR ranking across non-champions. A new "Playoff Probability" tab should simulate the remaining regular season to estimate each team's probability of: (a) winning their region, (b) qualifying via PSR wild card, (c) reaching each playoff round.  
-**Requirements:**
-- Full remaining-schedule data (scrape future game dates and opponents)
-- Simulate remaining games using current DC ratings to get a distribution of final region standings and PSR ranks
-- Integrate with existing bracket simulation for playoff-round probabilities
-- Display as a sortable table: team, P(region champ), P(PSR qualifier), P(make playoffs), P(each round)  
-**Files:** New module `model/playoff_prob.py`; new tab in `public/index.html`; new output file `public/playoff_odds.json`.
+### Build order
+1. **2026-27 alignment parser** — read `/<season>-region-alignments` directly (`pipeline/regions.py`); fall back to the scraper.
+2. **Preseason ratings** — 2025-26 final Dixon-Coles strengths (playoffs included) carried over by team id and regressed toward the team's new class mean (start: keep 65% of the gap; can't be calibrated from one season, so check against February results and retune). New programs start in the lower part of their class. Publish as `public/preseason.json`.
+3. **Prior-centred in-season fit** — Dixon-Coles' strength prior centred on each team's preseason values instead of the league mean, so early-season fits don't start from scratch; the prior's pull fades as a team's games accumulate.
+4. **Preseason region title odds** — simulate each region's round robin from the preseason ratings with the GHSA tiebreakers: P(region champion) = P(automatic bid + home playoff game), plus P(each place).
+5. **Site** — seven classes, 2026-27 label, preseason view (rankings with 2025-26 finish and class-move badges; region odds), and a season switcher that keeps 2025-26 viewable from `seasons/`.
+
+### Later (once schedules are posted, Feb–Mar)
+- **Manual schedules** — `seasons/<season>/schedules_manual.csv` (date, home, away, neutral) for schedules gathered outside GHSA (e.g. Heritage's), used until GHSA's appear.
+- **Own PSR table** — compute PSR from results; projected final PSR and the at-large cut line ("bubble").
+- **Playoff odds tab** (`model/playoff_prob.py`, `public/playoff_odds.json`) — simulate the remaining schedule: P(region champ), P(PSR at-large), P(make field), P(each round) with PSR seeding.
+- **Team panel** — win probability for each upcoming game, projected record; weekly "games that matter" (largest swing in region-title odds).
