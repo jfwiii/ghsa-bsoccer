@@ -1,0 +1,235 @@
+season,bracket,round_index,rounds_total,date,date_approximate,home_team_id,away_team_id,home_name_raw,away_name_raw,home_match,away_match,home_goals,away_goals,home_goals_regulation,away_goals_regulation,home_pk,away_pk,went_to_shootout,neutral_site,is_non_ghsa,is_playoff,duration_used_min
+2024-25,AAAAAA,0,5,2025-04-21,True,133,60.0,Dacula,Douglas Co,exact:100,exact:100,6,0,6,0,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,225,514.0,Richmond Hill,N Paulding,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,10,1.0,Meadowcreek,N Atlanta,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,370,403.0,Grayson,Hillgrove,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,392,48.0,Mill Creek,E Coweta,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,66,16.0,Etowah,Colquitt Co,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,82,390.0,Norcross,Alpharetta,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,63,90.0,Pebblebrook,S Gwinnett,exact:100,exact:100,4,3,3,3,4.0,3.0,True,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,59,9.0,Campbell,"Heritage,Con",exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,574,208.0,Lambert,N Gwinnett,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,68,17.0,Marietta,Lowndes,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,682,116.0,Discovery,Carrollton,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,54,577.0,Harrison,Archer,exact:100,exact:100,4,2,4,2,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,7,241.0,Duluth,S Forsyth,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,76,36.0,Walton,Camden Co,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAAAA,0,5,2025-04-21,True,308,360.0,Collins Hill,Chapel Hill,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2024-25,AAAAAA,1,5,2025-04-24,True,133,225.0,Dacula,Richmond Hill,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAAAA,1,5,2025-04-24,True,370,10.0,Grayson,Meadowcreek,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2024-25,AAAAAA,1,5,2025-04-24,True,392,66.0,Mill Creek,Etowah,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2024-25,AAAAAA,1,5,2025-04-24,True,63,82.0,Pebblebrook,Norcross,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,AAAAAA,1,5,2025-04-24,True,59,574.0,Campbell,Lambert,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAAAA,1,5,2025-04-24,True,682,68.0,Discovery,Marietta,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAAAA,1,5,2025-04-24,True,7,54.0,Duluth,Harrison,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2024-25,AAAAAA,1,5,2025-04-24,True,308,76.0,Collins Hill,Walton,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,AAAAAA,2,5,2025-04-28,True,370,133.0,Grayson,Dacula,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAAAA,2,5,2025-04-28,True,392,63.0,Mill Creek,Pebblebrook,exact:100,exact:100,2,1,1,1,5.0,4.0,True,True,False,True,80
+2024-25,AAAAAA,2,5,2025-04-28,True,59,682.0,Campbell,Discovery,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2024-25,AAAAAA,2,5,2025-04-28,True,7,308.0,Duluth,Collins Hill,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,AAAAAA,3,5,2025-05-02,True,370,392.0,Grayson,Mill Creek,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2024-25,AAAAAA,3,5,2025-05-02,True,59,7.0,Campbell,Duluth,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,AAAAAA,4,5,2025-05-09,True,59,370.0,Campbell,Grayson,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,86,167.0,Clarke Cent,Houston Co,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,371,314.0,Kennesaw Mtn,Greenbrier,exact:100,exact:100,4,2,4,2,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,70,65.0,Sprayberry,Chattahoochee,exact:100,exact:100,4,2,4,2,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,280,44.0,Woodward Acad,Morrow,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,169,184.0,Jackson Co,Lee Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,231,21.0,Rome,Evans,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,568,75.0,Johns Creek,Sequoyah,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,49,296.0,McIntosh,"Lakeside,Dkb",exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,291,391.0,Chamblee,Dutchtown,exact:100,exact:100,6,2,6,2,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,570,69.0,River Ridge,Roswell,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,29,58.0,Glynn Acad,Alexander,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,605,187.0,Veterans,Loganville,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,137,319.0,Decatur,Northgate,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,73,229.0,Milton,Riverwood,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,179,404.0,"Lakeside,Evans",S Paulding,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,AAAAA,0,5,2025-04-21,True,8,15.0,Habersham Cent,Coffee,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2024-25,AAAAA,1,5,2025-04-24,True,86,371.0,Clarke Cent,Kennesaw Mtn,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAAA,1,5,2025-04-24,True,70,280.0,Sprayberry,Woodward Acad,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2024-25,AAAAA,1,5,2025-04-24,True,231,169.0,Rome,Jackson Co,exact:100,exact:100,3,2,2,2,6.0,5.0,True,True,False,True,80
+2024-25,AAAAA,1,5,2025-04-24,True,568,49.0,Johns Creek,McIntosh,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAAA,1,5,2025-04-24,True,570,291.0,River Ridge,Chamblee,exact:100,exact:100,7,0,7,0,,,False,True,False,True,70
+2024-25,AAAAA,1,5,2025-04-24,True,605,29.0,Veterans,Glynn Acad,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAAA,1,5,2025-04-24,True,73,137.0,Milton,Decatur,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,AAAAA,1,5,2025-04-24,True,8,179.0,Habersham Cent,"Lakeside,Evans",exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,AAAAA,2,5,2025-04-28,True,70,86.0,Sprayberry,Clarke Cent,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2024-25,AAAAA,2,5,2025-04-28,True,568,231.0,Johns Creek,Rome,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAAA,2,5,2025-04-28,True,570,605.0,River Ridge,Veterans,exact:100,exact:100,6,1,6,1,,,False,True,False,True,80
+2024-25,AAAAA,2,5,2025-04-28,True,73,8.0,Milton,Habersham Cent,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,AAAAA,3,5,2025-05-02,True,70,568.0,Sprayberry,Johns Creek,exact:100,exact:100,6,2,6,2,,,False,True,False,True,80
+2024-25,AAAAA,3,5,2025-05-02,True,570,73.0,River Ridge,Milton,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAAA,4,5,2025-05-09,True,570,70.0,River Ridge,Sprayberry,exact:100,exact:100,3,2,2,2,3.0,1.0,True,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,581,375.0,Walnut Grove,Union Grove,exact:100,exact:100,5,4,4,4,5.0,4.0,True,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,295,217.0,Druid Hills,Perry,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,369,52.0,Blessed Tr,Cass,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,285,161.0,Midtown,Harris Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,393,246.0,N Oconee,Stockbridge,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,193,264.0,Marist,Ware Co,exact:100,exact:100,9,0,9,0,,,False,True,False,True,60
+2024-25,AAAA,0,5,2025-04-21,True,321,548.0,Centennial,Allatoona,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,355,40.0,Starrs Mill,Forest Park,exact:100,exact:100,3,1,2,1,4.0,2.0,True,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,286,383.0,"Jackson,Atl","Northside,Col",exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,272,243.0,Westminster,SE Whitfield,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,292,268.0,Clarkston,Wayne Co,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,702,142.0,E Forsyth,Eagles Landing,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,329,41.0,Pace Acad,Griffin,exact:100,exact:100,9,0,9,0,,,False,True,False,True,60
+2024-25,AAAA,0,5,2025-04-21,True,134,381.0,Dalton,Kell,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,232,27.0,St. Pius X,Benedictine,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2024-25,AAAA,0,5,2025-04-21,True,315,165.0,Eastside,McDonough,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2024-25,AAAA,1,5,2025-04-24,True,295,581.0,Druid Hills,Walnut Grove,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2024-25,AAAA,1,5,2025-04-24,True,369,285.0,Blessed Tr,Midtown,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,AAAA,1,5,2025-04-24,True,193,393.0,Marist,N Oconee,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2024-25,AAAA,1,5,2025-04-24,True,321,355.0,Centennial,Starrs Mill,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,AAAA,1,5,2025-04-24,True,272,286.0,Westminster,"Jackson,Atl",exact:100,exact:100,6,0,6,0,,,False,True,False,True,80
+2024-25,AAAA,1,5,2025-04-24,True,702,292.0,E Forsyth,Clarkston,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAA,1,5,2025-04-24,True,134,329.0,Dalton,Pace Acad,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,AAAA,1,5,2025-04-24,True,232,315.0,St. Pius X,Eastside,exact:100,exact:100,6,1,6,1,,,False,True,False,True,80
+2024-25,AAAA,2,5,2025-04-28,True,369,295.0,Blessed Tr,Druid Hills,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAA,2,5,2025-04-28,True,193,321.0,Marist,Centennial,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAA,2,5,2025-04-28,True,272,702.0,Westminster,E Forsyth,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAA,2,5,2025-04-28,True,134,232.0,Dalton,St. Pius X,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAAA,3,5,2025-05-02,True,193,369.0,Marist,Blessed Tr,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAAA,3,5,2025-05-02,True,272,134.0,Westminster,Dalton,exact:100,exact:100,3,2,2,2,5.0,4.0,True,True,False,True,80
+2024-25,AAAA,4,5,2025-05-09,True,272,193.0,Westminster,Marist,exact:100,exact:100,1,0,0,0,3.0,2.0,True,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,389,140.0,Whitewater,Dougherty,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,152,112.0,Gilmer,Cairo,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,31,4.0,Jenkins,Stone Mountain,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,211,234.0,NW Whitfield,Sandy Creek,override:100,exact:100,8,2,8,2,,,False,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,242,46.0,SE Bulloch,Riverdale,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,171,160.0,Jefferson,Harlem,exact:100,exact:100,8,0,8,0,,,False,True,False,True,65
+2024-25,AAA,0,5,2025-04-21,True,37,45.0,"Johnson,Sav","Mt Zion,Jones",exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,611,136.0,Islands,Dawson Co,exact:100,exact:100,8,0,8,0,,,False,True,False,True,65
+2024-25,AAA,0,5,2025-04-21,True,212,386.0,Oconee Co,Luella,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2024-25,AAA,0,5,2025-04-21,True,12,214.0,LaGrange,Peach Co,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,194,549.0,Mary Persons,"Heritage,Cat",exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,269,14.0,W Hall,Bainbridge,exact:100,exact:100,6,4,6,4,,,False,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,113,336.0,Calhoun,Long Co,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,173,30.0,"Johnson,Gain",Groves,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,378,270.0,Chestatee,W Laurens,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2024-25,AAA,0,5,2025-04-21,True,224,144.0,Richmond Acad,E Hall,exact:100,exact:100,5,2,5,2,,,False,True,False,True,80
+2024-25,AAA,1,5,2025-04-24,True,152,389.0,Gilmer,Whitewater,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAA,1,5,2025-04-24,True,211,31.0,NW Whitfield,Jenkins,override:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,AAA,1,5,2025-04-24,True,171,242.0,Jefferson,SE Bulloch,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2024-25,AAA,1,5,2025-04-24,True,611,37.0,Islands,"Johnson,Sav",exact:100,exact:100,9,0,9,0,,,False,True,False,True,60
+2024-25,AAA,1,5,2025-04-24,True,212,12.0,Oconee Co,LaGrange,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAA,1,5,2025-04-24,True,194,269.0,Mary Persons,W Hall,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2024-25,AAA,1,5,2025-04-24,True,173,113.0,"Johnson,Gain",Calhoun,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AAA,1,5,2025-04-24,True,378,224.0,Chestatee,Richmond Acad,exact:100,exact:100,2,1,1,1,5.0,4.0,True,True,False,True,80
+2024-25,AAA,2,5,2025-04-28,True,211,152.0,NW Whitfield,Gilmer,override:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,AAA,2,5,2025-04-28,True,171,611.0,Jefferson,Islands,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAA,2,5,2025-04-28,True,212,194.0,Oconee Co,Mary Persons,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2024-25,AAA,2,5,2025-04-28,True,173,378.0,"Johnson,Gain",Chestatee,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,AAA,3,5,2025-05-02,True,211,171.0,NW Whitfield,Jefferson,override:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AAA,3,5,2025-05-02,True,173,212.0,"Johnson,Gain",Oconee Co,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,AAA,4,5,2025-05-09,True,173,211.0,"Johnson,Gain",NW Whitfield,exact:100,override:100,1,0,1,0,,,False,True,False,True,80
+2024-25,AA,0,5,2025-04-21,True,204,513.0,Morgan Co,E Jackson,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,AA,0,5,2025-04-21,True,168,219.0,Jackson,Pike Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AA,0,5,2025-04-21,True,239,353.0,Shaw,"Johnson,Aug",exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2024-25,AA,0,5,2025-04-21,True,227,580.0,Ringgold,N Murray,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AA,0,5,2025-04-21,True,625,284.0,Coahulla Cr,S Atlanta,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2024-25,AA,0,5,2025-04-21,True,92,233.0,Sumter County,Salem,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2024-25,AA,0,5,2025-04-21,True,399,255.0,Sonoraville,Thomson,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2024-25,AA,0,5,2025-04-21,True,126,635.0,Columbus,KIPP,exact:100,prefix:95,11,0,11,0,,,False,True,False,True,50
+2024-25,AA,0,5,2025-04-21,True,669,154.0,Drew Charter,Glenn Hills,prefix:95,exact:100,9,0,9,0,,,False,True,False,True,60
+2024-25,AA,0,5,2025-04-21,True,93,358.0,Appling Co,Savannah Arts,exact:100,prefix:95,3,1,3,1,,,False,True,False,True,80
+2024-25,AA,0,5,2025-04-21,True,206,149.0,Murray Co,Franklin Co,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,AA,0,5,2025-04-21,True,175,176.0,Jordan,Josey,exact:100,exact:100,8,0,8,0,,,False,True,False,True,65
+2024-25,AA,0,5,2025-04-21,True,132,2.0,Crisp Co,Redan,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2024-25,AA,0,5,2025-04-21,True,317,162.0,Callaway,Hart Co,exact:100,exact:100,2,1,1,1,5.0,3.0,True,True,False,True,80
+2024-25,AA,0,5,2025-04-21,True,218,261.0,Pierce Co,Union Co,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2024-25,AA,0,5,2025-04-21,True,248,287.0,Tattnall Co,Therrell,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2024-25,AA,1,5,2025-04-24,True,168,204.0,Jackson,Morgan Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AA,1,5,2025-04-24,True,239,227.0,Shaw,Ringgold,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,AA,1,5,2025-04-24,True,625,92.0,Coahulla Cr,Sumter County,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2024-25,AA,1,5,2025-04-24,True,126,399.0,Columbus,Sonoraville,exact:100,exact:100,5,2,5,2,,,False,True,False,True,80
+2024-25,AA,1,5,2025-04-24,True,669,93.0,Drew Charter,Appling Co,prefix:95,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,AA,1,5,2025-04-24,True,206,175.0,Murray Co,Jordan,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,AA,1,5,2025-04-24,True,132,317.0,Crisp Co,Callaway,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,AA,1,5,2025-04-24,True,248,218.0,Tattnall Co,Pierce Co,exact:100,exact:100,4,2,4,2,,,False,True,False,True,80
+2024-25,AA,2,5,2025-04-28,True,239,168.0,Shaw,Jackson,exact:100,exact:100,5,2,5,2,,,False,True,False,True,80
+2024-25,AA,2,5,2025-04-28,True,669,206.0,Drew Charter,Murray Co,prefix:95,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,AA,2,5,2025-04-28,True,248,132.0,Tattnall Co,Crisp Co,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,AA,3,5,2025-05-02,True,239,625.0,Shaw,Coahulla Cr,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,AA,3,5,2025-05-02,True,669,248.0,Drew Charter,Tattnall Co,prefix:95,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,AA,4,5,2025-05-09,True,669,239.0,Drew Charter,Shaw,prefix:95,exact:100,5,1,5,1,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,199,654.0,Model,Woodville-Tomp,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,221,262.0,Putnam Co,Vidalia,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,222,298.0,Rabun Co,Towers,exact:100,exact:100,6,2,6,2,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,251,203.0,Temple,Jasper County,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,181,141.0,Lamar Co,Dublin,exact:100,exact:100,6,0,6,0,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,256,311.0,Toombs Co,Jefferson Co,exact:100,exact:100,10,1,10,1,,,False,True,False,True,60
+2024-25,A DI,0,5,2025-04-21,True,148,145.0,Fitzgerald,E Laurens,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,95,102.0,Armuchee,Bleckley Co,exact:100,exact:100,12,2,12,2,,,False,True,False,True,50
+2024-25,A DI,0,5,2025-04-21,True,170,98.0,Jeff Davis,Bacon Co,exact:100,exact:100,7,2,7,2,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,247,101.0,Swainsboro,Berrien,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,129,53.0,Coosa,Gordon Cent,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,254,240.0,Thomasville,Social Circle,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,105,146.0,Bremen,Elbert Co,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,703,138.0,Dalton Academy,Dodge Co,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,300,701.0,Fannin Co,Barrow,exact:100,exact:100,4,2,4,2,,,False,True,False,True,80
+2024-25,A DI,0,5,2025-04-21,True,680,281.0,ACE Char,Worth County,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2024-25,A DI,1,5,2025-04-24,True,199,221.0,Model,Putnam Co,exact:100,exact:100,8,0,8,0,,,False,True,False,True,65
+2024-25,A DI,1,5,2025-04-24,True,222,251.0,Rabun Co,Temple,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,A DI,1,5,2025-04-24,True,256,181.0,Toombs Co,Lamar Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,A DI,1,5,2025-04-24,True,95,148.0,Armuchee,Fitzgerald,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2024-25,A DI,1,5,2025-04-24,True,170,247.0,Jeff Davis,Swainsboro,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,A DI,1,5,2025-04-24,True,254,129.0,Thomasville,Coosa,exact:100,exact:100,5,2,5,2,,,False,True,False,True,80
+2024-25,A DI,1,5,2025-04-24,True,703,105.0,Dalton Academy,Bremen,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,A DI,1,5,2025-04-24,True,300,680.0,Fannin Co,ACE Char,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2024-25,A DI,2,5,2025-04-28,True,199,222.0,Model,Rabun Co,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2024-25,A DI,2,5,2025-04-28,True,95,256.0,Armuchee,Toombs Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,A DI,2,5,2025-04-28,True,254,170.0,Thomasville,Jeff Davis,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,A DI,2,5,2025-04-28,True,300,703.0,Fannin Co,Dalton Academy,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,A DI,3,5,2025-05-02,True,95,199.0,Armuchee,Model,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,A DI,3,5,2025-05-02,True,254,300.0,Thomasville,Fannin Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,A DI,4,5,2025-05-09,True,95,254.0,Armuchee,Thomasville,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2024-25,A DII,0,5,2025-04-21,True,202,190.0,Montgomery Co,Macon Co,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,A DII,0,5,2025-04-21,True,681,186.0,Atlanta Class,Lincoln Co,exact:100,exact:100,5,3,5,3,,,False,True,False,True,80
+2024-25,A DII,0,5,2025-04-21,True,396,275.0,Chatt Co,Wheeler County,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2024-25,A DII,0,5,2025-04-21,True,257,627.0,Towns Co,Elite Sch Acad,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2024-25,A DII,0,5,2025-04-21,True,139,130.0,Dooly Co,Crawford Co,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2024-25,A DII,0,5,2025-04-21,True,124,347.0,Claxton,Echols Co,exact:100,exact:100,7,2,7,2,,,False,True,False,True,80
+2024-25,A DII,0,5,2025-04-21,True,151,,GA Military,Manchester,prefix:95,unresolved:83,10,0,10,0,,,False,True,False,True,50
+2024-25,A DII,0,5,2025-04-21,True,106,220.0,Brooks Co,Portal,exact:100,exact:100,6,0,6,0,,,False,True,False,True,80
+2024-25,A DII,1,5,2025-04-24,True,97,107.0,Atkinson Co,Bryan Co,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2024-25,A DII,1,5,2025-04-24,True,681,202.0,Atlanta Class,Montgomery Co,exact:100,exact:100,8,1,8,1,,,False,True,False,True,70
+2024-25,A DII,1,5,2025-04-24,True,257,396.0,Towns Co,Chatt Co,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,A DII,1,5,2025-04-24,True,196,302.0,Metter,Irwin Co,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2024-25,A DII,1,5,2025-04-24,True,678,205.0,Lk Oconee Acad,"Mt Zion,Carr",exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2024-25,A DII,1,5,2025-04-24,True,151,106.0,GA Military,Brooks Co,prefix:95,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,A DII,1,5,2025-04-24,True,259,267.0,Trion,Wash-Wilkes,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2024-25,A DII,2,5,2025-04-28,True,97,681.0,Atkinson Co,Atlanta Class,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,A DII,2,5,2025-04-28,True,196,257.0,Metter,Towns Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,A DII,2,5,2025-04-28,True,678,139.0,Lk Oconee Acad,Dooly Co,exact:100,exact:100,8,1,8,1,,,False,True,False,True,70
+2024-25,A DII,2,5,2025-04-28,True,259,151.0,Trion,GA Military,exact:100,prefix:95,4,2,4,2,,,False,True,False,True,80
+2024-25,A DII,3,5,2025-05-02,True,97,196.0,Atkinson Co,Metter,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,A DII,3,5,2025-05-02,True,678,259.0,Lk Oconee Acad,Trion,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2024-25,A DII,4,5,2025-05-09,True,678,97.0,Lk Oconee Acad,Atkinson Co,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,Private,0,5,2025-04-21,True,333,337.0,Paideia,Walker,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,Private,0,5,2025-04-21,True,354,334.0,Wesleyan,Mt Paran Chr,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,Private,0,5,2025-04-21,True,94,344.0,Aquinas,Galloway,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,Private,0,5,2025-04-21,True,235,357.0,Savannah Chr,St. Francis,exact:100,exact:100,8,0,8,0,,,False,True,False,True,65
+2024-25,Private,0,5,2025-04-21,True,646,135.0,Mt Vernon,Darlington,exact:100,exact:100,9,0,9,0,,,False,True,False,True,60
+2024-25,Private,0,5,2025-04-21,True,182,96.0,Landmark Chr,Athens Acad,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,Private,0,5,2025-04-21,True,115,406.0,Calvary Day,Fellowship Chr,prefix:95,exact:100,5,4,5,4,,,False,True,False,True,80
+2024-25,Private,0,5,2025-04-21,True,342,542.0,Whitefield Acad,N Cobb Chr,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2024-25,Private,0,5,2025-04-21,True,188,407.0,Lovett,Mt Pisgah Chr,exact:100,exact:100,9,1,9,1,,,False,True,False,True,65
+2024-25,Private,0,5,2025-04-21,True,236,363.0,Sav Cntry Day,Prince Ave Chr,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2024-25,Private,0,5,2025-04-21,True,345,647.0,Holy Innocents,Christian Her,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,Private,0,5,2025-04-21,True,693,685.0,Trinity Chr,Weber School,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2024-25,Private,1,5,2025-04-24,True,333,156.0,Paideia,GACS,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,Private,1,5,2025-04-24,True,354,94.0,Wesleyan,Aquinas,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2024-25,Private,1,5,2025-04-24,True,646,235.0,Mt Vernon,Savannah Chr,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2024-25,Private,1,5,2025-04-24,True,328,182.0,Atlanta Int,Landmark Chr,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2024-25,Private,1,5,2025-04-24,True,324,115.0,Providence Chr,Calvary Day,exact:100,prefix:95,1,0,1,0,,,False,True,False,True,80
+2024-25,Private,1,5,2025-04-24,True,342,188.0,Whitefield Acad,Lovett,exact:100,exact:100,2,1,1,1,4.0,3.0,True,True,False,True,80
+2024-25,Private,1,5,2025-04-24,True,236,345.0,Sav Cntry Day,Holy Innocents,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2024-25,Private,1,5,2025-04-24,True,397,693.0,Hebron Chr,Trinity Chr,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2024-25,Private,2,5,2025-04-28,True,333,354.0,Paideia,Wesleyan,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2024-25,Private,2,5,2025-04-28,True,328,646.0,Atlanta Int,Mt Vernon,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2024-25,Private,2,5,2025-04-28,True,342,324.0,Whitefield Acad,Providence Chr,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,Private,2,5,2025-04-28,True,397,236.0,Hebron Chr,Sav Cntry Day,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2024-25,Private,3,5,2025-05-02,True,328,333.0,Atlanta Int,Paideia,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,Private,3,5,2025-05-02,True,342,397.0,Whitefield Acad,Hebron Chr,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2024-25,Private,4,5,2025-05-09,True,328,342.0,Atlanta Int,Whitefield Acad,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80

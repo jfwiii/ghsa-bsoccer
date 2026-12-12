@@ -45,9 +45,16 @@ def games_from_ratings_json(path: str | Path) -> tuple[pd.DataFrame, dict[int, s
     return games, {int(r.team_id): r["class"] for _, r in teams.iterrows()}
 
 
-def load_season(path: str | Path) -> tuple[pd.DataFrame, dict[int, str]]:
-    """Load a season from ratings.json or games.parquet (+ sibling teams.parquet)."""
+def load_season(path: str | Path, include_playoffs: bool = True
+                ) -> tuple[pd.DataFrame, dict[int, str]]:
+    """
+    Load a season from a seasons/<label> directory (regular season +
+    playoffs), a ratings.json, or a games.parquet (+ sibling teams.parquet).
+    """
     path = Path(path)
+    if path.is_dir():
+        from pipeline.archive import load_season_games
+        return load_season_games(path, include_playoffs=include_playoffs)
     if path.suffix == ".json":
         return games_from_ratings_json(path)
     games = pd.read_parquet(path)

@@ -1,0 +1,46 @@
+2025-2026 GHSA Class A Division I Boys State Soccer Championship
+
+Round 1
+Model: 9, Jefferson Co: 0
+Temple: 3, Fitzgerald: 2
+Jasper County: 3, Coosa: 0
+Toombs Co: 2, Bleckley Co: 0
+Thomasville: 6, "Central,Mcn: 0"
+Woodville-Tomp: 4, Gordon Cent: 2
+Bremen: 5, Towers: 2
+Fannin Co: 11, Dalton Academy: 1
+Putnam Co: 1, Dade Co: 0
+Vidalia: 3, Lamar Co: 0
+Barrow: 6, Swainsboro: 1
+Jeff Davis: 2, Banks Co: 0
+Armuchee: 5, Rabun Co: 1
+Dodge Co: 4, E Laurens: 0
+Social Circle: 7, Berrien: 2
+ACE Char: 10, Worth County: 0
+
+Round 2
+Model: 7, Temple: 1
+Jasper County: 4, Toombs Co: 3
+Thomasville: 7, Woodville-Tomp: 1
+Bremen: 3, Fannin Co: 2
+Putnam Co: 4, Vidalia: 1
+Barrow: 3, Jeff Davis: 0
+Armuchee: 10, Dodge Co: 1
+ACE Char: 3, Social Circle: 1
+
+Quarter-Finals
+Model: 5, Jasper County: 0
+Thomasville: 1, Bremen: 0
+Barrow: 2, Putnam Co: 1
+Armuchee: 4, ACE Char: 1
+
+Semi-Finals
+Thomasville: 3, Model: 2
+Armuchee: 2, Barrow: 1
+
+Finals
+Thomasville: 1, Armuchee: 0
+
+Results
+1. Thomasville
+2. Armuchee

@@ -120,3 +120,25 @@ def load_season_ratings(path: str | Path) -> tuple[pd.DataFrame, pd.DataFrame, d
     games["date"] = pd.to_datetime(games["date"])
     games = games.sort_values("date", kind="stable").reset_index(drop=True)
     return pd.DataFrame(teams_rows), games, team_regions, data.get("enrichment_coverage", {})
+
+
+def load_season_games(season_dir: str | Path,
+                      include_playoffs: bool = True) -> tuple[pd.DataFrame, dict[int, str]]:
+    """
+    All known games for an archived season: regular season from ratings.json
+    (if archived) plus state playoffs from playoff_games.csv (if ingested).
+    Returns (games_df, team_id -> class); class comes from that season's
+    ratings.json when present.
+    """
+    from pipeline.playoff_history import load_playoff_games, merge_with_regular_season
+
+    season_dir = Path(season_dir)
+    regular, team_class = pd.DataFrame(), {}
+    if (season_dir / "ratings.json").exists():
+        teams, regular, _, _ = load_season_ratings(season_dir / "ratings.json")
+        team_class = {int(r.team_id): r["class"] for _, r in teams.iterrows()}
+    playoffs = load_playoff_games(season_dir) if include_playoffs else pd.DataFrame()
+    games = merge_with_regular_season(regular, playoffs)
+    if games.empty:
+        raise FileNotFoundError(f"no games archived under {season_dir}")
+    return games, team_class

@@ -1,0 +1,238 @@
+season,bracket,round_index,rounds_total,date,date_approximate,home_team_id,away_team_id,home_name_raw,away_name_raw,home_match,away_match,home_goals,away_goals,home_goals_regulation,away_goals_regulation,home_pk,away_pk,went_to_shootout,neutral_site,is_non_ghsa,is_playoff,duration_used_min
+2025-26,AAAAAA,0,5,2026-04-21,True,392,18,Mill Creek,Tift Co,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,384,577,Peachtree Rdg,Archer,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,54,66,Harrison,Etowah,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,116,390,Carrollton,Alpharetta,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,133,16,Dacula,Colquitt Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,10,9,Meadowcreek,"Heritage,Con",exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,63,68,Pebblebrook,Marietta,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,574,60,Lambert,Douglas Co,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,AAAAAA,0,5,2026-04-21,True,241,360,S Forsyth,Chapel Hill,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,AAAAAA,0,5,2026-04-21,True,59,77,Campbell,Wheeler,exact:100,exact:100,6,0,6,0,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,90,83,S Gwinnett,Parkview,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,308,225,Collins Hill,Richmond Hill,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,309,48,N Forsyth,E Coweta,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,76,62,Walton,Osborne,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,84,370,Berkmar,Grayson,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2025-26,AAAAAA,0,5,2026-04-21,True,109,17,Buford,Lowndes,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,AAAAAA,1,5,2026-04-24,True,384,392,Peachtree Rdg,Mill Creek,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,AAAAAA,1,5,2026-04-24,True,116,54,Carrollton,Harrison,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AAAAAA,1,5,2026-04-24,True,10,133,Meadowcreek,Dacula,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AAAAAA,1,5,2026-04-24,True,574,63,Lambert,Pebblebrook,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,AAAAAA,1,5,2026-04-24,True,59,241,Campbell,S Forsyth,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAAA,1,5,2026-04-24,True,308,90,Collins Hill,S Gwinnett,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2025-26,AAAAAA,1,5,2026-04-24,True,76,309,Walton,N Forsyth,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2025-26,AAAAAA,1,5,2026-04-24,True,109,84,Buford,Berkmar,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAAA,2,5,2026-04-28,True,116,384,Carrollton,Peachtree Rdg,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAAA,2,5,2026-04-28,True,10,574,Meadowcreek,Lambert,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAAA,2,5,2026-04-28,True,308,59,Collins Hill,Campbell,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AAAAAA,2,5,2026-04-28,True,76,109,Walton,Buford,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAAA,3,5,2026-05-02,True,10,116,Meadowcreek,Carrollton,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AAAAAA,3,5,2026-05-02,True,76,308,Walton,Collins Hill,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAAA,4,5,2026-05-09,True,10,76,Meadowcreek,Walton,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,169,314,Jackson Co,Greenbrier,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,137,73,Decatur,Milton,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,319,58,Northgate,Alexander,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,184,67,Lee Co,Lassiter,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,8,21,Habersham Cent,Evans,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,568,280,Johns Creek,Woodward Acad,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,231,50,Rome,Newnan,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,229,15,Riverwood,Coffee,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,570,167,River Ridge,Houston Co,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,49,61,McIntosh,Lithia Springs,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,AAAAA,0,5,2026-04-21,True,79,65,Dunwoody,Chattahoochee,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,29,279,Glynn Acad,Winder-Barrow,exact:100,exact:100,5,2,5,2,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,74,605,Pope,Veterans,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,371,43,Kennesaw Mtn,Lovejoy,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,AAAAA,0,5,2026-04-21,True,150,296,Gainesville,"Lakeside,Dkb",exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2025-26,AAAAA,0,5,2026-04-21,True,86,313,Clarke Cent,S Effingham,exact:100,exact:100,8,1,8,1,,,False,True,False,True,70
+2025-26,AAAAA,1,5,2026-04-24,True,137,169,Decatur,Jackson Co,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,AAAAA,1,5,2026-04-24,True,319,184,Northgate,Lee Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAA,1,5,2026-04-24,True,568,8,Johns Creek,Habersham Cent,exact:100,exact:100,7,0,7,0,,,False,True,False,True,70
+2025-26,AAAAA,1,5,2026-04-24,True,229,231,Riverwood,Rome,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2025-26,AAAAA,1,5,2026-04-24,True,570,49,River Ridge,McIntosh,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAAA,1,5,2026-04-24,True,79,29,Dunwoody,Glynn Acad,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AAAAA,1,5,2026-04-24,True,74,371,Pope,Kennesaw Mtn,exact:100,exact:100,5,2,5,2,,,False,True,False,True,80
+2025-26,AAAAA,1,5,2026-04-24,True,150,86,Gainesville,Clarke Cent,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2025-26,AAAAA,2,5,2026-04-28,True,137,319,Decatur,Northgate,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAAAA,2,5,2026-04-28,True,568,229,Johns Creek,Riverwood,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2025-26,AAAAA,2,5,2026-04-28,True,570,79,River Ridge,Dunwoody,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2025-26,AAAAA,2,5,2026-04-28,True,150,74,Gainesville,Pope,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2025-26,AAAAA,3,5,2026-05-02,True,568,137,Johns Creek,Decatur,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAAAA,3,5,2026-05-02,True,570,150,River Ridge,Gainesville,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AAAAA,4,5,2026-05-09,True,568,570,Johns Creek,River Ridge,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,27,702,Benedictine,E Forsyth,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,329,243,Pace Acad,SE Whitfield,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,193,383,Marist,"Northside,Col",exact:100,exact:100,9,0,9,0,,,False,True,False,True,60
+2025-26,AAAA,0,5,2026-04-21,True,640,405,Cambridge,Ola,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,379,268,Flowery Br,Wayne Co,exact:100,exact:100,7,5,7,5,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,134,286,Dalton,"Jackson,Atl",exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,232,355,St. Pius X,Starrs Mill,exact:100,exact:100,7,0,7,0,,,False,True,False,True,70
+2025-26,AAAA,0,5,2026-04-21,True,369,246,Blessed Tr,Stockbridge,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,AAAA,0,5,2026-04-21,True,321,165,Centennial,McDonough,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,382,380,Northview,Mundys Mill,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,285,548,Midtown,Allatoona,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,315,217,Eastside,Perry,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,272,375,Westminster,Union Grove,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,292,161,Clarkston,Harris Co,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,117,571,Cartersville,Drew,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AAAA,0,5,2026-04-21,True,581,264,Walnut Grove,Ware Co,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAAA,1,5,2026-04-24,True,27,329,Benedictine,Pace Acad,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2025-26,AAAA,1,5,2026-04-24,True,193,640,Marist,Cambridge,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAAA,1,5,2026-04-24,True,134,379,Dalton,Flowery Br,exact:100,exact:100,9,3,9,3,,,False,True,False,True,80
+2025-26,AAAA,1,5,2026-04-24,True,232,369,St. Pius X,Blessed Tr,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2025-26,AAAA,1,5,2026-04-24,True,321,382,Centennial,Northview,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAA,1,5,2026-04-24,True,285,315,Midtown,Eastside,exact:100,exact:100,6,0,6,0,,,False,True,False,True,80
+2025-26,AAAA,1,5,2026-04-24,True,292,272,Clarkston,Westminster,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AAAA,1,5,2026-04-24,True,581,117,Walnut Grove,Cartersville,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2025-26,AAAA,2,5,2026-04-28,True,193,27,Marist,Benedictine,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2025-26,AAAA,2,5,2026-04-28,True,134,232,Dalton,St. Pius X,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAA,2,5,2026-04-28,True,285,321,Midtown,Centennial,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AAAA,2,5,2026-04-28,True,581,292,Walnut Grove,Clarkston,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAAA,3,5,2026-05-02,True,134,193,Dalton,Marist,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAAA,3,5,2026-05-02,True,285,581,Midtown,Walnut Grove,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2025-26,AAAA,4,5,2026-05-09,True,134,285,Dalton,Midtown,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,611,140,Islands,Dougherty,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,AAA,0,5,2026-04-21,True,378,389,Chestatee,Whitewater,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,194,46,Mary Persons,Riverdale,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,4,549,Stone Mountain,"Heritage,Cat",exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,211,51,NW Whitfield,Troup Co,override:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,171,37,Jefferson,"Johnson,Sav",exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,234,207,Sandy Creek,N Clayton,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,14,152,Bainbridge,Gilmer,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,270,550,W Laurens,Howard,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,214,189,Peach Co,Lumpkin Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,113,136,Calhoun,Dawson Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,12,386,LaGrange,Luella,exact:100,exact:100,8,2,8,2,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,212,224,Oconee Co,Richmond Acad,exact:100,exact:100,8,0,8,0,,,False,True,False,True,65
+2025-26,AAA,0,5,2026-04-21,True,112,160,Cairo,Harlem,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,144,31,E Hall,Jenkins,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAA,0,5,2026-04-21,True,173,269,"Johnson,Gain",W Hall,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAA,1,5,2026-04-24,True,611,378,Islands,Chestatee,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAA,1,5,2026-04-24,True,194,4,Mary Persons,Stone Mountain,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2025-26,AAA,1,5,2026-04-24,True,171,211,Jefferson,NW Whitfield,exact:100,override:100,3,1,3,1,,,False,True,False,True,80
+2025-26,AAA,1,5,2026-04-24,True,14,234,Bainbridge,Sandy Creek,exact:100,exact:100,8,0,8,0,,,False,True,False,True,65
+2025-26,AAA,1,5,2026-04-24,True,270,214,W Laurens,Peach Co,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAA,1,5,2026-04-24,True,113,12,Calhoun,LaGrange,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2025-26,AAA,1,5,2026-04-24,True,212,112,Oconee Co,Cairo,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2025-26,AAA,1,5,2026-04-24,True,144,173,E Hall,"Johnson,Gain",exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAA,2,5,2026-04-28,True,611,194,Islands,Mary Persons,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AAA,2,5,2026-04-28,True,171,14,Jefferson,Bainbridge,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2025-26,AAA,2,5,2026-04-28,True,270,113,W Laurens,Calhoun,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AAA,2,5,2026-04-28,True,144,212,E Hall,Oconee Co,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,AAA,3,5,2026-05-02,True,611,171,Islands,Jefferson,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AAA,3,5,2026-05-02,True,144,270,E Hall,W Laurens,exact:100,exact:100,6,3,6,3,,,False,True,False,True,80
+2025-26,AAA,4,5,2026-05-09,True,611,144,Islands,E Hall,exact:100,exact:100,6,0,6,0,,,False,True,False,True,80
+2025-26,AA,0,5,2026-04-21,True,126,287,Columbus,Therrell,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,AA,0,5,2026-04-21,True,206,92,Murray Co,Sumter County,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AA,0,5,2026-04-21,True,317,248,Callaway,Tattnall Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AA,0,5,2026-04-21,True,175,168,Jordan,Jackson,exact:100,exact:100,4,2,4,2,,,False,True,False,True,80
+2025-26,AA,0,5,2026-04-21,True,669,353,Drew Charter,"Johnson,Aug",prefix:95,exact:100,9,1,9,1,,,False,True,False,True,65
+2025-26,AA,0,5,2026-04-21,True,149,204,Franklin Co,Morgan Co,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AA,0,5,2026-04-21,True,93,227,Appling Co,Ringgold,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2025-26,AA,0,5,2026-04-21,True,358,128,Savannah Arts,Cook,prefix:95,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AA,0,5,2026-04-21,True,261,284,Union Co,S Atlanta,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,AA,0,5,2026-04-21,True,132,580,Crisp Co,N Murray,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AA,0,5,2026-04-21,True,233,2,Salem,Redan,exact:100,exact:100,6,2,6,2,,,False,True,False,True,80
+2025-26,AA,0,5,2026-04-21,True,219,245,Pike Co,Stephens Co,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AA,0,5,2026-04-21,True,218,635,Pierce Co,KIPP,exact:100,prefix:95,9,0,9,0,,,False,True,False,True,60
+2025-26,AA,0,5,2026-04-21,True,244,111,Spencer,Butler,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AA,0,5,2026-04-21,True,162,176,Hart Co,Josey,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2025-26,AA,0,5,2026-04-21,True,513,255,E Jackson,Thomson,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,AA,1,5,2026-04-24,True,126,206,Columbus,Murray Co,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2025-26,AA,1,5,2026-04-24,True,175,317,Jordan,Callaway,exact:100,exact:100,8,1,8,1,,,False,True,False,True,70
+2025-26,AA,1,5,2026-04-24,True,669,149,Drew Charter,Franklin Co,prefix:95,exact:100,3,1,3,1,,,False,True,False,True,80
+2025-26,AA,1,5,2026-04-24,True,358,93,Savannah Arts,Appling Co,prefix:95,exact:100,4,3,4,3,,,False,True,False,True,80
+2025-26,AA,1,5,2026-04-24,True,132,261,Crisp Co,Union Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AA,1,5,2026-04-24,True,219,233,Pike Co,Salem,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2025-26,AA,1,5,2026-04-24,True,218,244,Pierce Co,Spencer,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,AA,1,5,2026-04-24,True,162,513,Hart Co,E Jackson,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AA,2,5,2026-04-28,True,126,175,Columbus,Jordan,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AA,2,5,2026-04-28,True,358,669,Savannah Arts,Drew Charter,prefix:95,prefix:95,1,0,1,0,,,False,True,False,True,80
+2025-26,AA,2,5,2026-04-28,True,219,132,Pike Co,Crisp Co,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,AA,2,5,2026-04-28,True,218,162,Pierce Co,Hart Co,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,AA,3,5,2026-05-02,True,358,126,Savannah Arts,Columbus,prefix:95,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AA,3,5,2026-05-02,True,218,219,Pierce Co,Pike Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,AA,4,5,2026-05-09,True,358,218,Savannah Arts,Pierce Co,prefix:95,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,199,311,Model,Jefferson Co,exact:100,exact:100,9,0,9,0,,,False,True,False,True,60
+2025-26,A DI,0,5,2026-04-21,True,251,148,Temple,Fitzgerald,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,203,129,Jasper County,Coosa,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,256,102,Toombs Co,Bleckley Co,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,254,20,Thomasville,"Central,Mcn",exact:100,exact:100,6,0,6,0,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,654,53,Woodville-Tomp,Gordon Cent,exact:100,exact:100,4,2,4,2,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,105,298,Bremen,Towers,exact:100,exact:100,5,2,5,2,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,300,703,Fannin Co,Dalton Academy,exact:100,exact:100,11,1,11,1,,,False,True,False,True,50
+2025-26,A DI,0,5,2026-04-21,True,221,310,Putnam Co,Dade Co,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,262,181,Vidalia,Lamar Co,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,701,247,Barrow,Swainsboro,exact:100,exact:100,6,1,6,1,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,170,99,Jeff Davis,Banks Co,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,95,222,Armuchee,Rabun Co,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,138,145,Dodge Co,E Laurens,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,240,101,Social Circle,Berrien,exact:100,exact:100,7,2,7,2,,,False,True,False,True,80
+2025-26,A DI,0,5,2026-04-21,True,680,281,ACE Char,Worth County,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,A DI,1,5,2026-04-24,True,199,251,Model,Temple,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2025-26,A DI,1,5,2026-04-24,True,203,256,Jasper County,Toombs Co,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2025-26,A DI,1,5,2026-04-24,True,254,654,Thomasville,Woodville-Tomp,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2025-26,A DI,1,5,2026-04-24,True,105,300,Bremen,Fannin Co,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,A DI,1,5,2026-04-24,True,221,262,Putnam Co,Vidalia,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2025-26,A DI,1,5,2026-04-24,True,701,170,Barrow,Jeff Davis,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,A DI,1,5,2026-04-24,True,95,138,Armuchee,Dodge Co,exact:100,exact:100,10,1,10,1,,,False,True,False,True,60
+2025-26,A DI,1,5,2026-04-24,True,680,240,ACE Char,Social Circle,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2025-26,A DI,2,5,2026-04-28,True,199,203,Model,Jasper County,exact:100,exact:100,5,0,5,0,,,False,True,False,True,80
+2025-26,A DI,2,5,2026-04-28,True,254,105,Thomasville,Bremen,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,A DI,2,5,2026-04-28,True,701,221,Barrow,Putnam Co,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,A DI,2,5,2026-04-28,True,95,680,Armuchee,ACE Char,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2025-26,A DI,3,5,2026-05-02,True,254,199,Thomasville,Model,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,A DI,3,5,2026-05-02,True,95,701,Armuchee,Barrow,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,A DI,4,5,2026-05-09,True,254,95,Thomasville,Armuchee,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,A DII,0,5,2026-04-21,True,97,267,Atkinson Co,Wash-Wilkes,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,A DII,0,5,2026-04-21,True,259,195,Trion,McIntosh Co Acad,exact:100,exact:100,10,1,10,1,,,False,True,False,True,60
+2025-26,A DII,0,5,2026-04-21,True,678,688,Lk Oconee Acad,Furlow Char,exact:100,exact:100,13,0,13,0,,,False,True,False,True,50
+2025-26,A DII,0,5,2026-04-21,True,681,139,Atlanta Class,Dooly Co,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,A DII,0,5,2026-04-21,True,124,130,Claxton,Crawford Co,exact:100,exact:100,7,0,7,0,,,False,True,False,True,70
+2025-26,A DII,0,5,2026-04-21,True,257,302,Towns Co,Irwin Co,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,A DII,0,5,2026-04-21,True,627,220,Elite Sch Acad,Portal,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2025-26,A DII,0,5,2026-04-21,True,106,258,Brooks Co,Treutlen,exact:100,exact:100,7,1,7,1,,,False,True,False,True,80
+2025-26,A DII,1,5,2026-04-24,True,97,202,Atkinson Co,Montgomery Co,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,A DII,1,5,2026-04-24,True,259,190,Trion,Macon Co,exact:100,exact:100,10,1,10,1,,,False,True,False,True,60
+2025-26,A DII,1,5,2026-04-24,True,678,347,Lk Oconee Acad,Echols Co,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,A DII,1,5,2026-04-24,True,196,681,Metter,Atlanta Class,exact:100,exact:100,5,1,5,1,,,False,True,False,True,80
+2025-26,A DII,1,5,2026-04-24,True,205,124,"Mt Zion,Carr",Claxton,exact:100,exact:100,6,0,6,0,,,False,True,False,True,80
+2025-26,A DII,1,5,2026-04-24,True,151,257,GA Military,Towns Co,prefix:95,exact:100,4,0,4,0,,,False,True,False,True,80
+2025-26,A DII,1,5,2026-04-24,True,627,396,Elite Sch Acad,Chatt Co,exact:100,exact:100,3,0,3,0,,,False,True,False,True,80
+2025-26,A DII,1,5,2026-04-24,True,106,186,Brooks Co,Lincoln Co,exact:100,exact:100,6,2,6,2,,,False,True,False,True,80
+2025-26,A DII,2,5,2026-04-28,True,97,259,Atkinson Co,Trion,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,A DII,2,5,2026-04-28,True,196,678,Metter,Lk Oconee Acad,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,A DII,2,5,2026-04-28,True,151,205,GA Military,"Mt Zion,Carr",prefix:95,exact:100,4,1,4,1,,,False,True,False,True,80
+2025-26,A DII,2,5,2026-04-28,True,106,627,Brooks Co,Elite Sch Acad,exact:100,exact:100,5,4,5,4,,,False,True,False,True,80
+2025-26,A DII,3,5,2026-05-02,True,97,196,Atkinson Co,Metter,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2025-26,A DII,3,5,2026-05-02,True,151,106,GA Military,Brooks Co,prefix:95,exact:100,6,1,6,1,,,False,True,False,True,80
+2025-26,A DII,4,5,2026-05-09,True,151,97,GA Military,Atkinson Co,prefix:95,exact:100,3,1,3,1,,,False,True,False,True,80
+2025-26,Private,0,5,2026-04-21,True,324,354,Providence Chr,Wesleyan,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2025-26,Private,0,5,2026-04-21,True,115,235,Calvary Day,Savannah Chr,prefix:95,exact:100,4,1,4,1,,,False,True,False,True,80
+2025-26,Private,0,5,2026-04-21,True,156,692,GACS,Mt Bethel Chr,exact:100,exact:100,9,0,9,0,,,False,True,False,True,60
+2025-26,Private,0,5,2026-04-21,True,96,363,Athens Acad,Prince Ave Chr,exact:100,exact:100,11,1,11,1,,,False,True,False,True,50
+2025-26,Private,0,5,2026-04-21,True,188,182,Lovett,Landmark Chr,exact:100,exact:100,6,5,6,5,,,False,True,False,True,80
+2025-26,Private,0,5,2026-04-21,True,328,685,Atlanta Int,Weber School,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,Private,0,5,2026-04-21,True,345,647,Holy Innocents,Christian Her,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,Private,0,5,2026-04-21,True,337,334,Walker,Mt Paran Chr,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,Private,0,5,2026-04-21,True,406,542,Fellowship Chr,N Cobb Chr,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,Private,0,5,2026-04-21,True,94,357,Aquinas,St. Francis,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2025-26,Private,0,5,2026-04-21,True,646,344,Mt Vernon,Galloway,exact:100,exact:100,10,0,10,0,,,False,True,False,True,50
+2025-26,Private,0,5,2026-04-21,True,135,407,Darlington,Mt Pisgah Chr,exact:100,exact:100,8,2,8,2,,,False,True,False,True,80
+2025-26,Private,0,5,2026-04-21,True,333,693,Paideia,Trinity Chr,exact:100,exact:100,4,1,4,1,,,False,True,False,True,80
+2025-26,Private,1,5,2026-04-24,True,342,324,Whitefield Acad,Providence Chr,exact:100,exact:100,7,0,7,0,,,False,True,False,True,70
+2025-26,Private,1,5,2026-04-24,True,156,115,GACS,Calvary Day,exact:100,prefix:95,5,0,5,0,,,False,True,False,True,80
+2025-26,Private,1,5,2026-04-24,True,188,96,Lovett,Athens Acad,exact:100,exact:100,4,3,4,3,,,False,True,False,True,80
+2025-26,Private,1,5,2026-04-24,True,328,345,Atlanta Int,Holy Innocents,exact:100,exact:100,6,0,6,0,,,False,True,False,True,80
+2025-26,Private,1,5,2026-04-24,True,397,337,Hebron Chr,Walker,exact:100,exact:100,3,2,3,2,,,False,True,False,True,80
+2025-26,Private,1,5,2026-04-24,True,406,94,Fellowship Chr,Aquinas,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,Private,1,5,2026-04-24,True,646,135,Mt Vernon,Darlington,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,Private,1,5,2026-04-24,True,333,236,Paideia,Sav Cntry Day,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,Private,2,5,2026-04-28,True,342,156,Whitefield Acad,GACS,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,Private,2,5,2026-04-28,True,328,188,Atlanta Int,Lovett,exact:100,exact:100,3,1,3,1,,,False,True,False,True,80
+2025-26,Private,2,5,2026-04-28,True,397,406,Hebron Chr,Fellowship Chr,exact:100,exact:100,4,0,4,0,,,False,True,False,True,80
+2025-26,Private,2,5,2026-04-28,True,646,333,Mt Vernon,Paideia,exact:100,exact:100,2,0,2,0,,,False,True,False,True,80
+2025-26,Private,3,5,2026-05-02,True,342,328,Whitefield Acad,Atlanta Int,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80
+2025-26,Private,3,5,2026-05-02,True,397,646,Hebron Chr,Mt Vernon,exact:100,exact:100,2,1,2,1,,,False,True,False,True,80
+2025-26,Private,4,5,2026-05-09,True,342,397,Whitefield Acad,Hebron Chr,exact:100,exact:100,1,0,1,0,,,False,True,False,True,80

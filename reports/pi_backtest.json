@@ -1,344 +1,880 @@
 {
-  "test_source": "public/ratings.json",
-  "history_sources": [],
+  "test_source": "seasons/2025-26",
+  "history_sources": [
+    "seasons/2022-23",
+    "seasons/2023-24",
+    "seasons/2024-25"
+  ],
   "scoring_window": [
     "2026-03-02",
-    "2026-04-16"
+    "2026-05-09"
   ],
-  "tuning": "NO prior seasons available \u2014 tuned on the test season's unscored burn-in window (2026-02-09 \u2192 2026-03-01), cold start",
+  "tuning": "test season's unscored burn-in window (2026-02-09 \u2192 2026-03-01), Pi warmed up on 3 prior season(s) (631 games); \u03bb, \u03b3 and between-season regression searched jointly",
   "best_params": {
     "lam": 0.2,
     "gamma": 0.9,
-    "season_regression": 0.25
+    "season_regression": 0.5
   },
   "grid": [
     {
       "lam": 0.2,
       "gamma": 0.9,
+      "regression": 0.5,
+      "winner_log_loss": 0.6296742121075628,
+      "n": 881
+    },
+    {
+      "lam": 0.2,
+      "gamma": 0.7,
+      "regression": 0.5,
+      "winner_log_loss": 0.6322681509042629,
+      "n": 881
+    },
+    {
+      "lam": 0.14,
+      "gamma": 0.9,
       "regression": 0.25,
-      "winner_log_loss": 0.6366113789159474,
+      "winner_log_loss": 0.6338495763445197,
       "n": 881
     },
     {
       "lam": 0.2,
       "gamma": 0.7,
       "regression": 0.25,
-      "winner_log_loss": 0.6398485454457986,
+      "winner_log_loss": 0.6340279844515073,
+      "n": 881
+    },
+    {
+      "lam": 0.2,
+      "gamma": 0.9,
+      "regression": 0.25,
+      "winner_log_loss": 0.6341353764940368,
       "n": 881
     },
     {
       "lam": 0.2,
       "gamma": 0.5,
       "regression": 0.25,
-      "winner_log_loss": 0.6448788077861973,
+      "winner_log_loss": 0.6364172818335994,
       "n": 881
     },
     {
       "lam": 0.14,
       "gamma": 0.9,
-      "regression": 0.25,
-      "winner_log_loss": 0.6454500884766561,
+      "regression": 0.5,
+      "winner_log_loss": 0.637048129103787,
       "n": 881
     },
     {
-      "lam": 0.28,
-      "gamma": 0.7,
-      "regression": 0.25,
-      "winner_log_loss": 0.6462997387884807,
-      "n": 881
-    },
-    {
-      "lam": 0.28,
+      "lam": 0.2,
       "gamma": 0.5,
-      "regression": 0.25,
-      "winner_log_loss": 0.6483149815641652,
-      "n": 881
-    },
-    {
-      "lam": 0.28,
-      "gamma": 0.9,
-      "regression": 0.25,
-      "winner_log_loss": 0.6488953067921869,
+      "regression": 0.5,
+      "winner_log_loss": 0.6370769580356274,
       "n": 881
     },
     {
       "lam": 0.14,
       "gamma": 0.7,
       "regression": 0.25,
-      "winner_log_loss": 0.6495496940748136,
+      "winner_log_loss": 0.6381327419479944,
+      "n": 881
+    },
+    {
+      "lam": 0.14,
+      "gamma": 0.7,
+      "regression": 0.5,
+      "winner_log_loss": 0.6417421683546248,
       "n": 881
     },
     {
       "lam": 0.2,
       "gamma": 0.3,
       "regression": 0.25,
-      "winner_log_loss": 0.6512972781671481,
+      "winner_log_loss": 0.6417869865328615,
+      "n": 881
+    },
+    {
+      "lam": 0.28,
+      "gamma": 0.7,
+      "regression": 0.5,
+      "winner_log_loss": 0.641977321929691,
+      "n": 881
+    },
+    {
+      "lam": 0.14,
+      "gamma": 0.9,
+      "regression": 0.0,
+      "winner_log_loss": 0.6424386311718546,
+      "n": 881
+    },
+    {
+      "lam": 0.14,
+      "gamma": 0.7,
+      "regression": 0.0,
+      "winner_log_loss": 0.6434454800116677,
+      "n": 881
+    },
+    {
+      "lam": 0.14,
+      "gamma": 0.5,
+      "regression": 0.25,
+      "winner_log_loss": 0.6436676296726472,
+      "n": 881
+    },
+    {
+      "lam": 0.28,
+      "gamma": 0.5,
+      "regression": 0.5,
+      "winner_log_loss": 0.6437512416851632,
+      "n": 881
+    },
+    {
+      "lam": 0.2,
+      "gamma": 0.3,
+      "regression": 0.5,
+      "winner_log_loss": 0.6439014570473791,
+      "n": 881
+    },
+    {
+      "lam": 0.28,
+      "gamma": 0.9,
+      "regression": 0.5,
+      "winner_log_loss": 0.6445695250131963,
+      "n": 881
+    },
+    {
+      "lam": 0.1,
+      "gamma": 0.9,
+      "regression": 0.25,
+      "winner_log_loss": 0.6454881696785431,
+      "n": 881
+    },
+    {
+      "lam": 0.1,
+      "gamma": 0.9,
+      "regression": 0.0,
+      "winner_log_loss": 0.6462114227778549,
+      "n": 881
+    },
+    {
+      "lam": 0.14,
+      "gamma": 0.5,
+      "regression": 0.0,
+      "winner_log_loss": 0.6463768020923493,
+      "n": 881
+    },
+    {
+      "lam": 0.14,
+      "gamma": 0.5,
+      "regression": 0.5,
+      "winner_log_loss": 0.6473925940943445,
+      "n": 881
+    },
+    {
+      "lam": 0.28,
+      "gamma": 0.3,
+      "regression": 0.5,
+      "winner_log_loss": 0.6485026254691838,
+      "n": 881
+    },
+    {
+      "lam": 0.1,
+      "gamma": 0.9,
+      "regression": 0.5,
+      "winner_log_loss": 0.649513929110801,
+      "n": 881
+    },
+    {
+      "lam": 0.1,
+      "gamma": 0.7,
+      "regression": 0.0,
+      "winner_log_loss": 0.6497566841060889,
+      "n": 881
+    },
+    {
+      "lam": 0.28,
+      "gamma": 0.5,
+      "regression": 0.25,
+      "winner_log_loss": 0.6498107429639917,
+      "n": 881
+    },
+    {
+      "lam": 0.1,
+      "gamma": 0.7,
+      "regression": 0.25,
+      "winner_log_loss": 0.650082083744814,
+      "n": 881
+    },
+    {
+      "lam": 0.14,
+      "gamma": 0.3,
+      "regression": 0.25,
+      "winner_log_loss": 0.6501903659468481,
+      "n": 881
+    },
+    {
+      "lam": 0.28,
+      "gamma": 0.7,
+      "regression": 0.25,
+      "winner_log_loss": 0.6504888819420755,
+      "n": 881
+    },
+    {
+      "lam": 0.14,
+      "gamma": 0.3,
+      "regression": 0.0,
+      "winner_log_loss": 0.651085445814493,
       "n": 881
     },
     {
       "lam": 0.28,
       "gamma": 0.3,
       "regression": 0.25,
-      "winner_log_loss": 0.6521365089102461,
+      "winner_log_loss": 0.6516160391513962,
       "n": 881
     },
     {
-      "lam": 0.14,
+      "lam": 0.2,
+      "gamma": 0.3,
+      "regression": 0.0,
+      "winner_log_loss": 0.6520130213201768,
+      "n": 881
+    },
+    {
+      "lam": 0.2,
       "gamma": 0.5,
-      "regression": 0.25,
-      "winner_log_loss": 0.6544436267356964,
-      "n": 881
-    },
-    {
-      "lam": 0.1,
-      "gamma": 0.9,
-      "regression": 0.25,
-      "winner_log_loss": 0.6562043632967052,
-      "n": 881
-    },
-    {
-      "lam": 0.1,
-      "gamma": 0.7,
-      "regression": 0.25,
-      "winner_log_loss": 0.6599636259911448,
+      "regression": 0.0,
+      "winner_log_loss": 0.6524113231994138,
       "n": 881
     },
     {
       "lam": 0.14,
       "gamma": 0.3,
-      "regression": 0.25,
-      "winner_log_loss": 0.6599693581939445,
+      "regression": 0.5,
+      "winner_log_loss": 0.6537876338555704,
+      "n": 881
+    },
+    {
+      "lam": 0.1,
+      "gamma": 0.7,
+      "regression": 0.5,
+      "winner_log_loss": 0.6539206041654422,
+      "n": 881
+    },
+    {
+      "lam": 0.1,
+      "gamma": 0.5,
+      "regression": 0.0,
+      "winner_log_loss": 0.6540582678287533,
       "n": 881
     },
     {
       "lam": 0.1,
       "gamma": 0.5,
       "regression": 0.25,
-      "winner_log_loss": 0.6640268551015566,
+      "winner_log_loss": 0.6551049286050014,
+      "n": 881
+    },
+    {
+      "lam": 0.2,
+      "gamma": 0.7,
+      "regression": 0.0,
+      "winner_log_loss": 0.6552707989428735,
+      "n": 881
+    },
+    {
+      "lam": 0.07,
+      "gamma": 0.9,
+      "regression": 0.0,
+      "winner_log_loss": 0.656254933612301,
+      "n": 881
+    },
+    {
+      "lam": 0.28,
+      "gamma": 0.9,
+      "regression": 0.25,
+      "winner_log_loss": 0.6564251459453447,
       "n": 881
     },
     {
       "lam": 0.07,
       "gamma": 0.9,
       "regression": 0.25,
-      "winner_log_loss": 0.6662939035831644,
+      "winner_log_loss": 0.6580109524265715,
+      "n": 881
+    },
+    {
+      "lam": 0.1,
+      "gamma": 0.5,
+      "regression": 0.5,
+      "winner_log_loss": 0.6586646234697507,
+      "n": 881
+    },
+    {
+      "lam": 0.1,
+      "gamma": 0.3,
+      "regression": 0.0,
+      "winner_log_loss": 0.6588850958024899,
+      "n": 881
+    },
+    {
+      "lam": 0.07,
+      "gamma": 0.7,
+      "regression": 0.0,
+      "winner_log_loss": 0.6597008350829077,
+      "n": 881
+    },
+    {
+      "lam": 0.2,
+      "gamma": 0.9,
+      "regression": 0.0,
+      "winner_log_loss": 0.6600247212349032,
       "n": 881
     },
     {
       "lam": 0.1,
       "gamma": 0.3,
       "regression": 0.25,
-      "winner_log_loss": 0.6683246284446364,
+      "winner_log_loss": 0.6604557339187869,
+      "n": 881
+    },
+    {
+      "lam": 0.07,
+      "gamma": 0.9,
+      "regression": 0.5,
+      "winner_log_loss": 0.6614405442542554,
       "n": 881
     },
     {
       "lam": 0.07,
       "gamma": 0.7,
       "regression": 0.25,
-      "winner_log_loss": 0.6692356625380018,
+      "winner_log_loss": 0.6617326050234263,
+      "n": 881
+    },
+    {
+      "lam": 0.07,
+      "gamma": 0.5,
+      "regression": 0.0,
+      "winner_log_loss": 0.6634101794054361,
+      "n": 881
+    },
+    {
+      "lam": 0.1,
+      "gamma": 0.3,
+      "regression": 0.5,
+      "winner_log_loss": 0.6636665553206093,
+      "n": 881
+    },
+    {
+      "lam": 0.07,
+      "gamma": 0.7,
+      "regression": 0.5,
+      "winner_log_loss": 0.6648825628447204,
+      "n": 881
+    },
+    {
+      "lam": 0.05,
+      "gamma": 0.9,
+      "regression": 0.0,
+      "winner_log_loss": 0.6651424787834399,
       "n": 881
     },
     {
       "lam": 0.07,
       "gamma": 0.5,
       "regression": 0.25,
-      "winner_log_loss": 0.6722783327323285,
+      "winner_log_loss": 0.6655900166145778,
+      "n": 881
+    },
+    {
+      "lam": 0.07,
+      "gamma": 0.3,
+      "regression": 0.0,
+      "winner_log_loss": 0.6673314915918309,
       "n": 881
     },
     {
       "lam": 0.05,
       "gamma": 0.9,
       "regression": 0.25,
-      "winner_log_loss": 0.6736659068900367,
+      "winner_log_loss": 0.6674786051621443,
+      "n": 881
+    },
+    {
+      "lam": 0.05,
+      "gamma": 0.7,
+      "regression": 0.0,
+      "winner_log_loss": 0.6679650859714887,
+      "n": 881
+    },
+    {
+      "lam": 0.07,
+      "gamma": 0.5,
+      "regression": 0.5,
+      "winner_log_loss": 0.6684333465377698,
       "n": 881
     },
     {
       "lam": 0.07,
       "gamma": 0.3,
       "regression": 0.25,
-      "winner_log_loss": 0.6754012010881095,
+      "winner_log_loss": 0.6695544405968805,
+      "n": 881
+    },
+    {
+      "lam": 0.05,
+      "gamma": 0.9,
+      "regression": 0.5,
+      "winner_log_loss": 0.6701635978058398,
       "n": 881
     },
     {
       "lam": 0.05,
       "gamma": 0.7,
       "regression": 0.25,
-      "winner_log_loss": 0.6758625042976815,
+      "winner_log_loss": 0.6702903422920967,
+      "n": 881
+    },
+    {
+      "lam": 0.05,
+      "gamma": 0.5,
+      "regression": 0.0,
+      "winner_log_loss": 0.670904454289129,
+      "n": 881
+    },
+    {
+      "lam": 0.07,
+      "gamma": 0.3,
+      "regression": 0.5,
+      "winner_log_loss": 0.6720701180372296,
+      "n": 881
+    },
+    {
+      "lam": 0.05,
+      "gamma": 0.7,
+      "regression": 0.5,
+      "winner_log_loss": 0.672727817647852,
+      "n": 881
+    },
+    {
+      "lam": 0.035,
+      "gamma": 0.9,
+      "regression": 0.0,
+      "winner_log_loss": 0.6727707754495343,
+      "n": 881
+    },
+    {
+      "lam": 0.28,
+      "gamma": 0.3,
+      "regression": 0.0,
+      "winner_log_loss": 0.6730091679597908,
       "n": 881
     },
     {
       "lam": 0.05,
       "gamma": 0.5,
       "regression": 0.25,
-      "winner_log_loss": 0.6780953063644543,
+      "winner_log_loss": 0.673151075292866,
+      "n": 881
+    },
+    {
+      "lam": 0.05,
+      "gamma": 0.3,
+      "regression": 0.0,
+      "winner_log_loss": 0.6739456329706035,
+      "n": 881
+    },
+    {
+      "lam": 0.035,
+      "gamma": 0.7,
+      "regression": 0.0,
+      "winner_log_loss": 0.6749234329549261,
       "n": 881
     },
     {
       "lam": 0.035,
       "gamma": 0.9,
       "regression": 0.25,
-      "winner_log_loss": 0.6794088319068142,
+      "winner_log_loss": 0.6749670560443114,
+      "n": 881
+    },
+    {
+      "lam": 0.05,
+      "gamma": 0.5,
+      "regression": 0.5,
+      "winner_log_loss": 0.6753294153916517,
       "n": 881
     },
     {
       "lam": 0.05,
       "gamma": 0.3,
       "regression": 0.25,
-      "winner_log_loss": 0.6803581409133425,
+      "winner_log_loss": 0.676052929227667,
+      "n": 881
+    },
+    {
+      "lam": 0.035,
+      "gamma": 0.9,
+      "regression": 0.5,
+      "winner_log_loss": 0.676954190512261,
       "n": 881
     },
     {
       "lam": 0.035,
       "gamma": 0.7,
       "regression": 0.25,
-      "winner_log_loss": 0.6809787711541737,
+      "winner_log_loss": 0.6769915224507379,
+      "n": 881
+    },
+    {
+      "lam": 0.035,
+      "gamma": 0.5,
+      "regression": 0.0,
+      "winner_log_loss": 0.6771247246365941,
+      "n": 881
+    },
+    {
+      "lam": 0.05,
+      "gamma": 0.3,
+      "regression": 0.5,
+      "winner_log_loss": 0.6779618635032111,
+      "n": 881
+    },
+    {
+      "lam": 0.035,
+      "gamma": 0.7,
+      "regression": 0.5,
+      "winner_log_loss": 0.6787823725545266,
       "n": 881
     },
     {
       "lam": 0.035,
       "gamma": 0.5,
       "regression": 0.25,
-      "winner_log_loss": 0.6825614532333204,
+      "winner_log_loss": 0.679032966965614,
+      "n": 881
+    },
+    {
+      "lam": 0.035,
+      "gamma": 0.3,
+      "regression": 0.0,
+      "winner_log_loss": 0.679369924861453,
+      "n": 881
+    },
+    {
+      "lam": 0.28,
+      "gamma": 0.5,
+      "regression": 0.0,
+      "winner_log_loss": 0.6800233055981605,
+      "n": 881
+    },
+    {
+      "lam": 0.035,
+      "gamma": 0.5,
+      "regression": 0.5,
+      "winner_log_loss": 0.6806229949071325,
       "n": 881
     },
     {
       "lam": 0.035,
       "gamma": 0.3,
       "regression": 0.25,
-      "winner_log_loss": 0.6841552523099318,
+      "winner_log_loss": 0.6810890968901533,
+      "n": 881
+    },
+    {
+      "lam": 0.02,
+      "gamma": 0.9,
+      "regression": 0.0,
+      "winner_log_loss": 0.6811565437834305,
+      "n": 881
+    },
+    {
+      "lam": 0.02,
+      "gamma": 0.7,
+      "regression": 0.0,
+      "winner_log_loss": 0.6824698571291815,
+      "n": 881
+    },
+    {
+      "lam": 0.035,
+      "gamma": 0.3,
+      "regression": 0.5,
+      "winner_log_loss": 0.6824744526283621,
       "n": 881
     },
     {
       "lam": 0.02,
       "gamma": 0.9,
       "regression": 0.25,
-      "winner_log_loss": 0.6852629279647617,
+      "winner_log_loss": 0.6826823897767816,
+      "n": 881
+    },
+    {
+      "lam": 0.02,
+      "gamma": 0.5,
+      "regression": 0.0,
+      "winner_log_loss": 0.683794007783485,
       "n": 881
     },
     {
       "lam": 0.02,
       "gamma": 0.7,
       "regression": 0.25,
-      "winner_log_loss": 0.6861709300279993,
+      "winner_log_loss": 0.6838587485598449,
+      "n": 881
+    },
+    {
+      "lam": 0.02,
+      "gamma": 0.9,
+      "regression": 0.5,
+      "winner_log_loss": 0.6838654103495192,
+      "n": 881
+    },
+    {
+      "lam": 0.02,
+      "gamma": 0.7,
+      "regression": 0.5,
+      "winner_log_loss": 0.6849195916012509,
       "n": 881
     },
     {
       "lam": 0.02,
       "gamma": 0.5,
       "regression": 0.25,
-      "winner_log_loss": 0.6870816544317723,
+      "winner_log_loss": 0.6850383670716943,
+      "n": 881
+    },
+    {
+      "lam": 0.02,
+      "gamma": 0.3,
+      "regression": 0.0,
+      "winner_log_loss": 0.6851278098228345,
+      "n": 881
+    },
+    {
+      "lam": 0.02,
+      "gamma": 0.5,
+      "regression": 0.5,
+      "winner_log_loss": 0.6859761523257879,
       "n": 881
     },
     {
       "lam": 0.02,
       "gamma": 0.3,
       "regression": 0.25,
-      "winner_log_loss": 0.6879949528393058,
+      "winner_log_loss": 0.6862209855890017,
+      "n": 881
+    },
+    {
+      "lam": 0.02,
+      "gamma": 0.3,
+      "regression": 0.5,
+      "winner_log_loss": 0.687034999331818,
+      "n": 881
+    },
+    {
+      "lam": 0.28,
+      "gamma": 0.7,
+      "regression": 0.0,
+      "winner_log_loss": 0.6922196300392923,
+      "n": 881
+    },
+    {
+      "lam": 0.28,
+      "gamma": 0.9,
+      "regression": 0.0,
+      "winner_log_loss": 0.7116929281556149,
       "n": 881
     }
   ],
   "summary": {
-    "Pi (tuned)": {
-      "n_games": 1966,
-      "n_decisive": 1965,
-      "winner_log_loss": 0.6038322671121268,
-      "winner_brier": 0.17575522532123347,
-      "rps_3way": 0.17940728969052044,
-      "log_loss_3way": 0.7379574325132687,
-      "gd_median_abs_err": 2.136499956818203
+    "Pi (tuned + warm-up)": {
+      "n_games": 2202,
+      "n_decisive": 2201,
+      "winner_log_loss": 0.6081299831615207,
+      "winner_brier": 0.17499329426372928,
+      "rps_3way": 0.1783570032424082,
+      "log_loss_3way": 0.7408081106083104,
+      "gd_median_abs_err": 2.128132273972654
     },
-    "Pi (paper \u03bb=0.035, \u03b3=0.7)": {
-      "n_games": 1966,
-      "n_decisive": 1965,
-      "winner_log_loss": 0.6321035559426551,
-      "winner_brier": 0.22002471316551664,
-      "rps_3way": 0.22948513204451876,
-      "log_loss_3way": 0.8160553723616437,
-      "gd_median_abs_err": 2.245791387154389
+    "Pi (paper \u03bb=0.035, \u03b3=0.7 + warm-up)": {
+      "n_games": 2202,
+      "n_decisive": 2201,
+      "winner_log_loss": 0.6238736420721896,
+      "winner_brier": 0.2160689402611067,
+      "rps_3way": 0.225720482972268,
+      "log_loss_3way": 0.807070372690613,
+      "gd_median_abs_err": 2.267238579239077
+    },
+    "Pi (tuned, cold start)": {
+      "n_games": 2202,
+      "n_decisive": 2201,
+      "winner_log_loss": 0.6145922592024793,
+      "winner_brier": 0.17831443482687656,
+      "rps_3way": 0.18174941891070537,
+      "log_loss_3way": 0.7488971433378615,
+      "gd_median_abs_err": 2.142516802859475
     },
     "Dixon-Coles": {
-      "n_games": 1966,
-      "n_decisive": 1965,
-      "winner_log_loss": 0.4365813704696775,
-      "winner_brier": 0.1382384432856753,
-      "rps_3way": 0.14060513642496233,
-      "log_loss_3way": 0.5394809493230353,
-      "gd_median_abs_err": 2.010532866520183
+      "n_games": 2202,
+      "n_decisive": 2201,
+      "winner_log_loss": 0.4344728390938352,
+      "winner_brier": 0.1384616191840703,
+      "rps_3way": 0.1409078252824569,
+      "log_loss_3way": 0.538181125566687,
+      "gd_median_abs_err": 1.9665185621927495
     },
     "Dixon-Coles (unregularised, previous)": {
-      "n_games": 1966,
-      "n_decisive": 1965,
-      "winner_log_loss": 0.4500159443085891,
-      "winner_brier": 0.13641009290151598,
-      "rps_3way": 0.1379327846584752,
-      "log_loss_3way": 0.5485219630666572,
-      "gd_median_abs_err": 2.200285861691411
+      "n_games": 2202,
+      "n_decisive": 2201,
+      "winner_log_loss": 0.44615502094166254,
+      "winner_brier": 0.13658089211122912,
+      "rps_3way": 0.13819833376104726,
+      "log_loss_3way": 0.5453041353965126,
+      "gd_median_abs_err": 2.1750444559472406
     },
     "Naive (50/50; burn-in H/D/A rates)": {
-      "n_games": 1966,
-      "n_decisive": 1965,
+      "n_games": 2202,
+      "n_decisive": 2201,
       "winner_log_loss": 0.6931471805599453,
       "winner_brier": 0.25,
-      "rps_3way": 0.24931403454467033,
-      "log_loss_3way": 0.6996197513321053,
+      "rps_3way": 0.24660499101412942,
+      "log_loss_3way": 0.6933557114052957,
       "gd_median_abs_err": 2.0
     }
   },
   "paired_vs_dixon_coles": {
-    "Pi (tuned)": {
+    "Pi (tuned + warm-up)": {
       "winner_ll": {
-        "mean": 0.16725089664244924,
-        "se": 0.021392353676132486,
-        "n": 1965
+        "mean": 0.17365714406768537,
+        "se": 0.021212956400517947,
+        "n": 2201
       },
       "rps3": {
-        "mean": 0.03880215326555808,
-        "se": 0.00374362457114212,
-        "n": 1966
+        "mean": 0.037449177959951285,
+        "se": 0.0036017083637435348,
+        "n": 2202
       },
       "ll3": {
-        "mean": 0.19847648319023334,
-        "se": 0.022153619539547934,
-        "n": 1966
+        "mean": 0.20262698504162366,
+        "se": 0.02192440192623129,
+        "n": 2202
       }
     },
-    "Pi (paper \u03bb=0.035, \u03b3=0.7)": {
+    "Pi (paper \u03bb=0.035, \u03b3=0.7 + warm-up)": {
       "winner_ll": {
-        "mean": 0.1955221854729775,
-        "se": 0.015881202278808078,
-        "n": 1965
+        "mean": 0.18940080297835446,
+        "se": 0.014391384658815124,
+        "n": 2201
       },
       "rps3": {
-        "mean": 0.08887999561955638,
-        "se": 0.0043236798780849845,
-        "n": 1966
+        "mean": 0.08481265768981111,
+        "se": 0.003976576312376141,
+        "n": 2202
       },
       "ll3": {
-        "mean": 0.2765744230386084,
-        "se": 0.01710763340304483,
-        "n": 1966
+        "mean": 0.26888924712392615,
+        "se": 0.015530488299495469,
+        "n": 2202
+      }
+    },
+    "Pi (tuned, cold start)": {
+      "winner_ll": {
+        "mean": 0.18011942010864407,
+        "se": 0.02094373386259908,
+        "n": 2201
+      },
+      "rps3": {
+        "mean": 0.04084159362824848,
+        "se": 0.0036248320260700633,
+        "n": 2202
+      },
+      "ll3": {
+        "mean": 0.21071601777117455,
+        "se": 0.02167715083280008,
+        "n": 2202
       }
     },
     "Dixon-Coles (unregularised, previous)": {
       "winner_ll": {
-        "mean": 0.01343457383891154,
-        "se": 0.010061128244349517,
-        "n": 1965
+        "mean": 0.011682181847827268,
+        "se": 0.009079782503010878,
+        "n": 2201
       },
       "rps3": {
-        "mean": -0.0026723517664871558,
-        "se": 0.0013719643432853065,
-        "n": 1966
+        "mean": -0.0027094915214096434,
+        "se": 0.001290491340891089,
+        "n": 2202
       },
       "ll3": {
-        "mean": 0.00904101374362178,
-        "se": 0.010217873571768342,
-        "n": 1966
+        "mean": 0.0071230098298257025,
+        "se": 0.009231776936705193,
+        "n": 2202
       }
     }
   },
   "by_month": {
-    "Pi (tuned)": {
+    "Pi (tuned + warm-up)": {
+      "2026-03": {
+        "n_games": 1463,
+        "n_decisive": 1463,
+        "winner_log_loss": 0.5738687612233814,
+        "winner_brier": 0.16818290636959787,
+        "rps_3way": 0.17230077887838788,
+        "log_loss_3way": 0.7073051590090076,
+        "gd_median_abs_err": 2.0569189856247885
+      },
+      "2026-04": {
+        "n_games": 715,
+        "n_decisive": 714,
+        "winner_log_loss": 0.6795195606218298,
+        "winner_brier": 0.18799772718690877,
+        "rps_3way": 0.18983573989389538,
+        "log_loss_3way": 0.8100956934577698,
+        "gd_median_abs_err": 2.268934410340842
+      },
+      "2026-05": {
+        "n_games": 24,
+        "n_decisive": 24,
+        "winner_log_loss": 0.5727970410297228,
+        "winner_brier": 0.2032613101788989,
+        "rps_3way": 0.20556365069025775,
+        "log_loss_3way": 0.7188996294590098,
+        "gd_median_abs_err": 1.9689733972612777
+      }
+    },
+    "Pi (paper \u03bb=0.035, \u03b3=0.7 + warm-up)": {
+      "2026-03": {
+        "n_games": 1463,
+        "n_decisive": 1463,
+        "winner_log_loss": 0.6285101578362403,
+        "winner_brier": 0.21819893657459757,
+        "rps_3way": 0.22807576169675067,
+        "log_loss_3way": 0.8141397435041006,
+        "gd_median_abs_err": 2.330185578576975
+      },
+      "2026-04": {
+        "n_games": 715,
+        "n_decisive": 714,
+        "winner_log_loss": 0.6137056281812432,
+        "winner_brier": 0.21137418176953085,
+        "rps_3way": 0.22062756141931283,
+        "log_loss_3way": 0.7921279040819097,
+        "gd_median_abs_err": 2.23381521365038
+      },
+      "2026-05": {
+        "n_games": 24,
+        "n_decisive": 24,
+        "winner_log_loss": 0.6437377818775992,
+        "winner_brier": 0.22589698010894396,
+        "rps_3way": 0.23387323865746779,
+        "log_loss_3way": 0.821294354152719,
+        "gd_median_abs_err": 1.4147285865977948
+      }
+    },
+    "Pi (tuned, cold start)": {
       "2026-03": {
         "n_games": 1463,
         "n_decisive": 1463,
@@ -349,33 +885,22 @@
         "gd_median_abs_err": 2.1191907291702634
       },
       "2026-04": {
-        "n_games": 503,
-        "n_decisive": 502,
-        "winner_log_loss": 0.6777483435128235,
-        "winner_brier": 0.18728874904653695,
-        "rps_3way": 0.18923553226827838,
-        "log_loss_3way": 0.8073008999570603,
-        "gd_median_abs_err": 2.228843089214676
-      }
-    },
-    "Pi (paper \u03bb=0.035, \u03b3=0.7)": {
-      "2026-03": {
-        "n_games": 1463,
-        "n_decisive": 1463,
-        "winner_log_loss": 0.6358073406360581,
-        "winner_brier": 0.22173890235311733,
-        "rps_3way": 0.23132031717480162,
-        "log_loss_3way": 0.8211914894839999,
-        "gd_median_abs_err": 2.375107067283473
+        "n_games": 715,
+        "n_decisive": 714,
+        "winner_log_loss": 0.6898983560042722,
+        "winner_brier": 0.19079591955688133,
+        "rps_3way": 0.19263399640389503,
+        "log_loss_3way": 0.8210102181995076,
+        "gd_median_abs_err": 2.251308735004711
       },
-      "2026-04": {
-        "n_games": 503,
-        "n_decisive": 502,
-        "winner_log_loss": 0.621309458320247,
-        "winner_brier": 0.21502897854109457,
-        "rps_3way": 0.224147406705346,
-        "log_loss_3way": 0.8011167255425444,
-        "gd_median_abs_err": 2.1451019413419816
+      "2026-05": {
+        "n_games": 24,
+        "n_decisive": 24,
+        "winner_log_loss": 0.5762249952381148,
+        "winner_brier": 0.20423828147832643,
+        "rps_3way": 0.2062355921653818,
+        "log_loss_3way": 0.7207184989432512,
+        "gd_median_abs_err": 1.9840649655095333
       }
     },
     "Dixon-Coles": {
@@ -389,13 +914,22 @@
         "gd_median_abs_err": 2.0546014146629923
       },
       "2026-04": {
-        "n_games": 503,
-        "n_decisive": 502,
-        "winner_log_loss": 0.41605565828668883,
-        "winner_brier": 0.13031134492832944,
-        "rps_3way": 0.13385171375420563,
-        "log_loss_3way": 0.5217260803781699,
-        "gd_median_abs_err": 1.8755690246075432
+        "n_games": 715,
+        "n_decisive": 714,
+        "winner_log_loss": 0.4128052755236283,
+        "winner_brier": 0.13204200362205434,
+        "rps_3way": 0.1353438183419081,
+        "log_loss_3way": 0.5183678024835332,
+        "gd_median_abs_err": 1.8646016938924883
+      },
+      "2026-05": {
+        "n_games": 24,
+        "n_decisive": 24,
+        "winner_log_loss": 0.5212208170275884,
+        "winner_brier": 0.17724113898588634,
+        "rps_3way": 0.1835797901831356,
+        "log_loss_3way": 0.6771054909687587,
+        "gd_median_abs_err": 1.1709094911478983
       }
     },
     "Dixon-Coles (unregularised, previous)": {
@@ -409,245 +943,428 @@
         "gd_median_abs_err": 2.272085418762746
       },
       "2026-04": {
-        "n_games": 503,
-        "n_decisive": 502,
-        "winner_log_loss": 0.40600709067516094,
-        "winner_brier": 0.12606477469158264,
-        "rps_3way": 0.12914347237754786,
-        "log_loss_3way": 0.5081583337502418,
-        "gd_median_abs_err": 2.0207020299220275
+        "n_games": 715,
+        "n_decisive": 714,
+        "winner_log_loss": 0.40447777953859054,
+        "winner_brier": 0.12809239579361803,
+        "rps_3way": 0.13087360616630922,
+        "log_loss_3way": 0.5056137416873631,
+        "gd_median_abs_err": 2.0124625790181883
+      },
+      "2026-05": {
+        "n_games": 24,
+        "n_decisive": 24,
+        "winner_log_loss": 0.5301789772749494,
+        "winner_brier": 0.18313572016115065,
+        "rps_3way": 0.18839227084413723,
+        "log_loss_3way": 0.6856393051658234,
+        "gd_median_abs_err": 1.085523293582876
       }
     }
   },
+  "by_phase": {
+    "Pi (tuned + warm-up)": {
+      "regular season": {
+        "n_games": 1966,
+        "n_decisive": 1965,
+        "winner_log_loss": 0.5991095411502265,
+        "winner_brier": 0.17256153858869383,
+        "rps_3way": 0.17613390748397467,
+        "log_loss_3way": 0.7315394871058075,
+        "gd_median_abs_err": 2.115164186131478
+      },
+      "state playoffs": {
+        "n_games": 236,
+        "n_decisive": 236,
+        "winner_log_loss": 0.6832366295691172,
+        "winner_brier": 0.19524075147324058,
+        "rps_3way": 0.1968765212978331,
+        "log_loss_3way": 0.8180204572435693,
+        "gd_median_abs_err": 2.2193253406957867
+      }
+    },
+    "Pi (paper \u03bb=0.035, \u03b3=0.7 + warm-up)": {
+      "regular season": {
+        "n_games": 1966,
+        "n_decisive": 1965,
+        "winner_log_loss": 0.6252855467068366,
+        "winner_brier": 0.21673110412803842,
+        "rps_3way": 0.2264493315468873,
+        "log_loss_3way": 0.8094499601641488,
+        "gd_median_abs_err": 2.267238579239077
+      },
+      "state playoffs": {
+        "n_games": 236,
+        "n_decisive": 236,
+        "winner_log_loss": 0.6121177411947281,
+        "winner_brier": 0.21055558433517066,
+        "rps_3way": 0.21964880374471926,
+        "log_loss_3way": 0.7872471990763265,
+        "gd_median_abs_err": 2.2780259040042856
+      }
+    },
+    "Pi (tuned, cold start)": {
+      "regular season": {
+        "n_games": 1966,
+        "n_decisive": 1965,
+        "winner_log_loss": 0.6038322671121268,
+        "winner_brier": 0.17575522532123347,
+        "rps_3way": 0.17940728969052044,
+        "log_loss_3way": 0.7379574325132687,
+        "gd_median_abs_err": 2.136499956818203
+      },
+      "state playoffs": {
+        "n_games": 236,
+        "n_decisive": 236,
+        "winner_log_loss": 0.7041828713107109,
+        "winner_brier": 0.1996231071937778,
+        "rps_3way": 0.20126054622800874,
+        "log_loss_3way": 0.8400304970715448,
+        "gd_median_abs_err": 2.2225030652780804
+      }
+    },
+    "Dixon-Coles": {
+      "regular season": {
+        "n_games": 1966,
+        "n_decisive": 1965,
+        "winner_log_loss": 0.4365813704696775,
+        "winner_brier": 0.1382384432856753,
+        "rps_3way": 0.14060513642496233,
+        "log_loss_3way": 0.5394809493230353,
+        "gd_median_abs_err": 2.010532866520183
+      },
+      "state playoffs": {
+        "n_games": 236,
+        "n_decisive": 236,
+        "winner_log_loss": 0.4169166350534533,
+        "winner_brier": 0.14031984223638427,
+        "rps_3way": 0.14342937737497508,
+        "log_loss_3way": 0.5273529327489702,
+        "gd_median_abs_err": 1.592841503674179
+      }
+    },
+    "Dixon-Coles (unregularised, previous)": {
+      "regular season": {
+        "n_games": 1966,
+        "n_decisive": 1965,
+        "winner_log_loss": 0.4500159443085891,
+        "winner_brier": 0.13641009290151598,
+        "rps_3way": 0.1379327846584752,
+        "log_loss_3way": 0.5485219630666572,
+        "gd_median_abs_err": 2.200285861691411
+      },
+      "state playoffs": {
+        "n_games": 236,
+        "n_decisive": 236,
+        "winner_log_loss": 0.4140079259585661,
+        "winner_brier": 0.13800301264973044,
+        "rps_3way": 0.1404104928104399,
+        "log_loss_3way": 0.5184979947206472,
+        "gd_median_abs_err": 1.7949585791608205
+      }
+    }
+  },
+  "history_games": [
+    199,
+    199,
+    233
+  ],
+  "cold_start_params": {
+    "lam": 0.2,
+    "gamma": 0.9,
+    "season_regression": 0.25
+  },
   "calibration": {
-    "Pi (tuned)": [
+    "Pi (tuned + warm-up)": [
       {
         "bin": "0.0-0.1",
-        "n": 314,
-        "mean_pred": 0.028123333118033646,
-        "mean_actual": 0.10509554140127389
+        "n": 332,
+        "mean_pred": 0.025235768535945162,
+        "mean_actual": 0.14457831325301204
       },
       {
         "bin": "0.1-0.2",
-        "n": 130,
-        "mean_pred": 0.15439087865280637,
-        "mean_actual": 0.3
+        "n": 152,
+        "mean_pred": 0.1521055863069059,
+        "mean_actual": 0.3026315789473684
       },
       {
         "bin": "0.2-0.3",
-        "n": 154,
-        "mean_pred": 0.2505822560270016,
-        "mean_actual": 0.2662337662337662
+        "n": 165,
+        "mean_pred": 0.25341249383833264,
+        "mean_actual": 0.3090909090909091
       },
       {
         "bin": "0.3-0.4",
-        "n": 171,
-        "mean_pred": 0.35190430322077987,
-        "mean_actual": 0.34502923976608185
+        "n": 179,
+        "mean_pred": 0.34835087658670805,
+        "mean_actual": 0.41899441340782123
       },
       {
         "bin": "0.4-0.5",
-        "n": 171,
-        "mean_pred": 0.4475959304276975,
-        "mean_actual": 0.47368421052631576
+        "n": 177,
+        "mean_pred": 0.44662619771122697,
+        "mean_actual": 0.5141242937853108
       },
       {
         "bin": "0.5-0.6",
         "n": 211,
-        "mean_pred": 0.5497660400812902,
-        "mean_actual": 0.5876777251184834
+        "mean_pred": 0.5470294575421234,
+        "mean_actual": 0.6255924170616114
       },
       {
         "bin": "0.6-0.7",
-        "n": 174,
-        "mean_pred": 0.6511504647966376,
-        "mean_actual": 0.6666666666666666
+        "n": 194,
+        "mean_pred": 0.6481775051900437,
+        "mean_actual": 0.7371134020618557
       },
       {
         "bin": "0.7-0.8",
-        "n": 166,
-        "mean_pred": 0.7472322215161228,
-        "mean_actual": 0.7650602409638554
+        "n": 194,
+        "mean_pred": 0.7482339273706315,
+        "mean_actual": 0.7680412371134021
       },
       {
         "bin": "0.8-0.9",
-        "n": 124,
-        "mean_pred": 0.8551198110952076,
-        "mean_actual": 0.8145161290322581
+        "n": 165,
+        "mean_pred": 0.8484550177736101,
+        "mean_actual": 0.8424242424242424
       },
       {
         "bin": "0.9-1.0",
-        "n": 350,
-        "mean_pred": 0.9760327283050498,
-        "mean_actual": 0.8942857142857142
+        "n": 432,
+        "mean_pred": 0.977238176138657,
+        "mean_actual": 0.9166666666666666
       }
     ],
-    "Pi (paper \u03bb=0.035, \u03b3=0.7)": [
+    "Pi (paper \u03bb=0.035, \u03b3=0.7 + warm-up)": [
       {
         "bin": "0.1-0.2",
         "n": 1,
-        "mean_pred": 0.16102803595488158,
+        "mean_pred": 0.15384245381166958,
         "mean_actual": 0.0
       },
       {
         "bin": "0.2-0.3",
-        "n": 10,
-        "mean_pred": 0.26304348451282566,
-        "mean_actual": 0.1
+        "n": 15,
+        "mean_pred": 0.257129740353855,
+        "mean_actual": 0.2
       },
       {
         "bin": "0.3-0.4",
-        "n": 123,
-        "mean_pred": 0.3656545504191116,
-        "mean_actual": 0.11382113821138211
+        "n": 173,
+        "mean_pred": 0.3660341227287927,
+        "mean_actual": 0.1907514450867052
       },
       {
         "bin": "0.4-0.5",
-        "n": 801,
-        "mean_pred": 0.4615657176461127,
-        "mean_actual": 0.3196004993757803
+        "n": 814,
+        "mean_pred": 0.4605896604255492,
+        "mean_actual": 0.36977886977886976
       },
       {
         "bin": "0.5-0.6",
-        "n": 878,
-        "mean_pred": 0.5385305617199357,
-        "mean_actual": 0.7107061503416856
+        "n": 939,
+        "mean_pred": 0.5411862623184329,
+        "mean_actual": 0.7358892438764644
       },
       {
         "bin": "0.6-0.7",
-        "n": 140,
-        "mean_pred": 0.6343123402371655,
-        "mean_actual": 0.9071428571428571
+        "n": 234,
+        "mean_pred": 0.6389879516401363,
+        "mean_actual": 0.9316239316239316
       },
       {
         "bin": "0.7-0.8",
-        "n": 12,
-        "mean_pred": 0.7343336546041405,
-        "mean_actual": 1.0
+        "n": 25,
+        "mean_pred": 0.7436449411180968,
+        "mean_actual": 0.96
+      }
+    ],
+    "Pi (tuned, cold start)": [
+      {
+        "bin": "0.0-0.1",
+        "n": 327,
+        "mean_pred": 0.028846228759735287,
+        "mean_actual": 0.14067278287461774
+      },
+      {
+        "bin": "0.1-0.2",
+        "n": 141,
+        "mean_pred": 0.15520532617732466,
+        "mean_actual": 0.3546099290780142
+      },
+      {
+        "bin": "0.2-0.3",
+        "n": 167,
+        "mean_pred": 0.2518805450055025,
+        "mean_actual": 0.32335329341317365
+      },
+      {
+        "bin": "0.3-0.4",
+        "n": 184,
+        "mean_pred": 0.352090982343049,
+        "mean_actual": 0.391304347826087
+      },
+      {
+        "bin": "0.4-0.5",
+        "n": 192,
+        "mean_pred": 0.4483682123107409,
+        "mean_actual": 0.53125
+      },
+      {
+        "bin": "0.5-0.6",
+        "n": 231,
+        "mean_pred": 0.5504839597632022,
+        "mean_actual": 0.6233766233766234
+      },
+      {
+        "bin": "0.6-0.7",
+        "n": 193,
+        "mean_pred": 0.6518024893596639,
+        "mean_actual": 0.6994818652849741
+      },
+      {
+        "bin": "0.7-0.8",
+        "n": 199,
+        "mean_pred": 0.7490902711750992,
+        "mean_actual": 0.8040201005025126
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 152,
+        "mean_pred": 0.853661273686876,
+        "mean_actual": 0.8486842105263158
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 415,
+        "mean_pred": 0.9752783545021381,
+        "mean_actual": 0.9108433734939759
       }
     ],
     "Dixon-Coles": [
       {
         "bin": "0.0-0.1",
-        "n": 464,
-        "mean_pred": 0.02841892663672875,
-        "mean_actual": 0.07112068965517242
+        "n": 466,
+        "mean_pred": 0.02856212044494474,
+        "mean_actual": 0.07510729613733906
       },
       {
         "bin": "0.1-0.2",
-        "n": 156,
-        "mean_pred": 0.1476109017572218,
-        "mean_actual": 0.1987179487179487
+        "n": 161,
+        "mean_pred": 0.14781499953767088,
+        "mean_actual": 0.2236024844720497
       },
       {
         "bin": "0.2-0.3",
-        "n": 130,
-        "mean_pred": 0.2522287302334158,
-        "mean_actual": 0.34615384615384615
+        "n": 144,
+        "mean_pred": 0.2522849173213749,
+        "mean_actual": 0.4097222222222222
       },
       {
         "bin": "0.3-0.4",
-        "n": 108,
-        "mean_pred": 0.3492302634698916,
-        "mean_actual": 0.4166666666666667
+        "n": 119,
+        "mean_pred": 0.34971426122285676,
+        "mean_actual": 0.47058823529411764
       },
       {
         "bin": "0.4-0.5",
-        "n": 116,
-        "mean_pred": 0.4553681485604066,
-        "mean_actual": 0.5258620689655172
+        "n": 135,
+        "mean_pred": 0.45388866522469967,
+        "mean_actual": 0.5925925925925926
       },
       {
         "bin": "0.5-0.6",
-        "n": 117,
-        "mean_pred": 0.5492976077793174,
-        "mean_actual": 0.6068376068376068
+        "n": 140,
+        "mean_pred": 0.5494089084888221,
+        "mean_actual": 0.6714285714285714
       },
       {
         "bin": "0.6-0.7",
-        "n": 127,
-        "mean_pred": 0.6487692775015976,
-        "mean_actual": 0.7007874015748031
+        "n": 148,
+        "mean_pred": 0.6495177331820599,
+        "mean_actual": 0.7432432432432432
       },
       {
         "bin": "0.7-0.8",
-        "n": 125,
-        "mean_pred": 0.7533492254381893,
-        "mean_actual": 0.776
+        "n": 148,
+        "mean_pred": 0.7543588897468984,
+        "mean_actual": 0.8108108108108109
       },
       {
         "bin": "0.8-0.9",
-        "n": 166,
-        "mean_pred": 0.8539427809121426,
-        "mean_actual": 0.7891566265060241
+        "n": 199,
+        "mean_pred": 0.853260493332365,
+        "mean_actual": 0.8241206030150754
       },
       {
         "bin": "0.9-1.0",
-        "n": 456,
-        "mean_pred": 0.9733293017318865,
-        "mean_actual": 0.9451754385964912
+        "n": 541,
+        "mean_pred": 0.9726914813638141,
+        "mean_actual": 0.9537892791127541
       }
     ],
     "Dixon-Coles (unregularised, previous)": [
       {
         "bin": "0.0-0.1",
-        "n": 528,
-        "mean_pred": 0.02656074940732462,
-        "mean_actual": 0.08522727272727272
+        "n": 531,
+        "mean_pred": 0.02666432120716354,
+        "mean_actual": 0.0903954802259887
       },
       {
         "bin": "0.1-0.2",
-        "n": 136,
-        "mean_pred": 0.14235650271828448,
-        "mean_actual": 0.25
+        "n": 146,
+        "mean_pred": 0.14363189402456664,
+        "mean_actual": 0.3013698630136986
       },
       {
         "bin": "0.2-0.3",
-        "n": 106,
-        "mean_pred": 0.24802534971734977,
-        "mean_actual": 0.37735849056603776
+        "n": 116,
+        "mean_pred": 0.24877856197557266,
+        "mean_actual": 0.43103448275862066
       },
       {
         "bin": "0.3-0.4",
-        "n": 94,
-        "mean_pred": 0.34459206919254265,
-        "mean_actual": 0.35106382978723405
+        "n": 104,
+        "mean_pred": 0.3450578016178796,
+        "mean_actual": 0.41346153846153844
       },
       {
         "bin": "0.4-0.5",
-        "n": 109,
-        "mean_pred": 0.45044988157403887,
-        "mean_actual": 0.48623853211009177
+        "n": 125,
+        "mean_pred": 0.44979720743614116,
+        "mean_actual": 0.552
       },
       {
         "bin": "0.5-0.6",
-        "n": 110,
-        "mean_pred": 0.5488002822440371,
-        "mean_actual": 0.6727272727272727
+        "n": 126,
+        "mean_pred": 0.5496744204519932,
+        "mean_actual": 0.7142857142857143
       },
       {
         "bin": "0.6-0.7",
-        "n": 115,
-        "mean_pred": 0.650626599251922,
-        "mean_actual": 0.6086956521739131
+        "n": 138,
+        "mean_pred": 0.6520798641063925,
+        "mean_actual": 0.6739130434782609
       },
       {
         "bin": "0.7-0.8",
-        "n": 109,
-        "mean_pred": 0.7502666573963578,
-        "mean_actual": 0.8256880733944955
+        "n": 131,
+        "mean_pred": 0.7505860752397564,
+        "mean_actual": 0.8549618320610687
       },
       {
         "bin": "0.8-0.9",
-        "n": 136,
-        "mean_pred": 0.8553407504085403,
-        "mean_actual": 0.7573529411764706
+        "n": 166,
+        "mean_pred": 0.8541514384316912,
+        "mean_actual": 0.8012048192771084
       },
       {
         "bin": "0.9-1.0",
-        "n": 522,
-        "mean_pred": 0.9743130728848302,
-        "mean_actual": 0.9425287356321839
+        "n": 618,
+        "mean_pred": 0.974499351276062,
+        "mean_actual": 0.9514563106796117
       }
     ]
   },
@@ -655,162 +1372,162 @@
     {
       "lam": 0.02,
       "gamma": 0.3,
-      "winner_log_loss": 0.6669933652004332
+      "winner_log_loss": 0.6649379307140596
     },
     {
       "lam": 0.02,
       "gamma": 0.5,
-      "winner_log_loss": 0.662573853635665
+      "winner_log_loss": 0.6602398615607665
     },
     {
       "lam": 0.02,
       "gamma": 0.7,
-      "winner_log_loss": 0.6581561764804814
+      "winner_log_loss": 0.6555460488761956
     },
     {
       "lam": 0.02,
       "gamma": 0.9,
-      "winner_log_loss": 0.6537450927046932
+      "winner_log_loss": 0.650863356235307
     },
     {
       "lam": 0.035,
       "gamma": 0.3,
-      "winner_log_loss": 0.6473420936213783
+      "winner_log_loss": 0.6437353346855584
     },
     {
       "lam": 0.035,
       "gamma": 0.5,
-      "winner_log_loss": 0.6396736936138763
+      "winner_log_loss": 0.6356371032757826
     },
     {
       "lam": 0.035,
       "gamma": 0.7,
-      "winner_log_loss": 0.6321035559426551
+      "winner_log_loss": 0.6276811698087464
     },
     {
       "lam": 0.035,
       "gamma": 0.9,
-      "winner_log_loss": 0.624672139755632
+      "winner_log_loss": 0.619920813988683
     },
     {
       "lam": 0.05,
       "gamma": 0.3,
-      "winner_log_loss": 0.6283437171733486
+      "winner_log_loss": 0.6234219798288272
     },
     {
       "lam": 0.05,
       "gamma": 0.5,
-      "winner_log_loss": 0.6178343022984936
+      "winner_log_loss": 0.6125380221028001
     },
     {
       "lam": 0.05,
       "gamma": 0.7,
-      "winner_log_loss": 0.6077439026216765
+      "winner_log_loss": 0.6022464993786305
     },
     {
       "lam": 0.05,
       "gamma": 0.9,
-      "winner_log_loss": 0.5981978276285272
+      "winner_log_loss": 0.5927125341952816
     },
     {
       "lam": 0.07,
       "gamma": 0.3,
-      "winner_log_loss": 0.6053829880176681
+      "winner_log_loss": 0.599539286536719
     },
     {
       "lam": 0.07,
       "gamma": 0.5,
-      "winner_log_loss": 0.5923461054027381
+      "winner_log_loss": 0.586778791244208
     },
     {
       "lam": 0.07,
       "gamma": 0.7,
-      "winner_log_loss": 0.5806357841650871
+      "winner_log_loss": 0.5758953120194286
     },
     {
       "lam": 0.07,
       "gamma": 0.9,
-      "winner_log_loss": 0.5705237549060421
+      "winner_log_loss": 0.567364772841826
     },
     {
       "lam": 0.1,
       "gamma": 0.3,
-      "winner_log_loss": 0.5801276854199593
+      "winner_log_loss": 0.5761037974476115
     },
     {
       "lam": 0.1,
       "gamma": 0.5,
-      "winner_log_loss": 0.5673267945194969
+      "winner_log_loss": 0.565630119177683
     },
     {
       "lam": 0.1,
       "gamma": 0.7,
-      "winner_log_loss": 0.5579297028443285
+      "winner_log_loss": 0.5580039439813823
     },
     {
       "lam": 0.1,
       "gamma": 0.9,
-      "winner_log_loss": 0.551316645609435
+      "winner_log_loss": 0.5538373199942138
     },
     {
       "lam": 0.14,
       "gamma": 0.3,
-      "winner_log_loss": 0.5716973894808697
+      "winner_log_loss": 0.5722820884101627
     },
     {
       "lam": 0.14,
       "gamma": 0.5,
-      "winner_log_loss": 0.5646352582147927
+      "winner_log_loss": 0.5694804851771322
     },
     {
       "lam": 0.14,
       "gamma": 0.7,
-      "winner_log_loss": 0.5631231632085154
+      "winner_log_loss": 0.5695577204355976
     },
     {
       "lam": 0.14,
       "gamma": 0.9,
-      "winner_log_loss": 0.5621438035520812
+      "winner_log_loss": 0.5687696189176374
     },
     {
       "lam": 0.2,
       "gamma": 0.3,
-      "winner_log_loss": 0.6032502071608756
+      "winner_log_loss": 0.6053420377863106
     },
     {
       "lam": 0.2,
       "gamma": 0.5,
-      "winner_log_loss": 0.5979768915254831
+      "winner_log_loss": 0.6019912324176067
     },
     {
       "lam": 0.2,
       "gamma": 0.7,
-      "winner_log_loss": 0.5989079023255821
+      "winner_log_loss": 0.6037779522893053
     },
     {
       "lam": 0.2,
       "gamma": 0.9,
-      "winner_log_loss": 0.6038322671121268
+      "winner_log_loss": 0.6081299831615206
     },
     {
       "lam": 0.28,
       "gamma": 0.3,
-      "winner_log_loss": 0.6555854177775827
+      "winner_log_loss": 0.6532572857913411
     },
     {
       "lam": 0.28,
       "gamma": 0.5,
-      "winner_log_loss": 0.6528108498266787
+      "winner_log_loss": 0.6527904713769725
     },
     {
       "lam": 0.28,
       "gamma": 0.7,
-      "winner_log_loss": 0.6528110017998038
+      "winner_log_loss": 0.6564782809323506
     },
     {
       "lam": 0.28,
       "gamma": 0.9,
-      "winner_log_loss": 0.6627269475734903
+      "winner_log_loss": 0.6718918760323552
     }
   ],
   "dc_strength_prior_sigma": 1.25,
@@ -819,49 +1536,57 @@
       "sigma": 0.25,
       "burn-in (Feb)": 0.6202899525657386,
       "2026-03": 0.492183430923575,
-      "2026-04": 0.5214496451805299
+      "2026-04": 0.5250482976954028,
+      "2026-05": 0.6199345694060198
     },
     {
       "sigma": 0.5,
       "burn-in (Feb)": 0.6338528347378234,
       "2026-03": 0.45609813707026065,
-      "2026-04": 0.4713900125349021
+      "2026-04": 0.47028269212177465,
+      "2026-05": 0.5538782912606751
     },
     {
       "sigma": 0.75,
       "burn-in (Feb)": 0.6774665316328979,
       "2026-03": 0.4477322237041109,
-      "2026-04": 0.4402424886014332
+      "2026-04": 0.4375333571440598,
+      "2026-05": 0.5291011778209637
     },
     {
       "sigma": 1.0,
       "burn-in (Feb)": 0.7261650781265464,
       "2026-03": 0.44454814292223754,
-      "2026-04": 0.42411479872368024
+      "2026-04": 0.4209113698323331,
+      "2026-05": 0.5221990143850775
     },
     {
       "sigma": 1.5,
       "burn-in (Feb)": 0.8222715891588177,
       "2026-03": 0.44377300680731174,
-      "2026-04": 0.4118918921349853
+      "2026-04": 0.4087662836843516,
+      "2026-05": 0.5219564105271325
     },
     {
       "sigma": 2.0,
       "burn-in (Feb)": 0.9079120570721618,
       "2026-03": 0.4451768954334728,
-      "2026-04": 0.40834956127820865
+      "2026-04": 0.4055718961235995,
+      "2026-05": 0.5240878623777353
     },
     {
       "sigma": 3.0,
       "burn-in (Feb)": 1.0555684170140431,
       "2026-03": 0.44783832071469576,
-      "2026-04": 0.4065815772859823
+      "2026-04": 0.40432690150376327,
+      "2026-05": 0.5269189372377902
     },
     {
       "sigma": null,
       "burn-in (Feb)": 2.4308117906478803,
       "2026-03": 0.46511672662163134,
-      "2026-04": 0.40600709067516094
+      "2026-04": 0.40447777953859054,
+      "2026-05": 0.5301789772749494
     }
   ]
 }

@@ -54,6 +54,9 @@ def main() -> None:
                     help="days at the start of the test season that are not scored")
     ap.add_argument("--dc-refit-days", type=int, default=1)
     ap.add_argument("--out-dir", default="reports")
+    ap.add_argument("--tune-on", choices=["auto", "history", "burn-in"], default="auto",
+                    help="auto: history when every history season has >=1000 games "
+                         "(full seasons), else the test season's burn-in window")
     args = ap.parse_args()
 
     test, team_class = bt.load_season(args.test)
@@ -72,30 +75,43 @@ def main() -> None:
              score_from.date())
 
     # ---- 1. Grid search --------------------------------------------------
-    if len(history) >= 2:
+    burn_desc = f"{start.date()} → {(score_from - pd.Timedelta(days=1)).date()}"
+    tune_on = args.tune_on
+    if tune_on == "auto":
+        full = len(history) >= 2 and all(len(h) >= 1000 for h in history)
+        tune_on = "history" if full else "burn-in"
+    if tune_on == "history":
         tune_desc = (f"walk-forward over {len(history) - 1} history season(s) "
                      f"after warming up on 1")
         grid = bt.grid_search(history[1:], team_class, warmup=history[:1],
                               regressions=bt.DEFAULT_REGRESSIONS)
-    elif len(history) == 1:
-        h0 = history[0]
-        hs = h0["date"].min().normalize()
-        tune_desc = "walk-forward over the single history season (cold start, burn-in excluded)"
-        grid = bt.grid_search([h0], team_class,
-                              score_window=(hs + pd.Timedelta(days=args.burn_in_days),
-                                            h0["date"].max() + pd.Timedelta(days=1)))
+    elif history:
+        tune_desc = (f"test season's unscored burn-in window ({burn_desc}), Pi warmed up on "
+                     f"{len(history)} prior season(s) ({sum(len(h) for h in history)} games); "
+                     f"λ, γ and between-season regression searched jointly")
+        grid = bt.grid_search([test], team_class, warmup=history, score_window=(start, score_from),
+                              regressions=bt.DEFAULT_REGRESSIONS)
     else:
         tune_desc = (f"NO prior seasons available — tuned on the test season's unscored "
-                     f"burn-in window ({start.date()} → {(score_from - pd.Timedelta(days=1)).date()}), "
-                     f"cold start")
+                     f"burn-in window ({burn_desc}), cold start")
         grid = bt.grid_search([test], team_class, score_window=(start, score_from))
     best = grid[0].params
     log.info("best Pi params: lam=%.3f gamma=%.2f r=%.2f", best.lam, best.gamma, best.season_regression)
+    cold_best = None
+    if history:
+        cold_grid = bt.grid_search([test], team_class, score_window=(start, score_from))
+        cold_best = cold_grid[0].params
+        log.info("best cold-start Pi params: lam=%.3f gamma=%.2f", cold_best.lam, cold_best.gamma)
 
     # ---- 2. Walk-forward on the test season ------------------------------
+    warm = " + warm-up" if history else ""
     preds = {
-        "Pi (tuned)": bt.pi_walk_forward(test, best, team_class, history=history),
-        "Pi (paper λ=0.035, γ=0.7)": bt.pi_walk_forward(test, PAPER, team_class, history=history),
+        f"Pi (tuned{warm})": bt.pi_walk_forward(test, best, team_class, history=history),
+        f"Pi (paper λ=0.035, γ=0.7{warm})": bt.pi_walk_forward(test, PAPER, team_class, history=history),
+    }
+    if cold_best is not None:
+        preds["Pi (tuned, cold start)"] = bt.pi_walk_forward(test, cold_best, team_class)
+    preds |= {
         "Dixon-Coles": bt.dc_walk_forward(test, refit_days=args.dc_refit_days),
         "Dixon-Coles (unregularised, previous)": bt.dc_walk_forward(
             test, refit_days=args.dc_refit_days, strength_prior_sigma=None),
@@ -129,6 +145,13 @@ def main() -> None:
         n: {m: bt.paired_diff(scores[n][m], dc_s[m]) for m in ("winner_ll", "rps3", "ll3")}
         for n in preds if n != "Dixon-Coles"
     }
+
+    by_phase = {}
+    for n in preds:
+        s_ = scores[n].copy()
+        po = scored[n].get("is_playoff", pd.Series(False, index=scored[n].index))
+        s_["phase"] = np.where(po.fillna(False).astype(bool).values, "state playoffs", "regular season")
+        by_phase[n] = {ph_: bt.summarize(g) for ph_, g in s_.groupby("phase")}
 
     by_month = {}
     for n in preds:
@@ -172,6 +195,9 @@ def main() -> None:
         "summary": summary,
         "paired_vs_dixon_coles": paired,
         "by_month": by_month,
+        "by_phase": by_phase,
+        "history_games": [int(len(h)) for h in history],
+        "cold_start_params": vars(cold_best) if cold_best else None,
         "calibration": {n: bt.calibration_table(scored[n]) for n in preds},
         "sensitivity_in_sample": sens,
         "dc_strength_prior_sigma": dixon_coles.STRENGTH_PRIOR_SIGMA,
@@ -189,12 +215,16 @@ def render_markdown(r: dict) -> str:
     L.append("# Pi ratings vs Dixon-Coles — walk-forward backtest\n")
     L.append(f"- Test season: `{r['test_source']}`; scored games {r['scoring_window'][0]} → "
              f"{r['scoring_window'][1]}")
-    L.append(f"- Prior seasons for Pi warm-up: {', '.join(r['history_sources']) or '**none available**'}")
+    hist = ", ".join(f"{s} ({n} games)" for s, n in zip(r["history_sources"], r.get("history_games", [])))
+    L.append(f"- Prior seasons for Pi warm-up: {hist or '**none available**'}")
     bp = r["best_params"]
     L.append(f"- Pi λ/γ selection: {r['tuning']}")
     L.append(f"- Selected: λ = {bp['lam']}, γ = {bp['gamma']}, between-season regression = "
              f"{bp['season_regression']}"
-             + ("" if len(r["history_sources"]) >= 2 else " (not tunable without ≥2 prior seasons)"))
+             + ("" if r["history_sources"] else " (not tunable without prior seasons)"))
+    if r.get("cold_start_params"):
+        cp = r["cold_start_params"]
+        L.append(f"- Cold-start Pi for comparison (no warm-up, tuned the same way): λ = {cp['lam']}, γ = {cp['gamma']}")
     L.append(f"- Dixon-Coles: strength prior σ = {r['dc_strength_prior_sigma']} on log attack/defence; "
              "refit daily on current-season games (as production does).")
     L.append("- Every game predicted from results on earlier dates only. Both models go through the same "
@@ -220,6 +250,17 @@ def render_markdown(r: dict) -> str:
         cells = [f"{d[m]['mean']:+.4f} ± {d[m]['se']:.4f}" for m in ("winner_ll", "rps3", "ll3")]
         L.append(f"| {n} | " + " | ".join(cells) + " |")
     L.append("\n(± one standard error of the per-game mean difference.)\n")
+
+    L.append("## Regular season vs state playoffs (winner log loss / 3-way RPS)\n")
+    phases = sorted({p for v in r["by_phase"].values() for p in v}, reverse=True)
+    L.append("| Model | " + " | ".join(phases) + " |")
+    L.append("|---|" + "---|" * len(phases))
+    for n, bp in r["by_phase"].items():
+        cells = [f"{_fmt(bp[p]['winner_log_loss'])} / {_fmt(bp[p]['rps_3way'])} (n={bp[p]['n_games']})"
+                 if p in bp else "—" for p in phases]
+        L.append(f"| {n} | " + " | ".join(cells) + " |")
+    L.append("\nPlayoff dates are nominal by round (GHSA exports carry none) and playoff games are "
+             "treated as neutral-site (exports don't name the host).\n")
 
     L.append("## By month (winner log loss / 3-way RPS)\n")
     months = sorted({m for v in r["by_month"].values() for m in v})
