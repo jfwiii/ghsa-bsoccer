@@ -1,0 +1,47 @@
+"""Tests for pipeline/regions.py."""
+
+import pandas as pd
+
+from pipeline import regions
+
+# Page order as the alignment scraper returns it: Class A headings and the
+# footer weren't recognised, so they and their schools inherit "8-AA".
+RAW = {
+    "Rockmart": ["7-AA", "AA"],
+    "East Jackson": ["8-AA", "AA"],
+    "Hebron Christian": ["8-AA", "AA"],
+    "A Division I (77)": ["8-AA", "AA"],
+    "1-A Division I (7)": ["8-AA", "AA"],
+    "Thomasville": ["8-AA", "AA"],
+    "8-A Division I (8)": ["8-AA", "AA"],
+    "Athens Academy": ["8-AA", "AA"],
+    "A Division II (79)": ["8-AA", "AA"],
+    "3-A Division II (12)": ["8-AA", "AA"],
+    "Savannah": ["8-AA", "AA"],
+    "457 Schools": ["8-AA", "AA"],
+    "** - Schools Not Playing Varsity Football (45)": ["8-AA", "AA"],
+    "NR - Schools Playing a Non-Region Football Schedule (3)": ["8-AA", "AA"],
+}
+
+
+def test_repair_relabels_class_a_and_drops_headings():
+    fixed = regions.repair_region_map(RAW)
+    assert fixed == {
+        "Rockmart": ("7-AA", "AA"),
+        "East Jackson": ("8-AA", "AA"),
+        "Hebron Christian": ("8-AA", "AA"),
+        "Thomasville": ("1-A DI", "A DI"),
+        "Athens Academy": ("8-A DI", "A DI"),
+        "Savannah": ("3-A DII", "A DII"),
+    }
+
+
+def test_resolve_whole_names_only():
+    teams = pd.DataFrame(
+        [(1, "Rockmart", "AA"), (2, "East Jackson", "AA"),
+         (3, "Hebron Christian (Private)", "AA"), (4, "Thomasville", "A DI"),
+         (5, "Savannah Arts Academy", "AA"), (6, "Athens Academy (Private)", "Private")],
+        columns=["team_id", "name", "class"])
+    out = regions.resolve_region_alignments(RAW, teams)
+    # "Savannah" (A DII) no longer lands on Savannah Arts Academy
+    assert out == {1: "7-AA", 2: "8-AA", 3: "8-AA", 4: "1-A DI", 6: "8-A DI"}

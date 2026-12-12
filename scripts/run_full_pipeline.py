@@ -36,6 +36,7 @@ from pipeline.scrape_maxpreps import MaxPrepsAbort, MaxPrepsClient, discover_slu
 from pipeline.brackets import ingest_all_brackets, save_brackets, load_brackets
 from pipeline import archive as archive_module
 from pipeline import playoff_history
+from pipeline import regions as regions_module
 from model import massey as massey_module
 from model import dixon_coles
 from model import simulate as sim_module
@@ -55,29 +56,6 @@ DATA_DIR = Path("data")
 
 # Mini-mode: a handful of team IDs for fast integration testing
 MINI_TEAM_IDS = [76, 38, 611, 100, 200, 300, 400, 500, 600, 700]
-
-
-def _resolve_region_alignments(region_map: dict, teams_raw: list[dict]) -> dict[int, str]:
-    """Fuzzy-match region alignment school names to team_ids, class-scoped."""
-    from rapidfuzz import fuzz, process as fz_process
-    class_teams: dict[str, list[tuple[str, int]]] = {}
-    for t in teams_raw:
-        cls = t.get("class", "")
-        if cls and t.get("name"):
-            class_teams.setdefault(cls, []).append((t["name"], int(t["team_id"])))
-
-    result: dict[int, str] = {}
-    for school_name, (region_label, school_class) in region_map.items():
-        candidates = class_teams.get(school_class, [])
-        if not candidates:
-            continue
-        names = [n for n, _ in candidates]
-        match = fz_process.extractOne(school_name, names, scorer=fuzz.WRatio)
-        if match and match[1] >= 80:
-            tid = candidates[names.index(match[0])][1]
-            result[tid] = region_label
-    log.info("region alignment: matched %d/%d teams", len(result), len(region_map))
-    return result
 
 
 def _ghsa_region_sort(
@@ -503,6 +481,12 @@ def run_from_season(season_dir: Path, args) -> None:
     teams_df, _, team_regions, coverage = archive_module.load_season_ratings(
         season_dir / "ratings.json")
     games_df, _ = archive_module.load_season_games(season_dir)  # + state playoffs, if ingested
+    # Re-resolve regions from the season's saved alignment page when there is
+    # one, so fixes to the alignment parsing reach archived seasons too.
+    align = season_dir / "region_alignments.json"
+    if align.exists():
+        team_regions = regions_module.resolve_region_alignments(
+            json.loads(align.read_text()), teams_df)
     log.info("loaded archived season %s: %d teams, %d games",
              season_dir, len(teams_df), len(games_df))
     brackets = None
@@ -555,7 +539,11 @@ def main():
     log.info("=== M1b: Region alignments ===")
     try:
         region_map = scrape_region_alignments()
-        team_regions = _resolve_region_alignments(region_map, teams_raw)
+        if not mini:
+            regions_module.save_region_map(
+                region_map, archive_module.SEASONS_DIR / archive_module.season_label())
+        team_regions = regions_module.resolve_region_alignments(
+            region_map, pd.DataFrame(teams_raw))
     except Exception as e:
         log.warning("Region alignment scrape failed: %s — regions will be unassigned", e)
         team_regions = {}

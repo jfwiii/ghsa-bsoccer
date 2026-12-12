@@ -680,14 +680,12 @@ function renderBrackets() {
 
   // GHSA seeds by region finish (region champ, runner-up, ...), so the card
   // shows "region·place" from the ratings, e.g. 7·1 = Region 7 champion.
-  // Only places 1–4 qualify, and a region far larger than GHSA's (a
-  // catch-all from the region scrape) isn't trusted, so those get no label.
-  const regionSize = {};
-  Object.values(ratingTeam).forEach(t => { if (t.region_or_area) regionSize[t.region_or_area] = (regionSize[t.region_or_area] || 0) + 1; });
+  // Places past 4th get no label: those teams got in because private schools
+  // above them play in the Private bracket, so "6th" would read as a seed.
   function seedLabel(id) {
     const rt = id ? ratingTeam[id] : null;
     if (!rt || !rt.region_or_area || !rt.region_seed) return null;
-    if (rt.region_seed > 4 || regionSize[rt.region_or_area] > 12) return null;
+    if (rt.region_seed > 4) return null;
     const reg = String(rt.region_or_area).split('-')[0];
     return { text: `${reg}·${rt.region_seed}`,
              title: `Region ${reg} · ${ordinal(rt.region_seed)} place` };
