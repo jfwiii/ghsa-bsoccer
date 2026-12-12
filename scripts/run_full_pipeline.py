@@ -157,6 +157,20 @@ def _ghsa_region_sort(
     return result
 
 
+def _is_playoff(g) -> bool:
+    v = g.get("is_playoff", False)
+    return bool(v) if v is not None and not (isinstance(v, float) and v != v) else False
+
+
+def _playoff_round_label(g) -> str | None:
+    """'Rd 1', 'Rd 2', ..., 'QF', 'SF', 'Final' for a playoff game row."""
+    if not _is_playoff(g):
+        return None
+    total, idx = int(g["rounds_total"]), int(g["round_index"])
+    from_end = total - 1 - idx
+    return {0: "Final", 1: "SF", 2: "QF"}.get(from_end, f"Rd {idx + 1}")
+
+
 def build_ratings_json(teams_df: pd.DataFrame, games_df: pd.DataFrame,
                        dc_result: dict, massey_result: dict,
                        enrichment_coverage: dict,
@@ -239,6 +253,8 @@ def build_ratings_json(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     # Use GHSA-reported scores: SO wins count as wins, phantom goal preserved for tiebreaker goals
     region_records: dict[int, tuple[int, int, int]] = {}
     for _, g in games_df.iterrows():
+        if _is_playoff(g):
+            continue  # state playoffs are not region games
         h, a = int(g["home_team_id"]), int(g["away_team_id"])
         hg, ag = g["home_goals"], g["away_goals"]
         if pd.isna(hg) or pd.isna(ag):
@@ -261,6 +277,8 @@ def build_ratings_json(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     # Use GHSA-reported scores: GHSA rules treat SO wins as one-goal wins (phantom goal = correct delta)
     region_game_list: list = []
     for _, _g in games_df.iterrows():
+        if _is_playoff(_g):
+            continue
         _h, _a = int(_g["home_team_id"]), int(_g["away_team_id"])
         _hg, _ag = _g["home_goals"], _g["away_goals"]
         if pd.isna(_hg) or pd.isna(_ag):
@@ -330,6 +348,7 @@ def build_ratings_json(teams_df: pd.DataFrame, games_df: pd.DataFrame,
         ag = int(g["away_goals"])
         date_str = str(g["date"])[:10]
         neutral = bool(g.get("neutral_site", False))
+        playoff_round = _playoff_round_label(g)
         # P(home team wins) — used to compute both teams' impact scores
         p_h_wins = sim_module._win_prob(h, a, neutral, dc_result, pmf_cache)
         for tid, gf, ga, opp_id, is_home in [
@@ -343,6 +362,8 @@ def build_ratings_json(teams_df: pd.DataFrame, games_df: pd.DataFrame,
             # Impact = how much the result exceeded/fell short of expectation, ×10
             impact = round((outcome - p_win) * 10, 1)
             home_away = "N" if neutral else ("H" if is_home else "A")
+            if playoff_round:
+                home_away = ""  # bracket exports don't name the host
             opp_meta = id_to_meta.get(opp_id, {})
             opp_name = opp_meta.get("name") or non_ghsa_names.get(opp_id, str(opp_id))
             schedules.setdefault(tid, []).append({
@@ -357,6 +378,9 @@ def build_ratings_json(teams_df: pd.DataFrame, games_df: pd.DataFrame,
                 "home_away": home_away,
                 "impact": impact,
             })
+            if playoff_round:
+                # date is nominal for the round; show the round instead
+                schedules[tid][-1]["playoff_round"] = playoff_round
 
     teams_out = []
     for tid, r in sorted_by_rating:
@@ -401,6 +425,8 @@ def build_ratings_json(teams_df: pd.DataFrame, games_df: pd.DataFrame,
             "strength_prior_sigma": dixon_coles.STRENGTH_PRIOR_SIGMA,
         },
         "enrichment_coverage": enrichment_coverage,
+        "n_playoff_games": int(games_df["is_playoff"].fillna(False).astype(bool).sum())
+                           if "is_playoff" in games_df.columns else 0,
         "teams": teams_out,
     }
 
@@ -429,8 +455,23 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     eval_report = eval_module.evaluate(eval_fit, test_df, train_massey, teams_df)
     eval_module.save_eval_report(eval_report)
 
-    # Published ratings and bracket odds use every game, including the newest.
+    # Published ratings use every game, including the newest (and any state
+    # playoff games already played).
     dc_result = dixon_coles.fit(games_df, massey_result)
+
+    # Bracket odds are a pre-tournament forecast: when playoff results are in
+    # the data, simulate from a fit that excludes them so the odds don't see
+    # the outcomes they forecast.
+    playoff_mask = games_df.get("is_playoff", pd.Series(False, index=games_df.index))
+    playoff_mask = playoff_mask.fillna(False).astype(bool)
+    if playoff_mask.any():
+        pre = games_df[~playoff_mask]
+        sim_fit = dixon_coles.fit(pre, massey_module.fit(pre, teams_df,
+                                                        maxpreps_rankings=maxpreps_rankings or None))
+        log.info("ratings include %d playoff games; bracket odds use the pre-playoff fit",
+                 int(playoff_mask.sum()))
+    else:
+        sim_fit = dc_result
 
     # Build and save ratings.json
     ratings_json = build_ratings_json(teams_df, games_df, dc_result, massey_result,
@@ -449,7 +490,7 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     else:
         log.info("=== M6: Bracket simulation ===")
         try:
-            odds = sim_module.simulate_all_brackets(brackets, dc_result,
+            odds = sim_module.simulate_all_brackets(brackets, sim_fit,
                                                      n_sims=args.n_sims)
             sim_module.save_bracket_odds(odds)
         except Exception as e:
@@ -458,8 +499,9 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
 
 def run_from_season(season_dir: Path, args) -> None:
     """Re-model an archived season without scraping."""
-    teams_df, games_df, team_regions, coverage = archive_module.load_season_ratings(
+    teams_df, _, team_regions, coverage = archive_module.load_season_ratings(
         season_dir / "ratings.json")
+    games_df, _ = archive_module.load_season_games(season_dir)  # + state playoffs, if ingested
     log.info("loaded archived season %s: %d teams, %d games",
              season_dir, len(teams_df), len(games_df))
     brackets = None

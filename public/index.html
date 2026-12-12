@@ -837,7 +837,10 @@ function openTeamPanel(teamId) {
       const ha = g.home_away || '';
       const haC = ha === 'H' ? 'var(--accent)' : ha === 'N' ? 'var(--warn)' : 'var(--muted)';
       const d = new Date(g.date + 'T00:00:00');
-      const ds = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      // State playoff games carry a round label instead of a real date.
+      const ds = g.playoff_round
+        ? `<span title="State playoffs" style="color:var(--accent);font-weight:600">${esc(g.playoff_round)}</span>`
+        : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       return `<tr>
         <td style="color:var(--muted);white-space:nowrap;font-size:12px">${ds}</td>
         <td style="color:${haC};font-size:11px;text-align:center;font-weight:600">${ha}</td>

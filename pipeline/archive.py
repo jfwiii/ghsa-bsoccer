@@ -91,6 +91,8 @@ def load_season_ratings(path: str | Path) -> tuple[pd.DataFrame, pd.DataFrame, d
     for t in data["teams"]:
         tid = int(t["team_id"])
         for s in t.get("schedule", []):
+            if s.get("playoff_round"):
+                continue  # came from playoff_games.csv; loaded separately
             opp = int(s["opponent_id"])
             key = (s["date"], min(tid, opp), max(tid, opp))
             if key in rows:

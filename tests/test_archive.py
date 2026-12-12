@@ -51,3 +51,14 @@ def test_archive_season_copies_public_files(tmp_path):
     dest = archive.archive_season("2030-31", public_dir=pub, seasons_dir=tmp_path / "seasons")
     assert (dest / "ratings.json").read_text() == "{}"
     assert not (dest / "brackets.json").exists()
+
+
+def test_load_season_ratings_skips_playoff_rows(tmp_path):
+    p = _ratings(tmp_path)
+    data = json.loads(p.read_text())
+    data["teams"][0]["schedule"].append(
+        {"date": "2026-05-09", "opponent_id": 2, "opponent_name": "B", "goals_for": 2,
+         "goals_against": 1, "home_away": "", "playoff_round": "Final"})
+    p.write_text(json.dumps(data))
+    _, games, _, _ = archive.load_season_ratings(p)
+    assert len(games) == 2          # playoff rows come from playoff_games.csv instead
