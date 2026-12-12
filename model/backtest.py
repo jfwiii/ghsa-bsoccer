@@ -38,44 +38,11 @@ PRED_COLS = ["p_home_reg", "p_draw_reg", "p_away_reg", "p_home_game", "gd_pred"]
 # ---------------------------------------------------------------------------
 
 def games_from_ratings_json(path: str | Path) -> tuple[pd.DataFrame, dict[int, str]]:
-    """
-    Rebuild a season's games table from a published ratings.json.
+    """Rebuild a season's games table (and team → class) from a ratings.json."""
+    from pipeline.archive import load_season_ratings
 
-    The per-team schedules carry date, opponent, venue (H/A/N) and the
-    GHSA-reported score. Durations are imputed from margin exactly as the
-    normalizer does when MaxPreps halftime data is absent.
-    """
-    from pipeline.normalize import impute_duration_minutes
-
-    data = json.loads(Path(path).read_text())
-    team_class = {int(t["team_id"]): t.get("class") or "" for t in data["teams"]}
-    rows: dict[tuple, dict] = {}
-    for t in data["teams"]:
-        tid = int(t["team_id"])
-        for s in t.get("schedule", []):
-            opp = int(s["opponent_id"])
-            key = (s["date"], min(tid, opp), max(tid, opp))
-            if key in rows:
-                continue
-            if s["home_away"] == "A":
-                h, a, hg, ag = opp, tid, s["goals_against"], s["goals_for"]
-            else:
-                h, a, hg, ag = tid, opp, s["goals_for"], s["goals_against"]
-            rows[key] = {
-                "date": s["date"],
-                "home_team_id": h,
-                "away_team_id": a,
-                "home_goals": hg,
-                "away_goals": ag,
-                "home_goals_regulation": hg,
-                "away_goals_regulation": ag,
-                "neutral_site": s["home_away"] == "N",
-                "is_non_ghsa": h < 0 or a < 0,
-                "duration_used_min": impute_duration_minutes(abs(hg - ag)),
-            }
-    df = pd.DataFrame(list(rows.values()))
-    df["date"] = pd.to_datetime(df["date"])
-    return df.sort_values("date", kind="stable").reset_index(drop=True), team_class
+    teams, games, _, _ = load_season_ratings(path)
+    return games, {int(r.team_id): r["class"] for _, r in teams.iterrows()}
 
 
 def load_season(path: str | Path) -> tuple[pd.DataFrame, dict[int, str]]:

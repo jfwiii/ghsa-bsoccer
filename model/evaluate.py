@@ -169,6 +169,7 @@ def evaluate(dc_result: dict, test_df: pd.DataFrame,
 
 
 def save_eval_report(report: dict) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     path = DATA_DIR / "eval_report.json"
     path.write_text(json.dumps(report, indent=2))
     log.info("saved eval_report.json")

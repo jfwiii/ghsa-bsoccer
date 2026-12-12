@@ -4,6 +4,9 @@
 
 | Item | Description |
 |------|-------------|
+| Season archive | Every scraping run copies `public/{ratings,bracket_odds,brackets}.json` to `seasons/<label>/` (e.g. `seasons/2025-26/`); CI commits `seasons/`. `seasons/2025-26/` holds the files exactly as published before the 2026-12 re-model. `--from-season seasons/<label>` re-models an archived season without scraping. The scraper's `SEASON_YEAR` is now set from today's date at pipeline start (it was hard-coded 2026). |
+| Published fit uses all games | The pipeline used to publish the Dixon-Coles fit from the 85% evaluation split, so the newest 15% of games never reached the site or bracket odds. Now: evaluation fit on 85%, published fit on 100%. |
+| NaN-safe ratings.json | Under pandas 3, missing region/PSR values became NaN, creating a phantom "nan" region with seeds and writing `NaN` (invalid JSON) into ratings.json. Team metadata is normalised to None/int and the write uses `allow_nan=False`. |
 | Dixon-Coles divergence fix | Unbeaten / never-scored-on teams had no finite MLE: early-season fits stopped at the optimizer's iteration limit with predicted margins up to ~1e228. Added a Gaussian prior (σ = 1.25) on log attack/defence around league level, and an exact analytic gradient (full-season fit 14 s → 0.2 s; every walk-forward refit converges). σ chosen on March 2026 walk-forward and checked on April: see `reports/pi_backtest.md`. |
 | Score discrepancy noise (bad9ce1f) | Root cause: GHSA page lists Glynn vs Effingham 3/27 twice with scores 8–2 and 5–2. Fix: `_parse_schedule_rows` deduplicates by game pair within each section; normalizer suppresses repeat warnings for the same game ID. Stored score (8–2, first-seen) is correct. |
 | Netlify build hook | Secret `NETLIFY_BUILD_HOOK` configured in GitHub → pipeline-triggered deploys now auto-redeploy Netlify. |

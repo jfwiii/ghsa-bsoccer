@@ -7,6 +7,12 @@ Usage:
   python scripts/run_full_pipeline.py --no-maxpreps     # GHSA-only, graceful degradation
   python scripts/run_full_pipeline.py --playoffs        # shorter cache TTL
   python scripts/run_full_pipeline.py --skip-sim        # skip bracket simulation
+  python scripts/run_full_pipeline.py --from-season seasons/2025-26
+        # re-model an archived season (no scraping): rebuilds games from its
+        # ratings.json, reuses its brackets.json, republishes public/*.json
+
+Each scraping run also copies public/*.json to seasons/<season>/ (see
+pipeline/archive.py).
 """
 
 from __future__ import annotations
@@ -28,6 +34,7 @@ from pipeline.normalize import Normalizer, save_parquets
 from pipeline.scrape_ghsa import scrape_all_teams, scrape_region_alignments
 from pipeline.scrape_maxpreps import MaxPrepsAbort, MaxPrepsClient, discover_slugs, enrich_games
 from pipeline.brackets import ingest_all_brackets, save_brackets, load_brackets
+from pipeline import archive as archive_module
 from model import massey as massey_module
 from model import dixon_coles
 from model import simulate as sim_module
@@ -154,8 +161,19 @@ def build_ratings_json(teams_df: pd.DataFrame, games_df: pd.DataFrame,
                        dc_result: dict, massey_result: dict,
                        enrichment_coverage: dict,
                        team_regions: dict[int, str] | None = None) -> dict:
+    # pandas turns missing values into NaN (float, truthy, not valid JSON);
+    # normalise them to None so regions/ranks stay "absent" downstream.
+    def _clean(k, v):
+        if isinstance(v, float):
+            if v != v:
+                return None
+            if k in ("psr_rank", "maxpreps_ranking") and v.is_integer():
+                return int(v)
+        return v
+
     id_to_meta: dict[int, dict] = {
-        int(r["team_id"]): r for r in teams_df.to_dict("records")
+        int(r["team_id"]): {k: _clean(k, v) for k, v in r.items()}
+        for r in teams_df.to_dict("records")
     }
 
     # Compute ranks
@@ -380,10 +398,78 @@ def build_ratings_json(teams_df: pd.DataFrame, games_df: pd.DataFrame,
             "xi": 0.015,
             "home_advantage_log": round(dc_result.get("log_gamma", 0.18), 4),
             "rho": round(dc_result.get("rho", -0.08), 4),
+            "strength_prior_sigma": dixon_coles.STRENGTH_PRIOR_SIGMA,
         },
         "enrichment_coverage": enrichment_coverage,
         "teams": teams_out,
     }
+
+
+def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
+                      team_regions: dict[int, str], enrichment_coverage: dict,
+                      brackets: list[dict] | None, args,
+                      maxpreps_rankings: dict[int, int] | None = None) -> None:
+    """M4–M6: fit models, evaluate, write public/ratings.json and bracket odds."""
+    # -----------------------------------------------------------------------
+    # M4: Massey warm start
+    # -----------------------------------------------------------------------
+    log.info("=== M4: Massey fit ===")
+    massey_result = massey_module.fit(games_df, teams_df,
+                                      maxpreps_rankings=maxpreps_rankings or None)
+
+    # -----------------------------------------------------------------------
+    # M5: Dixon-Coles fit
+    # -----------------------------------------------------------------------
+    log.info("=== M5: Dixon-Coles fit ===")
+    # Held-out evaluation: fit on the oldest 85%, score the newest 15%.
+    train_df, test_df = eval_module.split_holdout(games_df)
+    train_massey = massey_module.fit(train_df, teams_df,
+                                     maxpreps_rankings=maxpreps_rankings or None)
+    eval_fit = dixon_coles.fit(train_df, train_massey)
+    eval_report = eval_module.evaluate(eval_fit, test_df, train_massey, teams_df)
+    eval_module.save_eval_report(eval_report)
+
+    # Published ratings and bracket odds use every game, including the newest.
+    dc_result = dixon_coles.fit(games_df, massey_result)
+
+    # Build and save ratings.json
+    ratings_json = build_ratings_json(teams_df, games_df, dc_result, massey_result,
+                                       enrichment_coverage, team_regions=team_regions)
+    PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
+    (PUBLIC_DIR / "ratings.json").write_text(json.dumps(ratings_json, indent=2, allow_nan=False))
+    log.info("saved ratings.json with %d teams", len(ratings_json["teams"]))
+
+    # -----------------------------------------------------------------------
+    # M6: Bracket simulation
+    # -----------------------------------------------------------------------
+    if args.skip_sim:
+        log.info("Skipping bracket simulation (--skip-sim)")
+    elif not brackets:
+        log.warning("No brackets available — bracket simulation skipped")
+    else:
+        log.info("=== M6: Bracket simulation ===")
+        try:
+            odds = sim_module.simulate_all_brackets(brackets, dc_result,
+                                                     n_sims=args.n_sims)
+            sim_module.save_bracket_odds(odds)
+        except Exception as e:
+            log.error("Bracket simulation failed: %s", e)
+
+
+def run_from_season(season_dir: Path, args) -> None:
+    """Re-model an archived season without scraping."""
+    teams_df, games_df, team_regions, coverage = archive_module.load_season_ratings(
+        season_dir / "ratings.json")
+    log.info("loaded archived season %s: %d teams, %d games",
+             season_dir, len(teams_df), len(games_df))
+    brackets = None
+    bpath = season_dir / "brackets.json"
+    if bpath.exists():
+        brackets = json.loads(bpath.read_text())
+        PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
+        (PUBLIC_DIR / "brackets.json").write_text(bpath.read_text())
+    model_and_publish(teams_df, games_df, team_regions, coverage, brackets, args)
+    log.info("=== Re-model of %s complete ===", season_dir)
 
 
 def main():
@@ -394,17 +480,28 @@ def main():
     parser.add_argument("--playoffs", action="store_true", help="Shorter cache TTL")
     parser.add_argument("--skip-sim", action="store_true", help="Skip Monte Carlo")
     parser.add_argument("--n-sims", type=int, default=sim_module.N_SIMS)
+    parser.add_argument("--from-season", type=Path, default=None,
+                        help="Re-model an archived season dir (seasons/<label>) without scraping")
     args = parser.parse_args()
+
+    if args.from_season is not None:
+        run_from_season(args.from_season, args)
+        return
 
     no_maxpreps = args.no_maxpreps
     playoffs = args.playoffs
     mini = args.mini
     team_ids = MINI_TEAM_IDS if mini else None
 
+    # The scraper turns "M/D" dates into full dates using SEASON_YEAR; derive it
+    # from today so a new season doesn't inherit last spring's year.
+    import pipeline.scrape_ghsa as scrape_ghsa_module
+    scrape_ghsa_module.SEASON_YEAR = archive_module.season_end_year()
+
     # -----------------------------------------------------------------------
     # M1: GHSA scrape
     # -----------------------------------------------------------------------
-    log.info("=== M1: GHSA scrape ===")
+    log.info("=== M1: GHSA scrape (season ending %d) ===", scrape_ghsa_module.SEASON_YEAR)
     teams_raw, games_raw = scrape_all_teams(playoffs=playoffs, team_ids=team_ids)
     log.info("GHSA: %d teams, %d raw game records", len(teams_raw), len(games_raw))
 
@@ -510,49 +607,22 @@ def main():
 
     save_parquets(teams_df, games_df)
 
-    # -----------------------------------------------------------------------
-    # M4: Massey warm start
-    # -----------------------------------------------------------------------
-    log.info("=== M4: Massey fit ===")
-    massey_result = massey_module.fit(games_df, teams_df,
-                                      maxpreps_rankings=maxpreps_rankings or None)
-
-    # -----------------------------------------------------------------------
-    # M5: Dixon-Coles fit
-    # -----------------------------------------------------------------------
-    log.info("=== M5: Dixon-Coles fit ===")
-    # Train/test split for evaluation
-    train_df, test_df = eval_module.split_holdout(games_df)
-
-    dc_result = dixon_coles.fit(train_df, massey_result)
-
-    # Evaluation
-    eval_report = eval_module.evaluate(dc_result, test_df, massey_result, teams_df)
-    eval_module.save_eval_report(eval_report)
-
-    # Build and save ratings.json
-    ratings_json = build_ratings_json(teams_df, games_df, dc_result, massey_result,
-                                       enrichment_coverage, team_regions=team_regions)
-    PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
-    (PUBLIC_DIR / "ratings.json").write_text(json.dumps(ratings_json, indent=2))
-    log.info("saved ratings.json with %d teams", len(ratings_json["teams"]))
-
-    # -----------------------------------------------------------------------
-    # M6: Bracket simulation
-    # -----------------------------------------------------------------------
+    brackets = None
     if not args.skip_sim:
-        log.info("=== M6: Bracket ingest & simulation ===")
+        log.info("=== M6a: Bracket ingest ===")
         try:
             brackets = ingest_all_brackets(teams_df)
             save_brackets(brackets)
-
-            odds = sim_module.simulate_all_brackets(brackets, dc_result,
-                                                     n_sims=args.n_sims)
-            sim_module.save_bracket_odds(odds)
         except Exception as e:
-            log.error("Bracket simulation failed: %s", e)
+            log.error("Bracket ingest failed: %s", e)
+
+    model_and_publish(teams_df, games_df, team_regions, enrichment_coverage,
+                      brackets, args, maxpreps_rankings=maxpreps_rankings)
+
+    if mini:
+        log.info("Mini run — season archive not updated")
     else:
-        log.info("Skipping bracket simulation (--skip-sim)")
+        archive_module.archive_season(archive_module.season_label())
 
     log.info("=== Pipeline complete ===")
 
