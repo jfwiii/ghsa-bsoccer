@@ -4,15 +4,29 @@ GHSA Post Season Ranking (PSR) and 2026-27 playoff seeding.
 PSR (Constitution, Appendix PSR, 2026-28):
     PSR = 0.35·WP + 0.35·OWP + 0.30·OOWP
   - WP: weighted wins / contests. A win over a non-GHSA opponent counts 0.9,
-    and at most 20% of a team's contests can be non-GHSA wins; any beyond
-    that become "no contest" (dropped from wins and contests). A draw counts
-    half a win (2026-27 games have no draws: they are played to a result).
+    and at most 20% of a team's *scheduled* contests can be counted non-GHSA
+    wins; any beyond that become "no contest" (dropped from wins and
+    contests). Mid-season the cap is on the full schedule, not the games
+    played so far (GHSA's live 2026-27 basketball table counts 3 non-GHSA
+    wins in 8 games), so pass `scheduled` when the schedule is known.
+  - Ties (from 2026-27 every game must be played to a result, so these are
+    forfeits and oddities): against a non-GHSA opponent, no contest (GHSA's
+    2026 football PSR dropped a 14-14 game with a Florida school); between
+    two GHSA teams, a contest neither team won (a 0-0 "final", a double
+    forfeit, counted as a loss for both).
   - OWP: the average, per game, of each opponent's WP with the games against
-    the team removed. Non-GHSA opponents have no GHSA record and are left out.
-  - OOWP: the average, per game, of each opponent's OWP (the team itself
-    included).
+    the team removed, each opponent WP rounded to 5 decimals first (as GHSA's
+    explain pages show them). Non-GHSA opponents have no GHSA record and are
+    left out.
+  - OOWP: the average, per game, of each opponent's OWP (rounded to 5
+    decimals; the team itself included).
   - Ties on PSR: head-to-head, WP, OWP, OOWP, coin toss. Head-to-head is
     skipped here; exact PSR ties are very rare.
+
+Checked against GHSA's final 2026 football PSR table (401 teams, from the
+season schedule CSV): WP, OWP and OOWP match to all 5 decimals for every
+team, PSR to within 0.00001 (GHSA's last digit isn't reproducible from its
+own published parts). scripts/check_psr_ghsa.py re-runs the check.
 
 Seeding (2026-27 on): every region (area) champion qualifies and hosts a
 first-round game, so champions take home seeds (1-16). The 16 home seeds go
@@ -36,6 +50,7 @@ FIELD_SIZE = 32
 HOME_SEEDS = 16
 NON_GHSA_WIN = 0.9
 NON_GHSA_CAP = 0.20
+DOUBLE_LOSS = -1.0      # encoded result of a tie between two GHSA teams
 
 # Top seed of each first-round game, in bracket order; its opponent is 33 - seed.
 R1_TOP_SEEDS = [1, 16, 9, 8, 5, 12, 13, 4, 3, 14, 11, 6, 7, 10, 15, 2]
@@ -64,9 +79,12 @@ class PSRTable:
     Games are (home, away, home_goals, away_goals).
     """
 
-    def __init__(self, teams: Sequence[int]):
+    def __init__(self, teams: Sequence[int], scheduled: Optional[dict[int, int]] = None):
+        """scheduled: {team_id: contests on its full schedule}, for the non-GHSA cap."""
         self.teams = list(teams)
         self.index = {t: i for i, t in enumerate(self.teams)}
+        sched = scheduled or {}
+        self.scheduled = np.array([float(sched.get(t, 0)) for t in self.teams])
 
     def encode(self, games: Iterable[tuple[int, int, int, int]]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Games as arrays: home index, away index (-1 = non-GHSA), home result."""
@@ -74,10 +92,10 @@ class PSRTable:
         idx = self.index
         for h, a, hg, ag in games:
             i, j = idx.get(h, -1), idx.get(a, -1)
-            if i < 0 and j < 0:
-                continue
+            if (i < 0 and j < 0) or (hg == ag and (i < 0 or j < 0)):
+                continue                       # a tie with a non-GHSA team: no contest
             ih.append(i); ia.append(j)
-            res.append(1.0 if hg > ag else 0.0 if hg < ag else 0.5)
+            res.append(1.0 if hg > ag else 0.0 if hg < ag else DOUBLE_LOSS)
         return np.array(ih, dtype=int), np.array(ia, dtype=int), np.array(res, dtype=float)
 
     def tallies(self, ih: np.ndarray, ia: np.ndarray, res: np.ndarray) -> tuple:
@@ -85,16 +103,18 @@ class PSRTable:
         n = len(self.teams)
         wins_vs = np.zeros((n, n))
         games_vs = np.zeros((n, n))
+        # simulated draws (res 0.5) don't happen: every game is played to a result
         both = (ih >= 0) & (ia >= 0)
         h, a, r = ih[both], ia[both], res[both]
-        np.add.at(wins_vs, (h, a), r)
-        np.add.at(wins_vs, (a, h), 1.0 - r)
+        lost_both = r == DOUBLE_LOSS
+        np.add.at(wins_vs, (h, a), np.where(lost_both, 0.0, r))
+        np.add.at(wins_vs, (a, h), np.where(lost_both, 0.0, 1.0 - r))
         np.add.at(games_vs, (h, a), 1.0)
         np.add.at(games_vs, (a, h), 1.0)
         ng_wins = np.zeros(n)
         ng_games = np.zeros(n)
-        home_only = (ih >= 0) & (ia < 0)
-        away_only = (ih < 0) & (ia >= 0)
+        home_only = (ih >= 0) & (ia < 0) & (res != DOUBLE_LOSS)
+        away_only = (ih < 0) & (ia >= 0) & (res != DOUBLE_LOSS)
         np.add.at(ng_wins, ih[home_only], res[home_only])
         np.add.at(ng_games, ih[home_only], 1.0)
         np.add.at(ng_wins, ia[away_only], 1.0 - res[away_only])
@@ -109,7 +129,7 @@ class PSRTable:
         ghsa_wins = wins_vs.sum(1)
         ghsa_games = games_vs.sum(1)
         contests = ghsa_games + ng_games
-        cap = np.floor(NON_GHSA_CAP * contests)
+        cap = np.floor(NON_GHSA_CAP * np.maximum(contests, self.scheduled) + 1e-9)
         counted = np.minimum(ng_wins, cap)
         dropped = ng_wins - counted            # wins past the cap: no contest
         played = contests - dropped
@@ -119,18 +139,33 @@ class PSRTable:
         # WP of opponent j with its games against i removed (row i, column j).
         adj_num = num[None, :] - wins_vs.T
         adj_den = played[None, :] - games_vs
-        adj_wp = np.divide(adj_num, adj_den, out=np.zeros((n, n)), where=adj_den > 0)
+        adj_wp = _round5(np.divide(adj_num, adj_den, out=np.zeros((n, n)), where=adj_den > 0))
         owp = np.divide((games_vs * adj_wp).sum(1), ghsa_games,
                         out=np.zeros(n), where=ghsa_games > 0)
-        oowp = np.divide(games_vs @ owp, ghsa_games, out=np.zeros(n), where=ghsa_games > 0)
+        oowp = np.divide(games_vs @ _round5(owp), ghsa_games, out=np.zeros(n), where=ghsa_games > 0)
         psr = 0.35 * wp + 0.35 * owp + 0.30 * oowp
         return {"wp": wp, "owp": owp, "oowp": oowp, "psr": psr,
                 "contests": played, "wins": ghsa_wins + counted}
 
 
-def psr_table(teams: Sequence[int], games) -> dict[int, dict[str, float]]:
+def _round5(x: np.ndarray) -> np.ndarray:
+    return np.round(x + 1e-12, 5)
+
+
+def scheduled_contests(*game_lists) -> dict[int, int]:
+    """{team_id: games} over (home, away, ...) game lists, e.g. played + to play."""
+    out: dict[int, int] = {}
+    for games in game_lists:
+        for g in games:
+            for t in g[:2]:
+                out[t] = out.get(t, 0) + 1
+    return out
+
+
+def psr_table(teams: Sequence[int], games,
+              scheduled: Optional[dict[int, int]] = None) -> dict[int, dict[str, float]]:
     """{team_id: {"wp", "owp", "oowp", "psr", "contests"}} for each team."""
-    t = PSRTable(teams)
+    t = PSRTable(teams, scheduled)
     r = t.compute(games)
     return {tid: {k: float(r[k][i]) for k in ("wp", "owp", "oowp", "psr", "contests")}
             for tid, i in t.index.items()}

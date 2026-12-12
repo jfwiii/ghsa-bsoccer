@@ -13,8 +13,8 @@ def test_wp_owp_oowp_by_hand():
     assert t[3]["wp"] == pytest.approx(1 / 2)
     # OWP(A): B twice with A's games removed (1-0 → 1.0), C once without A (0-1 → 0.0)
     assert t[1]["owp"] == pytest.approx((1.0 + 1.0 + 0.0) / 3)
-    # OOWP(A): per game average of the opponents' OWP
-    assert t[1]["oowp"] == pytest.approx((2 * t[2]["owp"] + t[3]["owp"]) / 3)
+    # OOWP(A): per game average of the opponents' OWP (GHSA rounds those to 5 dp)
+    assert t[1]["oowp"] == pytest.approx((2 * t[2]["owp"] + t[3]["owp"]) / 3, abs=1e-5)
     for v in t.values():
         assert v["psr"] == pytest.approx(0.35 * v["wp"] + 0.35 * v["owp"] + 0.30 * v["oowp"])
 
@@ -27,6 +27,31 @@ def test_non_ghsa_wins_weighted_and_capped():
     t = psr.psr_table([1, 2], games)
     assert t[1]["contests"] == 9
     assert t[1]["wp"] == pytest.approx((2 + 2 * 0.9) / 9)
+
+
+def test_non_ghsa_cap_uses_the_scheduled_contests():
+    # 3 non-GHSA wins in 5 games played: over 20% of 5, but not of 18 scheduled
+    games = [(1, -5, 3, 0), (1, -6, 3, 0), (1, -7, 3, 0), (1, 2, 1, 0), (1, 2, 0, 1)]
+    t = psr.psr_table([1, 2], games, scheduled={1: 18, 2: 18})
+    assert t[1]["contests"] == 5
+    assert t[1]["wp"] == pytest.approx((1 + 3 * 0.9) / 5)
+    sched = psr.scheduled_contests(games, [(1, 2)] * 13)
+    assert sched[1] == 18 and sched[2] == 15
+
+
+def test_ties_follow_ghsa_football():
+    # vs a non-GHSA team: no contest; between GHSA teams: a loss for both
+    games = [(1, 2, 1, 0), (1, 2, 0, 0), (1, -9, 1, 1)]
+    t = psr.psr_table([1, 2], games)
+    assert t[1]["contests"] == 2 and t[1]["wp"] == 0.5
+    assert t[2]["contests"] == 2 and t[2]["wp"] == 0.0
+
+
+def test_opponent_wp_rounded_like_ghsa():
+    # B: 1 win in 3 vs others → 0.33333 (rounded) as A's opponent
+    games = [(1, 2, 1, 0), (2, 3, 1, 0), (3, 2, 1, 0), (3, 2, 1, 0)]
+    t = psr.psr_table([1, 2, 3], games)
+    assert t[1]["owp"] == 0.33333
 
 
 def test_seed_field_matches_ghsa_example():

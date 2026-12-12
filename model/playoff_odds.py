@@ -155,7 +155,7 @@ def simulate_season(model: dict,
     """
     rng = np.random.default_rng(seed)
     ghsa = sorted(teams)
-    table = psr_mod.PSRTable(ghsa)
+    table = psr_mod.PSRTable(ghsa, psr_mod.scheduled_contests(played, fixtures))
     region_of = {t: v.get("region") for t, v in teams.items()}
     brackets: dict[str, list[int]] = defaultdict(list)
     for t, v in teams.items():
@@ -278,13 +278,14 @@ def simulate_season(model: dict,
 
 def current_field(teams: dict[int, dict], regions: dict[str, list[int]],
                   played: list[tuple[int, int, int, int]],
-                  fallback=None, min_contests: int = 0) -> dict[str, dict[int, int]]:
+                  fallback=None, min_contests: int = 0,
+                  scheduled: Optional[dict[int, int]] = None) -> dict[str, dict[int, int]]:
     """
     "If the season ended today": {bracket: {team_id: seed}} from the games
     played so far — current region leaders (GHSA tiebreakers) and current PSR.
     """
     ghsa = sorted(teams)
-    table = psr_mod.PSRTable(ghsa)
+    table = psr_mod.PSRTable(ghsa, scheduled)
     vals = table.compute(played)
     region_of = {t: v.get("region") for t, v in teams.items()}
     champions: set[int] = set()

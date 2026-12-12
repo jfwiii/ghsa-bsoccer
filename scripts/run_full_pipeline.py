@@ -480,7 +480,8 @@ def publish_playoff_odds(ratings_json: dict, games_df: pd.DataFrame, model: dict
     out = playoff_odds_module.simulate_season(model, teams, regions, played, fixtures,
                                               n_sims=n_sims, seed=11,
                                               min_contests=basis["min_contests"])
-    now = psr_module.psr_table(sorted(teams), played)
+    scheduled = psr_module.scheduled_contests(played, fixtures)
+    now = psr_module.psr_table(sorted(teams), played, scheduled)
     rows = []
     for t, o in out["teams"].items():
         m = meta[t]
@@ -504,7 +505,7 @@ def publish_playoff_odds(ratings_json: dict, games_df: pd.DataFrame, model: dict
 
     if not played:
         return None
-    field = playoff_odds_module.current_field(teams, regions, played)
+    field = playoff_odds_module.current_field(teams, regions, played, scheduled=scheduled)
     names = {t: m.get("name") for t, m in meta.items()}
     order = list(playoff_history.class_slugs(label))
     return [psr_module.projected_bracket(k, field[k], names) for k in order if field.get(k)]

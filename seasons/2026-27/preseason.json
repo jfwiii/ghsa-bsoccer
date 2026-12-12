@@ -1,7 +1,7 @@
 {
  "season": "2026-27",
  "previous_season": "2025-26",
- "built_at": "2026-12-12T23:46:05+00:00",
+ "built_at": "2026-12-12T23:57:52+00:00",
  "carryover": 0.6,
  "calibration": [
   {
@@ -750,17 +750,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.7956,
-    "p_playoffs": 0.9904,
+    "p_playoffs": 0.9892,
     "p_home": 0.887,
-    "mean_seed": 7.6,
+    "mean_seed": 7.7,
     "mean_psr": 0.6343,
     "round_probabilities": {
-     "R32": 0.9904,
-     "R16": 0.9288,
-     "QF": 0.8438,
-     "SF": 0.7418,
-     "F": 0.638,
-     "Champ": 0.5386
+     "R32": 0.9892,
+     "R16": 0.9332,
+     "QF": 0.8434,
+     "SF": 0.7386,
+     "F": 0.6322,
+     "Champ": 0.53
     }
    },
    "fixtures": []
@@ -809,17 +809,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.642,
-    "p_playoffs": 0.998,
-    "p_home": 0.9544,
+    "p_playoffs": 0.9984,
+    "p_home": 0.9538,
     "mean_seed": 6.0,
     "mean_psr": 0.6288,
     "round_probabilities": {
-     "R32": 0.998,
-     "R16": 0.803,
-     "QF": 0.5856,
-     "SF": 0.398,
-     "F": 0.265,
-     "Champ": 0.1682
+     "R32": 0.9984,
+     "R16": 0.8002,
+     "QF": 0.5766,
+     "SF": 0.39,
+     "F": 0.2584,
+     "Champ": 0.1646
     }
    },
    "fixtures": []
@@ -866,17 +866,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.4928,
-    "p_playoffs": 0.9834,
+    "p_playoffs": 0.9832,
     "p_home": 0.7172,
     "mean_seed": 12.8,
     "mean_psr": 0.5774,
     "round_probabilities": {
-     "R32": 0.9834,
-     "R16": 0.7278,
-     "QF": 0.4936,
-     "SF": 0.3236,
-     "F": 0.1974,
-     "Champ": 0.123
+     "R32": 0.9832,
+     "R16": 0.733,
+     "QF": 0.5006,
+     "SF": 0.3274,
+     "F": 0.2054,
+     "Champ": 0.1282
     }
    },
    "fixtures": []
@@ -924,15 +924,15 @@
     "p_region_champion": 0.915,
     "p_playoffs": 1.0,
     "p_home": 0.9888,
-    "mean_seed": 3.5,
+    "mean_seed": 3.6,
     "mean_psr": 0.6498,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.7584,
-     "QF": 0.493,
-     "SF": 0.3036,
-     "F": 0.1714,
-     "Champ": 0.0972
+     "R16": 0.7554,
+     "QF": 0.4912,
+     "SF": 0.3024,
+     "F": 0.1766,
+     "Champ": 0.1016
     }
    },
    "fixtures": []
@@ -979,17 +979,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.3472,
-    "p_playoffs": 0.9744,
+    "p_playoffs": 0.9742,
     "p_home": 0.636,
     "mean_seed": 14.3,
     "mean_psr": 0.567,
     "round_probabilities": {
-     "R32": 0.9744,
-     "R16": 0.6898,
-     "QF": 0.4426,
-     "SF": 0.267,
-     "F": 0.159,
-     "Champ": 0.0896
+     "R32": 0.9742,
+     "R16": 0.6906,
+     "QF": 0.4446,
+     "SF": 0.2686,
+     "F": 0.1598,
+     "Champ": 0.0906
     }
    },
    "fixtures": []
@@ -1039,17 +1039,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.373,
-    "p_playoffs": 0.982,
-    "p_home": 0.7826,
+    "p_playoffs": 0.9802,
+    "p_home": 0.7828,
     "mean_seed": 10.5,
     "mean_psr": 0.6011,
     "round_probabilities": {
-     "R32": 0.982,
-     "R16": 0.7706,
-     "QF": 0.526,
-     "SF": 0.3278,
-     "F": 0.1754,
-     "Champ": 0.0748
+     "R32": 0.9802,
+     "R16": 0.7694,
+     "QF": 0.5284,
+     "SF": 0.3288,
+     "F": 0.182,
+     "Champ": 0.0758
     }
    },
    "fixtures": []
@@ -1097,17 +1097,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.409,
-    "p_playoffs": 0.974,
-    "p_home": 0.726,
-    "mean_seed": 11.5,
+    "p_playoffs": 0.9744,
+    "p_home": 0.7242,
+    "mean_seed": 11.6,
     "mean_psr": 0.5889,
     "round_probabilities": {
-     "R32": 0.974,
-     "R16": 0.6736,
-     "QF": 0.4136,
-     "SF": 0.2368,
-     "F": 0.1306,
-     "Champ": 0.0676
+     "R32": 0.9744,
+     "R16": 0.677,
+     "QF": 0.4198,
+     "SF": 0.2442,
+     "F": 0.1354,
+     "Champ": 0.0682
     }
    },
    "fixtures": []
@@ -1157,17 +1157,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.376,
-    "p_playoffs": 0.9774,
-    "p_home": 0.7828,
-    "mean_seed": 10.5,
+    "p_playoffs": 0.9754,
+    "p_home": 0.7804,
+    "mean_seed": 10.6,
     "mean_psr": 0.6009,
     "round_probabilities": {
-     "R32": 0.9774,
-     "R16": 0.7692,
-     "QF": 0.5218,
-     "SF": 0.3204,
+     "R32": 0.9754,
+     "R16": 0.7628,
+     "QF": 0.5242,
+     "SF": 0.3168,
      "F": 0.1724,
-     "Champ": 0.0716
+     "Champ": 0.0758
     }
    },
    "fixtures": []
@@ -1216,17 +1216,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.4698,
-    "p_playoffs": 0.992,
+    "p_playoffs": 0.9922,
     "p_home": 0.8232,
-    "mean_seed": 9.4,
+    "mean_seed": 9.6,
     "mean_psr": 0.6176,
     "round_probabilities": {
-     "R32": 0.992,
-     "R16": 0.796,
-     "QF": 0.5266,
-     "SF": 0.3082,
-     "F": 0.1584,
-     "Champ": 0.0642
+     "R32": 0.9922,
+     "R16": 0.7946,
+     "QF": 0.5268,
+     "SF": 0.3108,
+     "F": 0.167,
+     "Champ": 0.0742
     }
    },
    "fixtures": []
@@ -1274,17 +1274,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.7946,
-    "p_playoffs": 0.9998,
+    "p_playoffs": 0.9994,
     "p_home": 0.9692,
     "mean_seed": 5.0,
     "mean_psr": 0.6545,
     "round_probabilities": {
-     "R32": 0.9998,
-     "R16": 0.917,
-     "QF": 0.7558,
+     "R32": 0.9994,
+     "R16": 0.9188,
+     "QF": 0.7614,
      "SF": 0.592,
-     "F": 0.4314,
-     "Champ": 0.2896
+     "F": 0.4216,
+     "Champ": 0.2848
     }
    },
    "fixtures": [
@@ -1342,17 +1342,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.281,
-    "p_playoffs": 0.8682,
-    "p_home": 0.508,
-    "mean_seed": 15.5,
+    "p_playoffs": 0.8676,
+    "p_home": 0.5076,
+    "mean_seed": 15.6,
     "mean_psr": 0.5461,
     "round_probabilities": {
-     "R32": 0.8682,
-     "R16": 0.5672,
-     "QF": 0.3414,
-     "SF": 0.1938,
-     "F": 0.1022,
-     "Champ": 0.049
+     "R32": 0.8676,
+     "R16": 0.5544,
+     "QF": 0.3336,
+     "SF": 0.1926,
+     "F": 0.1018,
+     "Champ": 0.0482
     }
    },
    "fixtures": []
@@ -1403,15 +1403,15 @@
     "p_region_champion": 0.852,
     "p_playoffs": 1.0,
     "p_home": 0.994,
-    "mean_seed": 4.9,
+    "mean_seed": 4.5,
     "mean_psr": 0.662,
     "round_probabilities": {
      "R32": 1.0,
      "R16": 0.99,
-     "QF": 0.8608,
-     "SF": 0.7134,
-     "F": 0.5588,
-     "Champ": 0.4186
+     "QF": 0.8538,
+     "SF": 0.7118,
+     "F": 0.5596,
+     "Champ": 0.4224
     }
    },
    "fixtures": []
@@ -1461,16 +1461,16 @@
     "bracket": "AAAAAA",
     "p_region_champion": 0.3776,
     "p_playoffs": 0.9848,
-    "p_home": 0.7692,
+    "p_home": 0.7716,
     "mean_seed": 10.9,
     "mean_psr": 0.6079,
     "round_probabilities": {
      "R32": 0.9848,
-     "R16": 0.7592,
-     "QF": 0.4748,
-     "SF": 0.266,
-     "F": 0.1284,
-     "Champ": 0.0448
+     "R16": 0.7458,
+     "QF": 0.4568,
+     "SF": 0.2492,
+     "F": 0.1148,
+     "Champ": 0.0394
     }
    },
    "fixtures": []
@@ -1519,16 +1519,16 @@
     "bracket": "AAAAAAA",
     "p_region_champion": 0.2336,
     "p_playoffs": 0.8412,
-    "p_home": 0.453,
+    "p_home": 0.4516,
     "mean_seed": 16.6,
     "mean_psr": 0.5369,
     "round_probabilities": {
      "R32": 0.8412,
-     "R16": 0.5126,
-     "QF": 0.2852,
-     "SF": 0.1484,
-     "F": 0.0756,
-     "Champ": 0.034
+     "R16": 0.5172,
+     "QF": 0.2886,
+     "SF": 0.1492,
+     "F": 0.0736,
+     "Champ": 0.0336
     }
    },
    "fixtures": []
@@ -1578,16 +1578,16 @@
     "bracket": "AAAAA",
     "p_region_champion": 0.3876,
     "p_playoffs": 0.9116,
-    "p_home": 0.6276,
+    "p_home": 0.6222,
     "mean_seed": 13.5,
     "mean_psr": 0.5786,
     "round_probabilities": {
      "R32": 0.9116,
-     "R16": 0.784,
-     "QF": 0.6174,
-     "SF": 0.454,
-     "F": 0.301,
-     "Champ": 0.181
+     "R16": 0.7866,
+     "QF": 0.6218,
+     "SF": 0.449,
+     "F": 0.304,
+     "Champ": 0.1858
     }
    },
    "fixtures": []
@@ -1635,17 +1635,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.2146,
-    "p_playoffs": 0.8322,
+    "p_playoffs": 0.832,
     "p_home": 0.4374,
-    "mean_seed": 16.9,
+    "mean_seed": 17.0,
     "mean_psr": 0.5335,
     "round_probabilities": {
-     "R32": 0.8322,
-     "R16": 0.5034,
-     "QF": 0.2772,
-     "SF": 0.1432,
-     "F": 0.0676,
-     "Champ": 0.0312
+     "R32": 0.832,
+     "R16": 0.5,
+     "QF": 0.2806,
+     "SF": 0.1488,
+     "F": 0.071,
+     "Champ": 0.0328
     }
    },
    "fixtures": []
@@ -1693,17 +1693,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.3376,
-    "p_playoffs": 0.932,
-    "p_home": 0.6168,
+    "p_playoffs": 0.9324,
+    "p_home": 0.6174,
     "mean_seed": 13.7,
     "mean_psr": 0.5685,
     "round_probabilities": {
-     "R32": 0.932,
-     "R16": 0.5822,
-     "QF": 0.3276,
-     "SF": 0.1684,
-     "F": 0.0786,
-     "Champ": 0.0372
+     "R32": 0.9324,
+     "R16": 0.5802,
+     "QF": 0.3288,
+     "SF": 0.1722,
+     "F": 0.085,
+     "Champ": 0.0402
     }
    },
    "fixtures": []
@@ -1751,17 +1751,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0506,
-    "p_playoffs": 0.5746,
-    "p_home": 0.1118,
-    "mean_seed": 22.0,
+    "p_playoffs": 0.5546,
+    "p_home": 0.112,
+    "mean_seed": 21.8,
     "mean_psr": 0.5032,
     "round_probabilities": {
-     "R32": 0.5746,
-     "R16": 0.3702,
-     "QF": 0.2318,
-     "SF": 0.1262,
-     "F": 0.0572,
-     "Champ": 0.0194
+     "R32": 0.5546,
+     "R16": 0.365,
+     "QF": 0.2266,
+     "SF": 0.1186,
+     "F": 0.0574,
+     "Champ": 0.0212
     }
    },
    "fixtures": []
@@ -1808,17 +1808,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.1276,
-    "p_playoffs": 0.8862,
+    "p_playoffs": 0.886,
     "p_home": 0.313,
-    "mean_seed": 19.7,
+    "mean_seed": 19.8,
     "mean_psr": 0.5271,
     "round_probabilities": {
-     "R32": 0.8862,
-     "R16": 0.5336,
-     "QF": 0.3052,
-     "SF": 0.1604,
-     "F": 0.0742,
-     "Champ": 0.0348
+     "R32": 0.886,
+     "R16": 0.5348,
+     "QF": 0.3044,
+     "SF": 0.156,
+     "F": 0.074,
+     "Champ": 0.033
     }
    },
    "fixtures": []
@@ -1866,17 +1866,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.2896,
-    "p_playoffs": 0.916,
-    "p_home": 0.5712,
+    "p_playoffs": 0.9162,
+    "p_home": 0.5714,
     "mean_seed": 14.7,
     "mean_psr": 0.5598,
     "round_probabilities": {
-     "R32": 0.916,
-     "R16": 0.576,
-     "QF": 0.3106,
-     "SF": 0.1606,
-     "F": 0.081,
-     "Champ": 0.039
+     "R32": 0.9162,
+     "R16": 0.5634,
+     "QF": 0.306,
+     "SF": 0.1552,
+     "F": 0.0776,
+     "Champ": 0.0358
     }
    },
    "fixtures": []
@@ -1924,17 +1924,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0586,
-    "p_playoffs": 0.562,
+    "p_playoffs": 0.547,
     "p_home": 0.1166,
-    "mean_seed": 21.7,
+    "mean_seed": 21.5,
     "mean_psr": 0.5026,
     "round_probabilities": {
-     "R32": 0.562,
-     "R16": 0.3668,
-     "QF": 0.2196,
-     "SF": 0.1196,
-     "F": 0.0532,
-     "Champ": 0.0164
+     "R32": 0.547,
+     "R16": 0.3634,
+     "QF": 0.2254,
+     "SF": 0.1204,
+     "F": 0.0518,
+     "Champ": 0.0162
     }
    },
    "fixtures": []
@@ -1982,17 +1982,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0516,
-    "p_playoffs": 0.5584,
+    "p_playoffs": 0.541,
     "p_home": 0.1144,
-    "mean_seed": 22.2,
+    "mean_seed": 22.0,
     "mean_psr": 0.4995,
     "round_probabilities": {
-     "R32": 0.5584,
-     "R16": 0.3538,
-     "QF": 0.21,
-     "SF": 0.1128,
-     "F": 0.053,
-     "Champ": 0.02
+     "R32": 0.541,
+     "R16": 0.3392,
+     "QF": 0.1936,
+     "SF": 0.106,
+     "F": 0.0506,
+     "Champ": 0.0158
     }
    },
    "fixtures": []
@@ -2040,17 +2040,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.2394,
-    "p_playoffs": 0.9278,
-    "p_home": 0.571,
-    "mean_seed": 14.6,
+    "p_playoffs": 0.928,
+    "p_home": 0.5718,
+    "mean_seed": 14.7,
     "mean_psr": 0.5611,
     "round_probabilities": {
-     "R32": 0.9278,
-     "R16": 0.5736,
-     "QF": 0.3196,
-     "SF": 0.1642,
-     "F": 0.077,
-     "Champ": 0.0356
+     "R32": 0.928,
+     "R16": 0.5782,
+     "QF": 0.3214,
+     "SF": 0.1636,
+     "F": 0.0754,
+     "Champ": 0.0332
     }
    },
    "fixtures": []
@@ -2099,17 +2099,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.228,
-    "p_playoffs": 0.9802,
-    "p_home": 0.75,
+    "p_playoffs": 0.981,
+    "p_home": 0.7492,
     "mean_seed": 11.7,
     "mean_psr": 0.5827,
     "round_probabilities": {
-     "R32": 0.9802,
-     "R16": 0.6206,
-     "QF": 0.3462,
-     "SF": 0.1716,
-     "F": 0.0806,
-     "Champ": 0.0342
+     "R32": 0.981,
+     "R16": 0.621,
+     "QF": 0.3366,
+     "SF": 0.1656,
+     "F": 0.0776,
+     "Champ": 0.0312
     }
    },
    "fixtures": []
@@ -2158,17 +2158,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.312,
-    "p_playoffs": 0.8824,
-    "p_home": 0.5554,
-    "mean_seed": 14.8,
+    "p_playoffs": 0.8816,
+    "p_home": 0.5476,
+    "mean_seed": 14.9,
     "mean_psr": 0.5676,
     "round_probabilities": {
-     "R32": 0.8824,
-     "R16": 0.7318,
-     "QF": 0.5574,
-     "SF": 0.4014,
-     "F": 0.2582,
-     "Champ": 0.1534
+     "R32": 0.8816,
+     "R16": 0.7362,
+     "QF": 0.5686,
+     "SF": 0.4044,
+     "F": 0.254,
+     "Champ": 0.1484
     }
    },
    "fixtures": []
@@ -2217,17 +2217,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.3708,
-    "p_playoffs": 0.9498,
-    "p_home": 0.647,
-    "mean_seed": 13.1,
+    "p_playoffs": 0.9506,
+    "p_home": 0.6612,
+    "mean_seed": 12.9,
     "mean_psr": 0.5913,
     "round_probabilities": {
-     "R32": 0.9498,
-     "R16": 0.6762,
-     "QF": 0.394,
-     "SF": 0.1998,
-     "F": 0.0832,
-     "Champ": 0.0286
+     "R32": 0.9506,
+     "R16": 0.6794,
+     "QF": 0.397,
+     "SF": 0.2138,
+     "F": 0.0872,
+     "Champ": 0.0284
     }
    },
    "fixtures": []
@@ -2275,17 +2275,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.2278,
-    "p_playoffs": 0.8676,
-    "p_home": 0.482,
+    "p_playoffs": 0.868,
+    "p_home": 0.4832,
     "mean_seed": 16.0,
     "mean_psr": 0.5456,
     "round_probabilities": {
-     "R32": 0.8676,
-     "R16": 0.4928,
-     "QF": 0.2544,
-     "SF": 0.1242,
-     "F": 0.055,
-     "Champ": 0.0246
+     "R32": 0.868,
+     "R16": 0.4914,
+     "QF": 0.252,
+     "SF": 0.1196,
+     "F": 0.054,
+     "Champ": 0.0248
     }
    },
    "fixtures": []
@@ -2333,17 +2333,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.2066,
-    "p_playoffs": 0.917,
-    "p_home": 0.5138,
-    "mean_seed": 15.7,
+    "p_playoffs": 0.9178,
+    "p_home": 0.5142,
+    "mean_seed": 15.8,
     "mean_psr": 0.5535,
     "round_probabilities": {
-     "R32": 0.917,
+     "R32": 0.9178,
      "R16": 0.5256,
      "QF": 0.2646,
-     "SF": 0.1278,
-     "F": 0.054,
-     "Champ": 0.0224
+     "SF": 0.129,
+     "F": 0.0542,
+     "Champ": 0.024
     }
    },
    "fixtures": []
@@ -2393,17 +2393,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.622,
-    "p_playoffs": 1.0,
-    "p_home": 0.989,
-    "mean_seed": 4.6,
+    "p_playoffs": 0.9998,
+    "p_home": 0.9892,
+    "mean_seed": 4.4,
     "mean_psr": 0.6475,
     "round_probabilities": {
-     "R32": 1.0,
-     "R16": 0.7436,
-     "QF": 0.4436,
-     "SF": 0.214,
-     "F": 0.0878,
-     "Champ": 0.0282
+     "R32": 0.9998,
+     "R16": 0.746,
+     "QF": 0.4304,
+     "SF": 0.2134,
+     "F": 0.0914,
+     "Champ": 0.0296
     }
    },
    "fixtures": []
@@ -2450,16 +2450,16 @@
     "bracket": "AAAAAAA",
     "p_region_champion": 0.844,
     "p_playoffs": 0.9984,
-    "p_home": 0.919,
-    "mean_seed": 6.4,
+    "p_home": 0.9192,
+    "mean_seed": 6.3,
     "mean_psr": 0.6237,
     "round_probabilities": {
      "R32": 0.9984,
-     "R16": 0.6322,
-     "QF": 0.3178,
-     "SF": 0.1516,
-     "F": 0.0664,
-     "Champ": 0.0278
+     "R16": 0.6246,
+     "QF": 0.3122,
+     "SF": 0.1486,
+     "F": 0.0596,
+     "Champ": 0.0248
     }
    },
    "fixtures": []
@@ -2507,17 +2507,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.506,
-    "p_playoffs": 0.9772,
+    "p_playoffs": 0.9766,
     "p_home": 0.689,
-    "mean_seed": 11.5,
+    "mean_seed": 11.6,
     "mean_psr": 0.6072,
     "round_probabilities": {
-     "R32": 0.9772,
-     "R16": 0.8074,
-     "QF": 0.597,
-     "SF": 0.4022,
-     "F": 0.2504,
-     "Champ": 0.1332
+     "R32": 0.9766,
+     "R16": 0.8108,
+     "QF": 0.5946,
+     "SF": 0.4016,
+     "F": 0.2534,
+     "Champ": 0.1362
     }
    },
    "fixtures": []
@@ -2567,16 +2567,16 @@
     "bracket": "AAAAAA",
     "p_region_champion": 0.324,
     "p_playoffs": 0.9328,
-    "p_home": 0.6196,
-    "mean_seed": 13.8,
+    "p_home": 0.617,
+    "mean_seed": 13.9,
     "mean_psr": 0.5833,
     "round_probabilities": {
      "R32": 0.9328,
-     "R16": 0.6368,
-     "QF": 0.3438,
-     "SF": 0.153,
+     "R16": 0.6356,
+     "QF": 0.3504,
+     "SF": 0.1612,
      "F": 0.0632,
-     "Champ": 0.0194
+     "Champ": 0.0218
     }
    },
    "fixtures": []
@@ -2623,16 +2623,16 @@
     "bracket": "AAAAAAA",
     "p_region_champion": 0.5384,
     "p_playoffs": 0.999,
-    "p_home": 0.8216,
-    "mean_seed": 8.8,
+    "p_home": 0.82,
+    "mean_seed": 8.9,
     "mean_psr": 0.6043,
     "round_probabilities": {
      "R32": 0.999,
-     "R16": 0.5796,
-     "QF": 0.2826,
-     "SF": 0.1194,
-     "F": 0.0502,
-     "Champ": 0.0192
+     "R16": 0.5822,
+     "QF": 0.2872,
+     "SF": 0.1282,
+     "F": 0.0526,
+     "Champ": 0.0202
     }
    },
    "fixtures": []
@@ -2680,17 +2680,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.1208,
-    "p_playoffs": 0.7032,
-    "p_home": 0.2888,
-    "mean_seed": 19.0,
+    "p_playoffs": 0.704,
+    "p_home": 0.2896,
+    "mean_seed": 19.1,
     "mean_psr": 0.5056,
     "round_probabilities": {
-     "R32": 0.7032,
-     "R16": 0.3772,
-     "QF": 0.1782,
-     "SF": 0.0866,
-     "F": 0.0384,
-     "Champ": 0.0142
+     "R32": 0.704,
+     "R16": 0.3784,
+     "QF": 0.1836,
+     "SF": 0.0846,
+     "F": 0.0354,
+     "Champ": 0.0122
     }
    },
    "fixtures": []
@@ -2738,17 +2738,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0234,
-    "p_playoffs": 0.3876,
-    "p_home": 0.0498,
-    "mean_seed": 24.1,
+    "p_playoffs": 0.3714,
+    "p_home": 0.0496,
+    "mean_seed": 23.9,
     "mean_psr": 0.4716,
     "round_probabilities": {
-     "R32": 0.3876,
-     "R16": 0.2174,
-     "QF": 0.1166,
-     "SF": 0.0568,
-     "F": 0.02,
-     "Champ": 0.0062
+     "R32": 0.3714,
+     "R16": 0.2082,
+     "QF": 0.1176,
+     "SF": 0.056,
+     "F": 0.0194,
+     "Champ": 0.005
     }
    },
    "fixtures": []
@@ -2798,17 +2798,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.1202,
-    "p_playoffs": 0.8518,
-    "p_home": 0.4314,
+    "p_playoffs": 0.8538,
+    "p_home": 0.4324,
     "mean_seed": 16.8,
     "mean_psr": 0.5556,
     "round_probabilities": {
-     "R32": 0.8518,
-     "R16": 0.5274,
-     "QF": 0.275,
-     "SF": 0.1266,
-     "F": 0.0464,
-     "Champ": 0.0128
+     "R32": 0.8538,
+     "R16": 0.5392,
+     "QF": 0.2904,
+     "SF": 0.1274,
+     "F": 0.048,
+     "Champ": 0.0116
     }
    },
    "fixtures": []
@@ -2857,17 +2857,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.2494,
-    "p_playoffs": 0.9248,
-    "p_home": 0.5624,
-    "mean_seed": 14.7,
+    "p_playoffs": 0.9246,
+    "p_home": 0.5654,
+    "mean_seed": 14.8,
     "mean_psr": 0.5772,
     "round_probabilities": {
-     "R32": 0.9248,
-     "R16": 0.6068,
-     "QF": 0.3132,
-     "SF": 0.1392,
-     "F": 0.0472,
-     "Champ": 0.0114
+     "R32": 0.9246,
+     "R16": 0.6188,
+     "QF": 0.3172,
+     "SF": 0.1464,
+     "F": 0.0518,
+     "Champ": 0.0146
     }
    },
    "fixtures": []
@@ -2915,17 +2915,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0984,
-    "p_playoffs": 0.627,
+    "p_playoffs": 0.6274,
     "p_home": 0.2402,
-    "mean_seed": 19.8,
+    "mean_seed": 19.9,
     "mean_psr": 0.4929,
     "round_probabilities": {
-     "R32": 0.627,
-     "R16": 0.305,
-     "QF": 0.1404,
-     "SF": 0.057,
-     "F": 0.0216,
-     "Champ": 0.0092
+     "R32": 0.6274,
+     "R16": 0.307,
+     "QF": 0.1458,
+     "SF": 0.061,
+     "F": 0.0242,
+     "Champ": 0.011
     }
    },
    "fixtures": []
@@ -2973,17 +2973,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0176,
-    "p_playoffs": 0.3486,
+    "p_playoffs": 0.3334,
     "p_home": 0.04,
-    "mean_seed": 24.3,
+    "mean_seed": 24.1,
     "mean_psr": 0.4632,
     "round_probabilities": {
-     "R32": 0.3486,
+     "R32": 0.3334,
      "R16": 0.1878,
-     "QF": 0.0976,
-     "SF": 0.0458,
-     "F": 0.017,
-     "Champ": 0.0044
+     "QF": 0.0938,
+     "SF": 0.0428,
+     "F": 0.014,
+     "Champ": 0.0034
     }
    },
    "fixtures": []
@@ -3040,11 +3040,11 @@
     "mean_psr": 0.6438,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.9704,
-     "QF": 0.774,
-     "SF": 0.558,
-     "F": 0.3698,
-     "Champ": 0.2054
+     "R16": 0.9702,
+     "QF": 0.7746,
+     "SF": 0.5554,
+     "F": 0.365,
+     "Champ": 0.204
     }
    },
    "fixtures": []
@@ -3094,17 +3094,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0874,
-    "p_playoffs": 0.8018,
+    "p_playoffs": 0.8032,
     "p_home": 0.3514,
     "mean_seed": 18.0,
     "mean_psr": 0.5453,
     "round_probabilities": {
-     "R32": 0.8018,
-     "R16": 0.4692,
-     "QF": 0.2372,
-     "SF": 0.0966,
-     "F": 0.0284,
-     "Champ": 0.0054
+     "R32": 0.8032,
+     "R16": 0.475,
+     "QF": 0.247,
+     "SF": 0.0978,
+     "F": 0.0332,
+     "Champ": 0.0056
     }
    },
    "fixtures": []
@@ -3153,17 +3153,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.15,
-    "p_playoffs": 0.7026,
-    "p_home": 0.3006,
+    "p_playoffs": 0.7016,
+    "p_home": 0.308,
     "mean_seed": 18.4,
     "mean_psr": 0.5303,
     "round_probabilities": {
-     "R32": 0.7026,
-     "R16": 0.53,
-     "QF": 0.366,
-     "SF": 0.2278,
-     "F": 0.1226,
-     "Champ": 0.0606
+     "R32": 0.7016,
+     "R16": 0.5302,
+     "QF": 0.379,
+     "SF": 0.2352,
+     "F": 0.1322,
+     "Champ": 0.0642
     }
    },
    "fixtures": []
@@ -3212,17 +3212,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.1382,
-    "p_playoffs": 0.8784,
-    "p_home": 0.4648,
-    "mean_seed": 16.3,
+    "p_playoffs": 0.8774,
+    "p_home": 0.4456,
+    "mean_seed": 16.5,
     "mean_psr": 0.5633,
     "round_probabilities": {
-     "R32": 0.8784,
+     "R32": 0.8774,
      "R16": 0.5302,
-     "QF": 0.2572,
-     "SF": 0.1076,
-     "F": 0.0368,
-     "Champ": 0.01
+     "QF": 0.2614,
+     "SF": 0.11,
+     "F": 0.0354,
+     "Champ": 0.009
     }
    },
    "fixtures": []
@@ -3269,17 +3269,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0258,
-    "p_playoffs": 0.5548,
+    "p_playoffs": 0.555,
     "p_home": 0.0624,
     "mean_seed": 24.9,
     "mean_psr": 0.4719,
     "round_probabilities": {
-     "R32": 0.5548,
-     "R16": 0.235,
-     "QF": 0.0992,
-     "SF": 0.0364,
-     "F": 0.015,
-     "Champ": 0.0058
+     "R32": 0.555,
+     "R16": 0.2376,
+     "QF": 0.0996,
+     "SF": 0.0378,
+     "F": 0.0136,
+     "Champ": 0.006
     }
    },
    "fixtures": []
@@ -3327,17 +3327,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0852,
-    "p_playoffs": 0.7734,
-    "p_home": 0.2974,
+    "p_playoffs": 0.7732,
+    "p_home": 0.2966,
     "mean_seed": 19.5,
     "mean_psr": 0.5148,
     "round_probabilities": {
-     "R32": 0.7734,
-     "R16": 0.3514,
-     "QF": 0.1418,
-     "SF": 0.05,
-     "F": 0.0146,
-     "Champ": 0.007
+     "R32": 0.7732,
+     "R16": 0.344,
+     "QF": 0.1372,
+     "SF": 0.048,
+     "F": 0.0148,
+     "Champ": 0.0064
     }
    },
    "fixtures": []
@@ -3386,16 +3386,16 @@
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0918,
     "p_playoffs": 0.7012,
-    "p_home": 0.2534,
-    "mean_seed": 19.8,
+    "p_home": 0.2538,
+    "mean_seed": 19.9,
     "mean_psr": 0.5047,
     "round_probabilities": {
      "R32": 0.7012,
-     "R16": 0.314,
-     "QF": 0.1268,
-     "SF": 0.0466,
-     "F": 0.0182,
-     "Champ": 0.0052
+     "R16": 0.311,
+     "QF": 0.1266,
+     "SF": 0.0482,
+     "F": 0.0184,
+     "Champ": 0.006
     }
    },
    "fixtures": []
@@ -3444,17 +3444,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0724,
-    "p_playoffs": 0.9022,
-    "p_home": 0.4024,
+    "p_playoffs": 0.8998,
+    "p_home": 0.4026,
     "mean_seed": 18.0,
     "mean_psr": 0.5359,
     "round_probabilities": {
-     "R32": 0.9022,
-     "R16": 0.4254,
-     "QF": 0.177,
-     "SF": 0.063,
-     "F": 0.022,
-     "Champ": 0.0052
+     "R32": 0.8998,
+     "R16": 0.4244,
+     "QF": 0.1808,
+     "SF": 0.0614,
+     "F": 0.02,
+     "Champ": 0.005
     }
    },
    "fixtures": []
@@ -3500,17 +3500,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.275,
-    "p_playoffs": 0.9972,
-    "p_home": 0.6818,
-    "mean_seed": 11.8,
+    "p_playoffs": 0.9962,
+    "p_home": 0.6794,
+    "mean_seed": 11.9,
     "mean_psr": 0.5842,
     "round_probabilities": {
-     "R32": 0.9972,
-     "R16": 0.4848,
-     "QF": 0.1886,
-     "SF": 0.067,
-     "F": 0.0232,
-     "Champ": 0.0054
+     "R32": 0.9962,
+     "R16": 0.492,
+     "QF": 0.1884,
+     "SF": 0.0608,
+     "F": 0.0212,
+     "Champ": 0.0046
     }
    },
    "fixtures": []
@@ -3562,15 +3562,15 @@
     "p_region_champion": 0.335,
     "p_playoffs": 0.998,
     "p_home": 0.9346,
-    "mean_seed": 7.3,
+    "mean_seed": 7.2,
     "mean_psr": 0.6233,
     "round_probabilities": {
      "R32": 0.998,
-     "R16": 0.6158,
-     "QF": 0.2786,
-     "SF": 0.0992,
-     "F": 0.0316,
-     "Champ": 0.007
+     "R16": 0.6224,
+     "QF": 0.2764,
+     "SF": 0.1018,
+     "F": 0.0294,
+     "Champ": 0.0062
     }
    },
    "fixtures": []
@@ -3621,16 +3621,16 @@
     "bracket": "Private",
     "p_region_champion": 0.4788,
     "p_playoffs": 1.0,
-    "p_home": 0.9566,
+    "p_home": 0.957,
     "mean_seed": 8.0,
     "mean_psr": 0.6316,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.9452,
-     "QF": 0.7142,
-     "SF": 0.4892,
-     "F": 0.286,
-     "Champ": 0.147
+     "R16": 0.9434,
+     "QF": 0.7158,
+     "SF": 0.4896,
+     "F": 0.2848,
+     "Champ": 0.14
     }
    },
    "fixtures": []
@@ -3679,17 +3679,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.6062,
-    "p_playoffs": 0.9834,
-    "p_home": 0.816,
-    "mean_seed": 9.8,
+    "p_playoffs": 0.9832,
+    "p_home": 0.8222,
+    "mean_seed": 9.7,
     "mean_psr": 0.6151,
     "round_probabilities": {
-     "R32": 0.9834,
-     "R16": 0.6202,
-     "QF": 0.269,
-     "SF": 0.091,
-     "F": 0.025,
-     "Champ": 0.0054
+     "R32": 0.9832,
+     "R16": 0.6122,
+     "QF": 0.2694,
+     "SF": 0.093,
+     "F": 0.0242,
+     "Champ": 0.004
     }
    },
    "fixtures": []
@@ -3737,17 +3737,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0026,
-    "p_playoffs": 0.1716,
+    "p_playoffs": 0.1608,
     "p_home": 0.0088,
-    "mean_seed": 26.9,
+    "mean_seed": 26.7,
     "mean_psr": 0.4255,
     "round_probabilities": {
-     "R32": 0.1716,
-     "R16": 0.0742,
-     "QF": 0.0344,
-     "SF": 0.0124,
-     "F": 0.0052,
-     "Champ": 0.0002
+     "R32": 0.1608,
+     "R16": 0.072,
+     "QF": 0.0352,
+     "SF": 0.0126,
+     "F": 0.0038,
+     "Champ": 0.0004
     }
    },
    "fixtures": []
@@ -3796,17 +3796,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0668,
-    "p_playoffs": 0.5198,
-    "p_home": 0.1688,
-    "mean_seed": 20.4,
+    "p_playoffs": 0.5192,
+    "p_home": 0.1672,
+    "mean_seed": 20.5,
     "mean_psr": 0.5018,
     "round_probabilities": {
-     "R32": 0.5198,
-     "R16": 0.3528,
-     "QF": 0.2208,
-     "SF": 0.1198,
-     "F": 0.0584,
-     "Champ": 0.0212
+     "R32": 0.5192,
+     "R16": 0.3608,
+     "QF": 0.2264,
+     "SF": 0.122,
+     "F": 0.0552,
+     "Champ": 0.0198
     }
    },
    "fixtures": []
@@ -3854,17 +3854,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.3962,
-    "p_playoffs": 0.9094,
+    "p_playoffs": 0.9044,
     "p_home": 0.5196,
-    "mean_seed": 14.6,
+    "mean_seed": 14.5,
     "mean_psr": 0.5802,
     "round_probabilities": {
-     "R32": 0.9094,
-     "R16": 0.5036,
-     "QF": 0.2148,
-     "SF": 0.0752,
-     "F": 0.0222,
-     "Champ": 0.0048
+     "R32": 0.9044,
+     "R16": 0.494,
+     "QF": 0.221,
+     "SF": 0.0778,
+     "F": 0.0234,
+     "Champ": 0.0054
     }
    },
    "fixtures": []
@@ -3912,17 +3912,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0432,
-    "p_playoffs": 0.6338,
-    "p_home": 0.195,
+    "p_playoffs": 0.6336,
+    "p_home": 0.1954,
     "mean_seed": 20.9,
     "mean_psr": 0.4918,
     "round_probabilities": {
-     "R32": 0.6338,
-     "R16": 0.2442,
-     "QF": 0.0898,
-     "SF": 0.0272,
-     "F": 0.0078,
-     "Champ": 0.0018
+     "R32": 0.6336,
+     "R16": 0.2386,
+     "QF": 0.083,
+     "SF": 0.0284,
+     "F": 0.0076,
+     "Champ": 0.0016
     }
    },
    "fixtures": []
@@ -3970,17 +3970,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.2286,
-    "p_playoffs": 0.9046,
+    "p_playoffs": 0.9,
     "p_home": 0.4086,
-    "mean_seed": 16.8,
+    "mean_seed": 16.7,
     "mean_psr": 0.5674,
     "round_probabilities": {
-     "R32": 0.9046,
-     "R16": 0.6246,
-     "QF": 0.3878,
-     "SF": 0.2142,
-     "F": 0.0902,
-     "Champ": 0.0312
+     "R32": 0.9,
+     "R16": 0.6206,
+     "QF": 0.3914,
+     "SF": 0.2186,
+     "F": 0.094,
+     "Champ": 0.0316
     }
    },
    "fixtures": []
@@ -4026,17 +4026,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.1866,
-    "p_playoffs": 0.98,
-    "p_home": 0.4842,
-    "mean_seed": 15.6,
+    "p_playoffs": 0.9836,
+    "p_home": 0.4952,
+    "mean_seed": 15.1,
     "mean_psr": 0.5632,
     "round_probabilities": {
-     "R32": 0.98,
-     "R16": 0.3954,
-     "QF": 0.1356,
-     "SF": 0.0404,
-     "F": 0.012,
-     "Champ": 0.0028
+     "R32": 0.9836,
+     "R16": 0.4012,
+     "QF": 0.1432,
+     "SF": 0.0458,
+     "F": 0.0136,
+     "Champ": 0.0038
     }
    },
    "fixtures": []
@@ -4084,17 +4084,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0238,
-    "p_playoffs": 0.329,
-    "p_home": 0.0718,
-    "mean_seed": 22.9,
+    "p_playoffs": 0.3286,
+    "p_home": 0.0714,
+    "mean_seed": 23.0,
     "mean_psr": 0.4397,
     "round_probabilities": {
-     "R32": 0.329,
-     "R16": 0.1172,
-     "QF": 0.04,
-     "SF": 0.0134,
-     "F": 0.0038,
-     "Champ": 0.001
+     "R32": 0.3286,
+     "R16": 0.1144,
+     "QF": 0.0386,
+     "SF": 0.0132,
+     "F": 0.0042,
+     "Champ": 0.002
     }
    },
    "fixtures": []
@@ -4142,17 +4142,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.1846,
-    "p_playoffs": 0.9706,
+    "p_playoffs": 0.9686,
     "p_home": 0.6294,
     "mean_seed": 13.2,
     "mean_psr": 0.5939,
     "round_probabilities": {
-     "R32": 0.9706,
-     "R16": 0.6896,
-     "QF": 0.4266,
-     "SF": 0.213,
-     "F": 0.095,
-     "Champ": 0.0364
+     "R32": 0.9686,
+     "R16": 0.6962,
+     "QF": 0.4286,
+     "SF": 0.214,
+     "F": 0.0952,
+     "Champ": 0.035
     }
    },
    "fixtures": []
@@ -4200,17 +4200,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0278,
-    "p_playoffs": 0.3516,
-    "p_home": 0.0758,
-    "mean_seed": 22.9,
+    "p_playoffs": 0.3518,
+    "p_home": 0.0754,
+    "mean_seed": 23.0,
     "mean_psr": 0.4454,
     "round_probabilities": {
-     "R32": 0.3516,
-     "R16": 0.123,
-     "QF": 0.0452,
-     "SF": 0.0148,
-     "F": 0.0034,
-     "Champ": 0.0008
+     "R32": 0.3518,
+     "R16": 0.1258,
+     "QF": 0.0424,
+     "SF": 0.0142,
+     "F": 0.0032,
+     "Champ": 0.0012
     }
    },
    "fixtures": []
@@ -4258,17 +4258,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.1968,
-    "p_playoffs": 0.886,
+    "p_playoffs": 0.8842,
     "p_home": 0.373,
     "mean_seed": 17.3,
     "mean_psr": 0.5611,
     "round_probabilities": {
-     "R32": 0.886,
-     "R16": 0.6074,
-     "QF": 0.374,
-     "SF": 0.1958,
-     "F": 0.085,
-     "Champ": 0.033
+     "R32": 0.8842,
+     "R16": 0.6116,
+     "QF": 0.368,
+     "SF": 0.1928,
+     "F": 0.0804,
+     "Champ": 0.0296
     }
    },
    "fixtures": []
@@ -4318,17 +4318,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0262,
-    "p_playoffs": 0.61,
-    "p_home": 0.1342,
+    "p_playoffs": 0.6038,
+    "p_home": 0.1338,
     "mean_seed": 22.2,
     "mean_psr": 0.5108,
     "round_probabilities": {
-     "R32": 0.61,
-     "R16": 0.2716,
-     "QF": 0.1114,
-     "SF": 0.0358,
-     "F": 0.0088,
-     "Champ": 0.0008
+     "R32": 0.6038,
+     "R16": 0.2812,
+     "QF": 0.115,
+     "SF": 0.0362,
+     "F": 0.0092,
+     "Champ": 0.002
     }
    },
    "fixtures": []
@@ -4381,11 +4381,11 @@
     "mean_psr": 0.4334,
     "round_probabilities": {
      "R32": 0.2702,
-     "R16": 0.0858,
-     "QF": 0.029,
-     "SF": 0.0082,
-     "F": 0.003,
-     "Champ": 0.0008
+     "R16": 0.0878,
+     "QF": 0.0308,
+     "SF": 0.0092,
+     "F": 0.0028,
+     "Champ": 0.0004
     }
    },
    "fixtures": []
@@ -4434,17 +4434,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0348,
-    "p_playoffs": 0.7866,
-    "p_home": 0.2218,
-    "mean_seed": 21.3,
+    "p_playoffs": 0.7798,
+    "p_home": 0.2222,
+    "mean_seed": 21.2,
     "mean_psr": 0.5068,
     "round_probabilities": {
-     "R32": 0.7866,
-     "R16": 0.276,
-     "QF": 0.0888,
-     "SF": 0.0234,
+     "R32": 0.7798,
+     "R16": 0.2764,
+     "QF": 0.0932,
+     "SF": 0.0274,
      "F": 0.0068,
-     "Champ": 0.0016
+     "Champ": 0.0014
     }
    },
    "fixtures": []
@@ -4493,17 +4493,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.039,
-    "p_playoffs": 0.405,
-    "p_home": 0.1056,
-    "mean_seed": 21.6,
+    "p_playoffs": 0.406,
+    "p_home": 0.1066,
+    "mean_seed": 21.7,
     "mean_psr": 0.4831,
     "round_probabilities": {
-     "R32": 0.405,
-     "R16": 0.259,
-     "QF": 0.1504,
-     "SF": 0.075,
-     "F": 0.0316,
-     "Champ": 0.01
+     "R32": 0.406,
+     "R16": 0.2626,
+     "QF": 0.157,
+     "SF": 0.0778,
+     "F": 0.031,
+     "Champ": 0.011
     }
    },
    "fixtures": []
@@ -4551,16 +4551,16 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0316,
-    "p_playoffs": 0.4576,
-    "p_home": 0.1058,
+    "p_playoffs": 0.458,
+    "p_home": 0.1064,
     "mean_seed": 22.5,
     "mean_psr": 0.464,
     "round_probabilities": {
-     "R32": 0.4576,
-     "R16": 0.1486,
-     "QF": 0.0438,
-     "SF": 0.0138,
-     "F": 0.0028,
+     "R32": 0.458,
+     "R16": 0.1496,
+     "QF": 0.0464,
+     "SF": 0.0156,
+     "F": 0.004,
      "Champ": 0.0006
     }
    },
@@ -4608,16 +4608,16 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0022,
-    "p_playoffs": 0.2076,
+    "p_playoffs": 0.2074,
     "p_home": 0.0066,
     "mean_seed": 27.6,
     "mean_psr": 0.4231,
     "round_probabilities": {
-     "R32": 0.2076,
-     "R16": 0.0646,
-     "QF": 0.0216,
+     "R32": 0.2074,
+     "R16": 0.061,
+     "QF": 0.02,
      "SF": 0.0064,
-     "F": 0.0024,
+     "F": 0.0022,
      "Champ": 0.0006
     }
    },
@@ -4666,17 +4666,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.2882,
-    "p_playoffs": 0.8488,
+    "p_playoffs": 0.8368,
     "p_home": 0.404,
-    "mean_seed": 16.6,
+    "mean_seed": 16.4,
     "mean_psr": 0.5616,
     "round_probabilities": {
-     "R32": 0.8488,
-     "R16": 0.4146,
-     "QF": 0.152,
-     "SF": 0.042,
-     "F": 0.0094,
-     "Champ": 0.0018
+     "R32": 0.8368,
+     "R16": 0.4156,
+     "QF": 0.1464,
+     "SF": 0.0382,
+     "F": 0.0088,
+     "Champ": 0.0008
     }
    },
    "fixtures": []
@@ -4727,16 +4727,16 @@
     "bracket": "Private",
     "p_region_champion": 0.263,
     "p_playoffs": 1.0,
-    "p_home": 0.8654,
+    "p_home": 0.8648,
     "mean_seed": 10.8,
     "mean_psr": 0.61,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.8604,
-     "QF": 0.5434,
-     "SF": 0.3054,
-     "F": 0.149,
-     "Champ": 0.0576
+     "R16": 0.8626,
+     "QF": 0.543,
+     "SF": 0.3088,
+     "F": 0.1472,
+     "Champ": 0.055
     }
    },
    "fixtures": []
@@ -4786,16 +4786,16 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0162,
-    "p_playoffs": 0.467,
+    "p_playoffs": 0.4954,
     "p_home": 0.0882,
-    "mean_seed": 22.8,
+    "mean_seed": 23.1,
     "mean_psr": 0.4957,
     "round_probabilities": {
-     "R32": 0.467,
-     "R16": 0.1834,
+     "R32": 0.4954,
+     "R16": 0.1938,
      "QF": 0.0676,
-     "SF": 0.023,
-     "F": 0.0062,
+     "SF": 0.0204,
+     "F": 0.0054,
      "Champ": 0.0012
     }
    },
@@ -4846,16 +4846,16 @@
     "bracket": "AAA",
     "p_region_champion": 0.863,
     "p_playoffs": 1.0,
-    "p_home": 0.9962,
+    "p_home": 0.9958,
     "mean_seed": 3.6,
     "mean_psr": 0.6574,
     "round_probabilities": {
      "R32": 1.0,
      "R16": 0.9686,
-     "QF": 0.9108,
-     "SF": 0.825,
-     "F": 0.7432,
-     "Champ": 0.6598
+     "QF": 0.9188,
+     "SF": 0.841,
+     "F": 0.7584,
+     "Champ": 0.682
     }
    },
    "fixtures": []
@@ -4904,17 +4904,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0272,
-    "p_playoffs": 0.281,
-    "p_home": 0.0646,
+    "p_playoffs": 0.2788,
+    "p_home": 0.0672,
     "mean_seed": 22.0,
     "mean_psr": 0.4635,
     "round_probabilities": {
-     "R32": 0.281,
-     "R16": 0.1736,
-     "QF": 0.0946,
-     "SF": 0.043,
-     "F": 0.0148,
-     "Champ": 0.0044
+     "R32": 0.2788,
+     "R16": 0.1684,
+     "QF": 0.0926,
+     "SF": 0.0452,
+     "F": 0.0182,
+     "Champ": 0.0048
     }
    },
    "fixtures": []
@@ -4971,11 +4971,11 @@
     "mean_psr": 0.6118,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.859,
-     "QF": 0.5384,
-     "SF": 0.2938,
-     "F": 0.1316,
-     "Champ": 0.0452
+     "R16": 0.8596,
+     "QF": 0.5378,
+     "SF": 0.2918,
+     "F": 0.1352,
+     "Champ": 0.0486
     }
    },
    "fixtures": []
@@ -5024,16 +5024,16 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0134,
-    "p_playoffs": 0.6582,
-    "p_home": 0.1188,
+    "p_playoffs": 0.656,
+    "p_home": 0.1196,
     "mean_seed": 23.5,
     "mean_psr": 0.4845,
     "round_probabilities": {
-     "R32": 0.6582,
-     "R16": 0.1884,
-     "QF": 0.0452,
-     "SF": 0.0096,
-     "F": 0.0016,
+     "R32": 0.656,
+     "R16": 0.1874,
+     "QF": 0.047,
+     "SF": 0.0116,
+     "F": 0.0028,
      "Champ": 0.0002
     }
    },
@@ -5084,16 +5084,16 @@
     "bracket": "Private",
     "p_region_champion": 0.8556,
     "p_playoffs": 1.0,
-    "p_home": 0.979,
-    "mean_seed": 6.0,
+    "p_home": 0.9778,
+    "mean_seed": 5.8,
     "mean_psr": 0.6513,
     "round_probabilities": {
      "R32": 1.0,
      "R16": 0.9276,
-     "QF": 0.6068,
-     "SF": 0.3254,
-     "F": 0.1472,
-     "Champ": 0.052
+     "QF": 0.6114,
+     "SF": 0.331,
+     "F": 0.1492,
+     "Champ": 0.0528
     }
    },
    "fixtures": []
@@ -5141,17 +5141,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0142,
-    "p_playoffs": 0.3224,
+    "p_playoffs": 0.3226,
     "p_home": 0.0576,
-    "mean_seed": 23.5,
+    "mean_seed": 23.6,
     "mean_psr": 0.4419,
     "round_probabilities": {
-     "R32": 0.3224,
-     "R16": 0.086,
-     "QF": 0.0228,
-     "SF": 0.0068,
-     "F": 0.0022,
-     "Champ": 0.001
+     "R32": 0.3226,
+     "R16": 0.085,
+     "QF": 0.0204,
+     "SF": 0.0048,
+     "F": 0.0008,
+     "Champ": 0.0002
     }
    },
    "fixtures": []
@@ -5201,15 +5201,15 @@
     "p_region_champion": 0.0166,
     "p_playoffs": 0.3948,
     "p_home": 0.0746,
-    "mean_seed": 23.3,
+    "mean_seed": 23.4,
     "mean_psr": 0.4552,
     "round_probabilities": {
      "R32": 0.3948,
-     "R16": 0.1138,
-     "QF": 0.0288,
-     "SF": 0.0074,
+     "R16": 0.1132,
+     "QF": 0.027,
+     "SF": 0.0062,
      "F": 0.002,
-     "Champ": 0.0006
+     "Champ": 0.0004
     }
    },
    "fixtures": []
@@ -5258,17 +5258,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.2386,
-    "p_playoffs": 0.8898,
-    "p_home": 0.5226,
-    "mean_seed": 15.2,
+    "p_playoffs": 0.891,
+    "p_home": 0.5242,
+    "mean_seed": 15.1,
     "mean_psr": 0.5704,
     "round_probabilities": {
-     "R32": 0.8898,
-     "R16": 0.3818,
-     "QF": 0.1132,
-     "SF": 0.025,
-     "F": 0.0054,
-     "Champ": 0.0002
+     "R32": 0.891,
+     "R16": 0.3912,
+     "QF": 0.1084,
+     "SF": 0.0222,
+     "F": 0.0028,
+     "Champ": 0.0004
     }
    },
    "fixtures": []
@@ -5314,17 +5314,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0488,
-    "p_playoffs": 0.9938,
-    "p_home": 0.4514,
-    "mean_seed": 16.1,
+    "p_playoffs": 0.994,
+    "p_home": 0.452,
+    "mean_seed": 16.0,
     "mean_psr": 0.5578,
     "round_probabilities": {
-     "R32": 0.9938,
-     "R16": 0.299,
-     "QF": 0.0764,
-     "SF": 0.017,
-     "F": 0.0052,
-     "Champ": 0.0006
+     "R32": 0.994,
+     "R16": 0.3034,
+     "QF": 0.0718,
+     "SF": 0.0148,
+     "F": 0.0034,
+     "Champ": 0.0004
     }
    },
    "fixtures": []
@@ -5373,17 +5373,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0282,
-    "p_playoffs": 0.4192,
-    "p_home": 0.0958,
+    "p_playoffs": 0.4186,
+    "p_home": 0.0954,
     "mean_seed": 22.2,
     "mean_psr": 0.4864,
     "round_probabilities": {
-     "R32": 0.4192,
-     "R16": 0.146,
-     "QF": 0.0448,
-     "SF": 0.0102,
+     "R32": 0.4186,
+     "R16": 0.1578,
+     "QF": 0.0502,
+     "SF": 0.0108,
      "F": 0.0014,
-     "Champ": 0.0
+     "Champ": 0.0002
     }
    },
    "fixtures": []
@@ -5432,17 +5432,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0112,
-    "p_playoffs": 0.1912,
-    "p_home": 0.0328,
-    "mean_seed": 23.3,
+    "p_playoffs": 0.1882,
+    "p_home": 0.0324,
+    "mean_seed": 23.2,
     "mean_psr": 0.4449,
     "round_probabilities": {
-     "R32": 0.1912,
-     "R16": 0.101,
-     "QF": 0.0498,
-     "SF": 0.0208,
-     "F": 0.0082,
-     "Champ": 0.0016
+     "R32": 0.1882,
+     "R16": 0.1022,
+     "QF": 0.0466,
+     "SF": 0.0154,
+     "F": 0.0044,
+     "Champ": 0.0014
     }
    },
    "fixtures": []
@@ -5492,16 +5492,16 @@
     "bracket": "AAAAAA",
     "p_region_champion": 0.4764,
     "p_playoffs": 0.9712,
-    "p_home": 0.7532,
-    "mean_seed": 11.2,
+    "p_home": 0.7524,
+    "mean_seed": 11.1,
     "mean_psr": 0.6039,
     "round_probabilities": {
      "R32": 0.9712,
-     "R16": 0.4384,
+     "R16": 0.438,
      "QF": 0.1356,
-     "SF": 0.0294,
-     "F": 0.0056,
-     "Champ": 0.001
+     "SF": 0.0312,
+     "F": 0.0044,
+     "Champ": 0.0008
     }
    },
    "fixtures": []
@@ -5548,16 +5548,16 @@
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0724,
     "p_playoffs": 0.8152,
-    "p_home": 0.194,
-    "mean_seed": 20.8,
+    "p_home": 0.1892,
+    "mean_seed": 20.9,
     "mean_psr": 0.5144,
     "round_probabilities": {
      "R32": 0.8152,
-     "R16": 0.2054,
-     "QF": 0.0552,
-     "SF": 0.0116,
-     "F": 0.002,
-     "Champ": 0.0002
+     "R16": 0.2128,
+     "QF": 0.0582,
+     "SF": 0.0108,
+     "F": 0.0014,
+     "Champ": 0.0
     }
    },
    "fixtures": []
@@ -5606,16 +5606,16 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.005,
-    "p_playoffs": 0.5112,
+    "p_playoffs": 0.5192,
     "p_home": 0.0534,
-    "mean_seed": 25.3,
+    "mean_seed": 25.4,
     "mean_psr": 0.4631,
     "round_probabilities": {
-     "R32": 0.5112,
-     "R16": 0.1086,
+     "R32": 0.5192,
+     "R16": 0.1084,
      "QF": 0.019,
-     "SF": 0.003,
-     "F": 0.0006,
+     "SF": 0.0014,
+     "F": 0.0004,
      "Champ": 0.0
     }
    },
@@ -5665,17 +5665,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.3994,
-    "p_playoffs": 0.9966,
-    "p_home": 0.8488,
-    "mean_seed": 9.2,
+    "p_playoffs": 0.9964,
+    "p_home": 0.8332,
+    "mean_seed": 9.4,
     "mean_psr": 0.6152,
     "round_probabilities": {
-     "R32": 0.9966,
-     "R16": 0.6194,
-     "QF": 0.2954,
-     "SF": 0.114,
-     "F": 0.0362,
-     "Champ": 0.0092
+     "R32": 0.9964,
+     "R16": 0.6038,
+     "QF": 0.2832,
+     "SF": 0.1094,
+     "F": 0.0348,
+     "Champ": 0.008
     }
    },
    "fixtures": []
@@ -5723,17 +5723,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.6134,
-    "p_playoffs": 0.991,
+    "p_playoffs": 0.99,
     "p_home": 0.8114,
     "mean_seed": 9.4,
     "mean_psr": 0.6237,
     "round_probabilities": {
-     "R32": 0.991,
-     "R16": 0.6344,
-     "QF": 0.2998,
-     "SF": 0.1104,
-     "F": 0.0308,
-     "Champ": 0.007
+     "R32": 0.99,
+     "R16": 0.6386,
+     "QF": 0.3028,
+     "SF": 0.1166,
+     "F": 0.0368,
+     "Champ": 0.009
     }
    },
    "fixtures": []
@@ -5782,17 +5782,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0154,
-    "p_playoffs": 0.3238,
-    "p_home": 0.0632,
+    "p_playoffs": 0.3242,
+    "p_home": 0.0622,
     "mean_seed": 22.9,
     "mean_psr": 0.4727,
     "round_probabilities": {
-     "R32": 0.3238,
-     "R16": 0.1056,
-     "QF": 0.0302,
-     "SF": 0.007,
-     "F": 0.0008,
-     "Champ": 0.0
+     "R32": 0.3242,
+     "R16": 0.1048,
+     "QF": 0.0282,
+     "SF": 0.0078,
+     "F": 0.001,
+     "Champ": 0.0002
     }
    },
    "fixtures": []
@@ -5843,16 +5843,16 @@
     "bracket": "Private",
     "p_region_champion": 0.1482,
     "p_playoffs": 1.0,
-    "p_home": 0.6934,
+    "p_home": 0.6936,
     "mean_seed": 13.6,
     "mean_psr": 0.5885,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.7492,
-     "QF": 0.3886,
-     "SF": 0.1826,
-     "F": 0.0714,
-     "Champ": 0.021
+     "R16": 0.7452,
+     "QF": 0.3894,
+     "SF": 0.1824,
+     "F": 0.0698,
+     "Champ": 0.0218
     }
    },
    "fixtures": []
@@ -5901,17 +5901,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0062,
-    "p_playoffs": 0.1316,
-    "p_home": 0.0194,
-    "mean_seed": 23.8,
+    "p_playoffs": 0.1272,
+    "p_home": 0.0182,
+    "mean_seed": 23.6,
     "mean_psr": 0.4302,
     "round_probabilities": {
-     "R32": 0.1316,
-     "R16": 0.0644,
-     "QF": 0.0276,
-     "SF": 0.01,
-     "F": 0.0036,
-     "Champ": 0.0008
+     "R32": 0.1272,
+     "R16": 0.0696,
+     "QF": 0.0334,
+     "SF": 0.0142,
+     "F": 0.0046,
+     "Champ": 0.0012
     }
    },
    "fixtures": []
@@ -5957,17 +5957,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0362,
-    "p_playoffs": 0.9868,
-    "p_home": 0.3498,
-    "mean_seed": 17.8,
+    "p_playoffs": 0.9862,
+    "p_home": 0.35,
+    "mean_seed": 17.6,
     "mean_psr": 0.5483,
     "round_probabilities": {
-     "R32": 0.9868,
-     "R16": 0.2714,
-     "QF": 0.0578,
-     "SF": 0.0118,
-     "F": 0.0018,
-     "Champ": 0.0002
+     "R32": 0.9862,
+     "R16": 0.272,
+     "QF": 0.0606,
+     "SF": 0.0124,
+     "F": 0.0028,
+     "Champ": 0.0006
     }
    },
    "fixtures": []
@@ -6015,17 +6015,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.1286,
-    "p_playoffs": 0.6734,
-    "p_home": 0.1978,
-    "mean_seed": 20.3,
+    "p_playoffs": 0.6628,
+    "p_home": 0.198,
+    "mean_seed": 20.2,
     "mean_psr": 0.5215,
     "round_probabilities": {
-     "R32": 0.6734,
-     "R16": 0.2394,
-     "QF": 0.068,
-     "SF": 0.015,
-     "F": 0.0024,
-     "Champ": 0.0002
+     "R32": 0.6628,
+     "R16": 0.2298,
+     "QF": 0.0676,
+     "SF": 0.016,
+     "F": 0.0028,
+     "Champ": 0.0006
     }
    },
    "fixtures": []
@@ -6074,17 +6074,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.3982,
-    "p_playoffs": 0.9338,
-    "p_home": 0.652,
-    "mean_seed": 13.0,
+    "p_playoffs": 0.933,
+    "p_home": 0.6572,
+    "mean_seed": 12.9,
     "mean_psr": 0.5847,
     "round_probabilities": {
-     "R32": 0.9338,
-     "R16": 0.5444,
-     "QF": 0.242,
-     "SF": 0.089,
-     "F": 0.0252,
-     "Champ": 0.0042
+     "R32": 0.933,
+     "R16": 0.5346,
+     "QF": 0.2396,
+     "SF": 0.0888,
+     "F": 0.0246,
+     "Champ": 0.005
     }
    },
    "fixtures": []
@@ -6131,17 +6131,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.7018,
-    "p_playoffs": 0.9968,
+    "p_playoffs": 0.9966,
     "p_home": 0.9032,
     "mean_seed": 8.3,
     "mean_psr": 0.6109,
     "round_probabilities": {
-     "R32": 0.9968,
-     "R16": 0.8822,
-     "QF": 0.6888,
-     "SF": 0.4802,
-     "F": 0.3252,
-     "Champ": 0.2088
+     "R32": 0.9966,
+     "R16": 0.8824,
+     "QF": 0.6818,
+     "SF": 0.4824,
+     "F": 0.3266,
+     "Champ": 0.2094
     }
    },
    "fixtures": []
@@ -6190,16 +6190,16 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0088,
-    "p_playoffs": 0.3494,
-    "p_home": 0.0654,
-    "mean_seed": 23.0,
+    "p_playoffs": 0.3478,
+    "p_home": 0.063,
+    "mean_seed": 23.1,
     "mean_psr": 0.478,
     "round_probabilities": {
-     "R32": 0.3494,
-     "R16": 0.1186,
-     "QF": 0.0346,
-     "SF": 0.0064,
-     "F": 0.0014,
+     "R32": 0.3478,
+     "R16": 0.1154,
+     "QF": 0.034,
+     "SF": 0.0094,
+     "F": 0.002,
      "Champ": 0.0002
     }
    },
@@ -6249,17 +6249,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.3394,
-    "p_playoffs": 0.9914,
-    "p_home": 0.7956,
+    "p_playoffs": 0.9916,
+    "p_home": 0.7906,
     "mean_seed": 10.4,
     "mean_psr": 0.608,
     "round_probabilities": {
-     "R32": 0.9914,
-     "R16": 0.5704,
-     "QF": 0.2554,
-     "SF": 0.1014,
-     "F": 0.0296,
-     "Champ": 0.0064
+     "R32": 0.9916,
+     "R16": 0.5796,
+     "QF": 0.2562,
+     "SF": 0.0952,
+     "F": 0.0298,
+     "Champ": 0.0054
     }
    },
    "fixtures": []
@@ -6305,17 +6305,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0536,
-    "p_playoffs": 0.7574,
-    "p_home": 0.1518,
-    "mean_seed": 21.7,
+    "p_playoffs": 0.7528,
+    "p_home": 0.1498,
+    "mean_seed": 21.6,
     "mean_psr": 0.5043,
     "round_probabilities": {
-     "R32": 0.7574,
-     "R16": 0.1746,
-     "QF": 0.0392,
-     "SF": 0.0084,
-     "F": 0.0014,
-     "Champ": 0.0004
+     "R32": 0.7528,
+     "R16": 0.1812,
+     "QF": 0.0372,
+     "SF": 0.008,
+     "F": 0.0006,
+     "Champ": 0.0
     }
    },
    "fixtures": []
@@ -6363,16 +6363,16 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0074,
-    "p_playoffs": 0.1884,
-    "p_home": 0.0266,
-    "mean_seed": 24.5,
+    "p_playoffs": 0.188,
+    "p_home": 0.0264,
+    "mean_seed": 24.6,
     "mean_psr": 0.4156,
     "round_probabilities": {
-     "R32": 0.1884,
-     "R16": 0.0386,
-     "QF": 0.0086,
+     "R32": 0.188,
+     "R16": 0.0376,
+     "QF": 0.008,
      "SF": 0.0018,
-     "F": 0.0004,
+     "F": 0.0002,
      "Champ": 0.0002
     }
    },
@@ -6421,17 +6421,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.04,
-    "p_playoffs": 0.5784,
+    "p_playoffs": 0.5746,
     "p_home": 0.0824,
     "mean_seed": 23.5,
     "mean_psr": 0.4971,
     "round_probabilities": {
-     "R32": 0.5784,
-     "R16": 0.282,
-     "QF": 0.1312,
-     "SF": 0.0462,
-     "F": 0.0132,
-     "Champ": 0.0024
+     "R32": 0.5746,
+     "R16": 0.2804,
+     "QF": 0.1344,
+     "SF": 0.0458,
+     "F": 0.012,
+     "Champ": 0.0018
     }
    },
    "fixtures": []
@@ -6480,17 +6480,17 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0044,
-    "p_playoffs": 0.455,
+    "p_playoffs": 0.4578,
     "p_home": 0.046,
-    "mean_seed": 25.6,
+    "mean_seed": 25.7,
     "mean_psr": 0.4553,
     "round_probabilities": {
-     "R32": 0.455,
-     "R16": 0.095,
-     "QF": 0.021,
-     "SF": 0.0036,
-     "F": 0.0012,
-     "Champ": 0.0
+     "R32": 0.4578,
+     "R16": 0.0948,
+     "QF": 0.0206,
+     "SF": 0.0024,
+     "F": 0.0008,
+     "Champ": 0.0002
     }
    },
    "fixtures": []
@@ -6540,17 +6540,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.4584,
-    "p_playoffs": 0.9966,
-    "p_home": 0.908,
+    "p_playoffs": 0.9968,
+    "p_home": 0.9068,
     "mean_seed": 7.8,
     "mean_psr": 0.6216,
     "round_probabilities": {
-     "R32": 0.9966,
-     "R16": 0.6158,
-     "QF": 0.269,
-     "SF": 0.0926,
-     "F": 0.0232,
-     "Champ": 0.0042
+     "R32": 0.9968,
+     "R16": 0.6082,
+     "QF": 0.2598,
+     "SF": 0.091,
+     "F": 0.022,
+     "Champ": 0.0046
     }
    },
    "fixtures": []
@@ -6598,16 +6598,16 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0996,
-    "p_playoffs": 0.5974,
-    "p_home": 0.1528,
-    "mean_seed": 21.2,
+    "p_playoffs": 0.5786,
+    "p_home": 0.1524,
+    "mean_seed": 20.9,
     "mean_psr": 0.509,
     "round_probabilities": {
-     "R32": 0.5974,
-     "R16": 0.1938,
-     "QF": 0.0554,
-     "SF": 0.0104,
-     "F": 0.0016,
+     "R32": 0.5786,
+     "R16": 0.1896,
+     "QF": 0.0502,
+     "SF": 0.0098,
+     "F": 0.0026,
      "Champ": 0.0
     }
    },
@@ -6658,17 +6658,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.1096,
-    "p_playoffs": 0.9936,
-    "p_home": 0.7114,
-    "mean_seed": 12.4,
+    "p_playoffs": 0.992,
+    "p_home": 0.6992,
+    "mean_seed": 12.7,
     "mean_psr": 0.5803,
     "round_probabilities": {
-     "R32": 0.9936,
-     "R16": 0.8386,
-     "QF": 0.6044,
-     "SF": 0.406,
-     "F": 0.25,
-     "Champ": 0.1432
+     "R32": 0.992,
+     "R16": 0.838,
+     "QF": 0.5998,
+     "SF": 0.4024,
+     "F": 0.2524,
+     "Champ": 0.1468
     }
    },
    "fixtures": []
@@ -6720,16 +6720,16 @@
     "bracket": "Private",
     "p_region_champion": 0.1014,
     "p_playoffs": 1.0,
-    "p_home": 0.6246,
+    "p_home": 0.6248,
     "mean_seed": 14.1,
     "mean_psr": 0.5857,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.707,
-     "QF": 0.3262,
-     "SF": 0.1366,
-     "F": 0.0474,
-     "Champ": 0.0108
+     "R16": 0.7092,
+     "QF": 0.335,
+     "SF": 0.1436,
+     "F": 0.0496,
+     "Champ": 0.0126
     }
    },
    "fixtures": []
@@ -6778,17 +6778,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.3802,
-    "p_playoffs": 0.956,
-    "p_home": 0.6706,
+    "p_playoffs": 0.9566,
+    "p_home": 0.6778,
     "mean_seed": 12.7,
     "mean_psr": 0.5927,
     "round_probabilities": {
-     "R32": 0.956,
-     "R16": 0.3754,
-     "QF": 0.0934,
-     "SF": 0.0156,
-     "F": 0.0022,
-     "Champ": 0.0004
+     "R32": 0.9566,
+     "R16": 0.3784,
+     "QF": 0.0924,
+     "SF": 0.0172,
+     "F": 0.0028,
+     "Champ": 0.0002
     }
    },
    "fixtures": []
@@ -6837,16 +6837,16 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.003,
-    "p_playoffs": 0.2752,
-    "p_home": 0.0322,
-    "mean_seed": 24.0,
+    "p_playoffs": 0.2734,
+    "p_home": 0.0332,
+    "mean_seed": 24.1,
     "mean_psr": 0.4661,
     "round_probabilities": {
-     "R32": 0.2752,
-     "R16": 0.0802,
-     "QF": 0.0186,
-     "SF": 0.0034,
-     "F": 0.0006,
+     "R32": 0.2734,
+     "R16": 0.0762,
+     "QF": 0.0206,
+     "SF": 0.003,
+     "F": 0.0008,
      "Champ": 0.0
     }
    },
@@ -6893,15 +6893,15 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.03,
-    "p_playoffs": 0.679,
-    "p_home": 0.0976,
+    "p_playoffs": 0.6758,
+    "p_home": 0.0966,
     "mean_seed": 23.1,
     "mean_psr": 0.4904,
     "round_probabilities": {
-     "R32": 0.679,
-     "R16": 0.1184,
-     "QF": 0.0194,
-     "SF": 0.0022,
+     "R32": 0.6758,
+     "R16": 0.124,
+     "QF": 0.0218,
+     "SF": 0.0026,
      "F": 0.0008,
      "Champ": 0.0
     }
@@ -6952,15 +6952,15 @@
     "p_region_champion": 0.5224,
     "p_playoffs": 0.9894,
     "p_home": 0.8388,
-    "mean_seed": 7.8,
+    "mean_seed": 7.9,
     "mean_psr": 0.6197,
     "round_probabilities": {
      "R32": 0.9894,
-     "R16": 0.8374,
-     "QF": 0.6202,
-     "SF": 0.4016,
-     "F": 0.2378,
-     "Champ": 0.135
+     "R16": 0.8402,
+     "QF": 0.6166,
+     "SF": 0.3978,
+     "F": 0.2352,
+     "Champ": 0.1342
     }
    },
    "fixtures": [
@@ -7020,16 +7020,16 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.001,
-    "p_playoffs": 0.1574,
+    "p_playoffs": 0.1622,
     "p_home": 0.0084,
-    "mean_seed": 26.8,
+    "mean_seed": 26.7,
     "mean_psr": 0.4465,
     "round_probabilities": {
-     "R32": 0.1574,
-     "R16": 0.038,
-     "QF": 0.008,
+     "R32": 0.1622,
+     "R16": 0.0392,
+     "QF": 0.0098,
      "SF": 0.0012,
-     "F": 0.0002,
+     "F": 0.0004,
      "Champ": 0.0
     }
    },
@@ -7079,15 +7079,15 @@
     "p_region_champion": 0.824,
     "p_playoffs": 1.0,
     "p_home": 0.9306,
-    "mean_seed": 8.0,
+    "mean_seed": 8.1,
     "mean_psr": 0.6294,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.8482,
+     "R16": 0.8468,
      "QF": 0.4388,
-     "SF": 0.1762,
-     "F": 0.0536,
-     "Champ": 0.0116
+     "SF": 0.1754,
+     "F": 0.0566,
+     "Champ": 0.0134
     }
    },
    "fixtures": []
@@ -7135,16 +7135,16 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.069,
-    "p_playoffs": 0.5292,
-    "p_home": 0.102,
-    "mean_seed": 22.5,
+    "p_playoffs": 0.514,
+    "p_home": 0.1022,
+    "mean_seed": 22.3,
     "mean_psr": 0.4954,
     "round_probabilities": {
-     "R32": 0.5292,
-     "R16": 0.1464,
-     "QF": 0.0332,
-     "SF": 0.0072,
-     "F": 0.0008,
+     "R32": 0.514,
+     "R16": 0.1388,
+     "QF": 0.0326,
+     "SF": 0.0052,
+     "F": 0.0004,
      "Champ": 0.0
     }
    },
@@ -7195,16 +7195,16 @@
     "bracket": "Private",
     "p_region_champion": 0.1082,
     "p_playoffs": 1.0,
-    "p_home": 0.7194,
-    "mean_seed": 13.4,
+    "p_home": 0.7358,
+    "mean_seed": 13.1,
     "mean_psr": 0.593,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.6862,
-     "QF": 0.3132,
-     "SF": 0.1314,
-     "F": 0.0414,
-     "Champ": 0.0092
+     "R16": 0.6886,
+     "QF": 0.3282,
+     "SF": 0.1326,
+     "F": 0.043,
+     "Champ": 0.0098
     }
    },
    "fixtures": []
@@ -7253,17 +7253,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0796,
-    "p_playoffs": 0.6374,
-    "p_home": 0.2328,
+    "p_playoffs": 0.6368,
+    "p_home": 0.2288,
     "mean_seed": 19.6,
     "mean_psr": 0.5207,
     "round_probabilities": {
-     "R32": 0.6374,
-     "R16": 0.2012,
-     "QF": 0.044,
-     "SF": 0.0088,
+     "R32": 0.6368,
+     "R16": 0.186,
+     "QF": 0.0414,
+     "SF": 0.0092,
      "F": 0.001,
-     "Champ": 0.0002
+     "Champ": 0.0
     }
    },
    "fixtures": []
@@ -7312,16 +7312,16 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0066,
-    "p_playoffs": 0.1642,
-    "p_home": 0.022,
-    "mean_seed": 24.2,
+    "p_playoffs": 0.161,
+    "p_home": 0.0212,
+    "mean_seed": 24.1,
     "mean_psr": 0.4424,
     "round_probabilities": {
-     "R32": 0.1642,
-     "R16": 0.0398,
-     "QF": 0.0084,
-     "SF": 0.0018,
-     "F": 0.0004,
+     "R32": 0.161,
+     "R16": 0.0408,
+     "QF": 0.0092,
+     "SF": 0.001,
+     "F": 0.0,
      "Champ": 0.0
     }
    },
@@ -7370,17 +7370,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0246,
-    "p_playoffs": 0.4604,
-    "p_home": 0.0506,
+    "p_playoffs": 0.458,
+    "p_home": 0.0508,
     "mean_seed": 24.5,
     "mean_psr": 0.4779,
     "round_probabilities": {
-     "R32": 0.4604,
-     "R16": 0.2022,
-     "QF": 0.0794,
-     "SF": 0.026,
-     "F": 0.0078,
-     "Champ": 0.0012
+     "R32": 0.458,
+     "R16": 0.2016,
+     "QF": 0.0796,
+     "SF": 0.0266,
+     "F": 0.0064,
+     "Champ": 0.0014
     }
    },
    "fixtures": []
@@ -7430,17 +7430,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.3306,
-    "p_playoffs": 0.9856,
-    "p_home": 0.8538,
+    "p_playoffs": 0.9896,
+    "p_home": 0.854,
     "mean_seed": 9.4,
     "mean_psr": 0.61,
     "round_probabilities": {
-     "R32": 0.9856,
-     "R16": 0.5398,
-     "QF": 0.2104,
-     "SF": 0.0654,
-     "F": 0.0152,
-     "Champ": 0.002
+     "R32": 0.9896,
+     "R16": 0.5396,
+     "QF": 0.1998,
+     "SF": 0.0574,
+     "F": 0.0138,
+     "Champ": 0.0016
     }
    },
    "fixtures": []
@@ -7491,16 +7491,16 @@
     "bracket": "AAAA",
     "p_region_champion": 0.46,
     "p_playoffs": 1.0,
-    "p_home": 0.9824,
-    "mean_seed": 5.3,
+    "p_home": 0.9828,
+    "mean_seed": 5.1,
     "mean_psr": 0.6359,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.857,
-     "QF": 0.6036,
-     "SF": 0.372,
-     "F": 0.2152,
-     "Champ": 0.1136
+     "R16": 0.8554,
+     "QF": 0.6002,
+     "SF": 0.3752,
+     "F": 0.2098,
+     "Champ": 0.108
     }
    },
    "fixtures": []
@@ -7550,15 +7550,15 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0252,
-    "p_playoffs": 0.892,
-    "p_home": 0.4546,
+    "p_playoffs": 0.8962,
+    "p_home": 0.4554,
     "mean_seed": 16.9,
     "mean_psr": 0.5602,
     "round_probabilities": {
-     "R32": 0.892,
-     "R16": 0.242,
-     "QF": 0.0362,
-     "SF": 0.0062,
+     "R32": 0.8962,
+     "R16": 0.246,
+     "QF": 0.0412,
+     "SF": 0.0044,
      "F": 0.0004,
      "Champ": 0.0
     }
@@ -7608,17 +7608,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.2864,
-    "p_playoffs": 0.9276,
+    "p_playoffs": 0.9278,
     "p_home": 0.5152,
     "mean_seed": 14.8,
     "mean_psr": 0.5811,
     "round_probabilities": {
-     "R32": 0.9276,
-     "R16": 0.4262,
-     "QF": 0.1474,
-     "SF": 0.0402,
-     "F": 0.0094,
-     "Champ": 0.001
+     "R32": 0.9278,
+     "R16": 0.427,
+     "QF": 0.148,
+     "SF": 0.0434,
+     "F": 0.0096,
+     "Champ": 0.0006
     }
    },
    "fixtures": []
@@ -7667,17 +7667,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0038,
-    "p_playoffs": 0.1224,
-    "p_home": 0.013,
-    "mean_seed": 24.5,
+    "p_playoffs": 0.124,
+    "p_home": 0.015,
+    "mean_seed": 24.3,
     "mean_psr": 0.4325,
     "round_probabilities": {
-     "R32": 0.1224,
-     "R16": 0.033,
-     "QF": 0.008,
-     "SF": 0.0014,
-     "F": 0.0004,
-     "Champ": 0.0002
+     "R32": 0.124,
+     "R16": 0.0332,
+     "QF": 0.0076,
+     "SF": 0.0006,
+     "F": 0.0,
+     "Champ": 0.0
     }
    },
    "fixtures": []
@@ -7726,16 +7726,16 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0018,
-    "p_playoffs": 0.1602,
-    "p_home": 0.0164,
-    "mean_seed": 24.6,
+    "p_playoffs": 0.1598,
+    "p_home": 0.0142,
+    "mean_seed": 24.7,
     "mean_psr": 0.4441,
     "round_probabilities": {
-     "R32": 0.1602,
-     "R16": 0.0398,
+     "R32": 0.1598,
+     "R16": 0.0334,
      "QF": 0.007,
-     "SF": 0.0018,
-     "F": 0.0002,
+     "SF": 0.0014,
+     "F": 0.0,
      "Champ": 0.0
     }
    },
@@ -7784,17 +7784,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.3648,
-    "p_playoffs": 0.9628,
+    "p_playoffs": 0.9614,
     "p_home": 0.6056,
     "mean_seed": 13.2,
     "mean_psr": 0.5958,
     "round_probabilities": {
-     "R32": 0.9628,
-     "R16": 0.4516,
-     "QF": 0.156,
-     "SF": 0.0432,
-     "F": 0.0094,
-     "Champ": 0.0016
+     "R32": 0.9614,
+     "R16": 0.4546,
+     "QF": 0.1556,
+     "SF": 0.0448,
+     "F": 0.0086,
+     "Champ": 0.0014
     }
    },
    "fixtures": []
@@ -7842,15 +7842,15 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.3406,
-    "p_playoffs": 0.9634,
+    "p_playoffs": 0.9618,
     "p_home": 0.5844,
     "mean_seed": 13.6,
     "mean_psr": 0.593,
     "round_probabilities": {
-     "R32": 0.9634,
-     "R16": 0.4566,
-     "QF": 0.1606,
-     "SF": 0.045,
+     "R32": 0.9618,
+     "R16": 0.4536,
+     "QF": 0.1572,
+     "SF": 0.0458,
      "F": 0.009,
      "Champ": 0.0016
     }
@@ -7902,16 +7902,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.4058,
-    "p_playoffs": 0.9994,
-    "p_home": 0.9648,
-    "mean_seed": 6.1,
+    "p_playoffs": 0.9998,
+    "p_home": 0.9646,
+    "mean_seed": 6.0,
     "mean_psr": 0.6284,
     "round_probabilities": {
-     "R32": 0.9994,
-     "R16": 0.824,
-     "QF": 0.5486,
-     "SF": 0.3228,
-     "F": 0.178,
+     "R32": 0.9998,
+     "R16": 0.8192,
+     "QF": 0.558,
+     "SF": 0.3266,
+     "F": 0.1736,
      "Champ": 0.0874
     }
    },
@@ -7961,17 +7961,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.1602,
-    "p_playoffs": 0.7568,
-    "p_home": 0.3554,
+    "p_playoffs": 0.758,
+    "p_home": 0.3578,
     "mean_seed": 17.6,
     "mean_psr": 0.5399,
     "round_probabilities": {
-     "R32": 0.7568,
-     "R16": 0.3194,
-     "QF": 0.1052,
-     "SF": 0.0264,
+     "R32": 0.758,
+     "R16": 0.3244,
+     "QF": 0.1054,
+     "SF": 0.029,
      "F": 0.0054,
-     "Champ": 0.0004
+     "Champ": 0.0008
     }
    },
    "fixtures": []
@@ -8020,17 +8020,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.1592,
-    "p_playoffs": 0.7402,
+    "p_playoffs": 0.7412,
     "p_home": 0.3566,
     "mean_seed": 17.6,
     "mean_psr": 0.5377,
     "round_probabilities": {
-     "R32": 0.7402,
-     "R16": 0.3098,
-     "QF": 0.106,
-     "SF": 0.0306,
-     "F": 0.004,
-     "Champ": 0.0004
+     "R32": 0.7412,
+     "R16": 0.3018,
+     "QF": 0.1022,
+     "SF": 0.029,
+     "F": 0.0046,
+     "Champ": 0.001
     }
    },
    "fixtures": []
@@ -8077,17 +8077,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.2438,
-    "p_playoffs": 0.9658,
+    "p_playoffs": 0.9644,
     "p_home": 0.6122,
-    "mean_seed": 14.6,
+    "mean_seed": 14.7,
     "mean_psr": 0.5676,
     "round_probabilities": {
-     "R32": 0.9658,
-     "R16": 0.7298,
-     "QF": 0.4592,
-     "SF": 0.2676,
-     "F": 0.1444,
-     "Champ": 0.071
+     "R32": 0.9644,
+     "R16": 0.7264,
+     "QF": 0.4586,
+     "SF": 0.2696,
+     "F": 0.143,
+     "Champ": 0.0702
     }
    },
    "fixtures": []
@@ -8137,16 +8137,16 @@
     "bracket": "Private",
     "p_region_champion": 0.2956,
     "p_playoffs": 1.0,
-    "p_home": 0.7836,
-    "mean_seed": 11.8,
+    "p_home": 0.753,
+    "mean_seed": 12.1,
     "mean_psr": 0.6031,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.6674,
-     "QF": 0.2786,
-     "SF": 0.0942,
-     "F": 0.0232,
-     "Champ": 0.005
+     "R16": 0.66,
+     "QF": 0.27,
+     "SF": 0.09,
+     "F": 0.023,
+     "Champ": 0.0056
     }
    },
    "fixtures": []
@@ -8196,16 +8196,16 @@
     "bracket": "Private",
     "p_region_champion": 0.288,
     "p_playoffs": 1.0,
-    "p_home": 0.7962,
-    "mean_seed": 11.8,
+    "p_home": 0.7578,
+    "mean_seed": 12.1,
     "mean_psr": 0.6036,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.6692,
-     "QF": 0.2672,
-     "SF": 0.0934,
-     "F": 0.0252,
-     "Champ": 0.0054
+     "R16": 0.6564,
+     "QF": 0.2608,
+     "SF": 0.091,
+     "F": 0.0234,
+     "Champ": 0.0026
     }
    },
    "fixtures": []
@@ -8253,16 +8253,16 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0128,
-    "p_playoffs": 0.5858,
+    "p_playoffs": 0.5834,
     "p_home": 0.0638,
     "mean_seed": 23.7,
     "mean_psr": 0.4969,
     "round_probabilities": {
-     "R32": 0.5858,
-     "R16": 0.2158,
-     "QF": 0.0728,
-     "SF": 0.0168,
-     "F": 0.0026,
+     "R32": 0.5834,
+     "R16": 0.2052,
+     "QF": 0.0684,
+     "SF": 0.016,
+     "F": 0.0032,
      "Champ": 0.0
     }
    },
@@ -8310,17 +8310,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.758,
-    "p_playoffs": 0.995,
+    "p_playoffs": 0.9942,
     "p_home": 0.8728,
     "mean_seed": 9.1,
     "mean_psr": 0.6055,
     "round_probabilities": {
-     "R32": 0.995,
-     "R16": 0.767,
-     "QF": 0.4894,
-     "SF": 0.2728,
-     "F": 0.1468,
-     "Champ": 0.0702
+     "R32": 0.9942,
+     "R16": 0.7696,
+     "QF": 0.4932,
+     "SF": 0.2742,
+     "F": 0.1408,
+     "Champ": 0.0686
     }
    },
    "fixtures": []
@@ -8370,16 +8370,16 @@
     "bracket": "Private",
     "p_region_champion": 0.2828,
     "p_playoffs": 1.0,
-    "p_home": 0.7748,
+    "p_home": 0.76,
     "mean_seed": 12.1,
     "mean_psr": 0.6033,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.664,
-     "QF": 0.2684,
-     "SF": 0.0856,
-     "F": 0.0228,
-     "Champ": 0.0036
+     "R16": 0.6618,
+     "QF": 0.2534,
+     "SF": 0.0838,
+     "F": 0.0196,
+     "Champ": 0.0034
     }
    },
    "fixtures": []
@@ -8428,17 +8428,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.1262,
-    "p_playoffs": 0.6778,
-    "p_home": 0.2826,
-    "mean_seed": 18.6,
+    "p_playoffs": 0.6788,
+    "p_home": 0.2928,
+    "mean_seed": 18.4,
     "mean_psr": 0.5272,
     "round_probabilities": {
-     "R32": 0.6778,
-     "R16": 0.2632,
-     "QF": 0.0828,
-     "SF": 0.0172,
-     "F": 0.0022,
-     "Champ": 0.0
+     "R32": 0.6788,
+     "R16": 0.2572,
+     "QF": 0.0832,
+     "SF": 0.0206,
+     "F": 0.0046,
+     "Champ": 0.0004
     }
    },
    "fixtures": []
@@ -8487,17 +8487,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.1224,
-    "p_playoffs": 0.663,
-    "p_home": 0.2792,
+    "p_playoffs": 0.6626,
+    "p_home": 0.2844,
     "mean_seed": 18.7,
     "mean_psr": 0.5243,
     "round_probabilities": {
-     "R32": 0.663,
-     "R16": 0.26,
-     "QF": 0.084,
-     "SF": 0.021,
-     "F": 0.0044,
-     "Champ": 0.0004
+     "R32": 0.6626,
+     "R16": 0.2608,
+     "QF": 0.0828,
+     "SF": 0.022,
+     "F": 0.0052,
+     "Champ": 0.0014
     }
    },
    "fixtures": []
@@ -8547,15 +8547,15 @@
     "bracket": "AAAAA",
     "p_region_champion": 0.1238,
     "p_playoffs": 0.9636,
-    "p_home": 0.545,
+    "p_home": 0.544,
     "mean_seed": 15.5,
     "mean_psr": 0.574,
     "round_probabilities": {
      "R32": 0.9636,
-     "R16": 0.3748,
-     "QF": 0.111,
-     "SF": 0.0292,
-     "F": 0.0036,
+     "R16": 0.3692,
+     "QF": 0.1086,
+     "SF": 0.0222,
+     "F": 0.0028,
      "Champ": 0.0002
     }
    },
@@ -8605,17 +8605,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.1368,
-    "p_playoffs": 0.9402,
-    "p_home": 0.5318,
+    "p_playoffs": 0.9394,
+    "p_home": 0.527,
     "mean_seed": 15.6,
     "mean_psr": 0.5717,
     "round_probabilities": {
-     "R32": 0.9402,
-     "R16": 0.3806,
-     "QF": 0.1218,
-     "SF": 0.0294,
-     "F": 0.005,
-     "Champ": 0.0002
+     "R32": 0.9394,
+     "R16": 0.3766,
+     "QF": 0.1182,
+     "SF": 0.0308,
+     "F": 0.0074,
+     "Champ": 0.0008
     }
    },
    "fixtures": []
@@ -8665,17 +8665,17 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0162,
-    "p_playoffs": 0.7756,
-    "p_home": 0.2734,
-    "mean_seed": 19.4,
+    "p_playoffs": 0.7836,
+    "p_home": 0.2736,
+    "mean_seed": 19.5,
     "mean_psr": 0.5397,
     "round_probabilities": {
-     "R32": 0.7756,
-     "R16": 0.1748,
-     "QF": 0.0292,
-     "SF": 0.003,
+     "R32": 0.7836,
+     "R16": 0.1814,
+     "QF": 0.0304,
+     "SF": 0.0036,
      "F": 0.0004,
-     "Champ": 0.0002
+     "Champ": 0.0
     }
    },
    "fixtures": []
@@ -8724,14 +8724,14 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0008,
-    "p_playoffs": 0.089,
-    "p_home": 0.0074,
-    "mean_seed": 24.8,
+    "p_playoffs": 0.0888,
+    "p_home": 0.0076,
+    "mean_seed": 24.9,
     "mean_psr": 0.425,
     "round_probabilities": {
-     "R32": 0.089,
-     "R16": 0.0162,
-     "QF": 0.0018,
+     "R32": 0.0888,
+     "R16": 0.0194,
+     "QF": 0.0024,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -8784,17 +8784,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.1698,
-    "p_playoffs": 0.943,
-    "p_home": 0.6678,
-    "mean_seed": 13.2,
+    "p_playoffs": 0.9552,
+    "p_home": 0.6688,
+    "mean_seed": 13.3,
     "mean_psr": 0.5842,
     "round_probabilities": {
-     "R32": 0.943,
-     "R16": 0.398,
-     "QF": 0.1248,
-     "SF": 0.0308,
-     "F": 0.0054,
-     "Champ": 0.0004
+     "R32": 0.9552,
+     "R16": 0.4134,
+     "QF": 0.1278,
+     "SF": 0.0276,
+     "F": 0.0034,
+     "Champ": 0.0006
     }
    },
    "fixtures": []
@@ -8843,15 +8843,15 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0018,
-    "p_playoffs": 0.0702,
+    "p_playoffs": 0.0692,
     "p_home": 0.0058,
-    "mean_seed": 25.1,
+    "mean_seed": 24.7,
     "mean_psr": 0.4143,
     "round_probabilities": {
-     "R32": 0.0702,
-     "R16": 0.013,
-     "QF": 0.0034,
-     "SF": 0.0002,
+     "R32": 0.0692,
+     "R16": 0.014,
+     "QF": 0.0038,
+     "SF": 0.0004,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -8903,15 +8903,15 @@
     "bracket": "AAAA",
     "p_region_champion": 0.715,
     "p_playoffs": 0.9992,
-    "p_home": 0.9566,
+    "p_home": 0.957,
     "mean_seed": 6.2,
     "mean_psr": 0.6319,
     "round_probabilities": {
      "R32": 0.9992,
-     "R16": 0.7926,
-     "QF": 0.51,
-     "SF": 0.2808,
-     "F": 0.1348,
+     "R16": 0.7908,
+     "QF": 0.5104,
+     "SF": 0.273,
+     "F": 0.1308,
      "Champ": 0.0554
     }
    },
@@ -8960,17 +8960,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.2528,
-    "p_playoffs": 0.9398,
+    "p_playoffs": 0.9406,
     "p_home": 0.4682,
     "mean_seed": 15.6,
     "mean_psr": 0.578,
     "round_probabilities": {
-     "R32": 0.9398,
-     "R16": 0.3618,
-     "QF": 0.1102,
-     "SF": 0.024,
-     "F": 0.0032,
-     "Champ": 0.0004
+     "R32": 0.9406,
+     "R16": 0.3614,
+     "QF": 0.1056,
+     "SF": 0.0252,
+     "F": 0.0036,
+     "Champ": 0.0002
     }
    },
    "fixtures": []
@@ -9020,14 +9020,14 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0476,
+    "p_playoffs": 0.0468,
     "p_home": 0.0,
-    "mean_seed": 28.3,
+    "mean_seed": 28.2,
     "mean_psr": 0.4164,
     "round_probabilities": {
-     "R32": 0.0476,
-     "R16": 0.0078,
-     "QF": 0.0012,
+     "R32": 0.0468,
+     "R16": 0.0084,
+     "QF": 0.0014,
      "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
@@ -9083,11 +9083,11 @@
     "mean_psr": 0.5862,
     "round_probabilities": {
      "R32": 0.9494,
-     "R16": 0.7088,
-     "QF": 0.4338,
-     "SF": 0.2266,
-     "F": 0.102,
-     "Champ": 0.0412
+     "R16": 0.7064,
+     "QF": 0.4288,
+     "SF": 0.2226,
+     "F": 0.1036,
+     "Champ": 0.039
     }
    },
    "fixtures": [
@@ -9145,15 +9145,15 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0164,
-    "p_playoffs": 0.2438,
+    "p_playoffs": 0.2308,
     "p_home": 0.025,
-    "mean_seed": 25.3,
+    "mean_seed": 25.2,
     "mean_psr": 0.4424,
     "round_probabilities": {
-     "R32": 0.2438,
-     "R16": 0.037,
-     "QF": 0.0048,
-     "SF": 0.0002,
+     "R32": 0.2308,
+     "R16": 0.0362,
+     "QF": 0.005,
+     "SF": 0.0006,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -9208,15 +9208,15 @@
     "p_region_champion": 0.7172,
     "p_playoffs": 1.0,
     "p_home": 0.9944,
-    "mean_seed": 5.0,
+    "mean_seed": 5.1,
     "mean_psr": 0.6535,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.881,
-     "QF": 0.3462,
-     "SF": 0.1044,
-     "F": 0.019,
-     "Champ": 0.0032
+     "R16": 0.8762,
+     "QF": 0.344,
+     "SF": 0.1036,
+     "F": 0.0204,
+     "Champ": 0.0022
     }
    },
    "fixtures": []
@@ -9265,16 +9265,16 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0194,
-    "p_playoffs": 0.3194,
-    "p_home": 0.0664,
+    "p_playoffs": 0.3196,
+    "p_home": 0.0682,
     "mean_seed": 22.6,
     "mean_psr": 0.4716,
     "round_probabilities": {
-     "R32": 0.3194,
-     "R16": 0.0558,
-     "QF": 0.0078,
-     "SF": 0.0008,
-     "F": 0.0002,
+     "R32": 0.3196,
+     "R16": 0.0574,
+     "QF": 0.0086,
+     "SF": 0.0004,
+     "F": 0.0,
      "Champ": 0.0
     }
    },
@@ -9324,15 +9324,15 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0218,
-    "p_playoffs": 0.3402,
-    "p_home": 0.0758,
+    "p_playoffs": 0.3406,
+    "p_home": 0.0732,
     "mean_seed": 22.3,
     "mean_psr": 0.4733,
     "round_probabilities": {
-     "R32": 0.3402,
-     "R16": 0.062,
-     "QF": 0.0092,
-     "SF": 0.0008,
+     "R32": 0.3406,
+     "R16": 0.0706,
+     "QF": 0.0096,
+     "SF": 0.0014,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -9383,16 +9383,16 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0192,
-    "p_playoffs": 0.3256,
-    "p_home": 0.0674,
-    "mean_seed": 22.7,
+    "p_playoffs": 0.3254,
+    "p_home": 0.0692,
+    "mean_seed": 22.6,
     "mean_psr": 0.4717,
     "round_probabilities": {
-     "R32": 0.3256,
-     "R16": 0.0612,
-     "QF": 0.0102,
-     "SF": 0.0018,
-     "F": 0.0002,
+     "R32": 0.3254,
+     "R16": 0.0626,
+     "QF": 0.0106,
+     "SF": 0.002,
+     "F": 0.0004,
      "Champ": 0.0
     }
    },
@@ -9441,16 +9441,16 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.005,
-    "p_playoffs": 0.414,
+    "p_playoffs": 0.4102,
     "p_home": 0.032,
     "mean_seed": 25.4,
     "mean_psr": 0.4694,
     "round_probabilities": {
-     "R32": 0.414,
-     "R16": 0.1174,
-     "QF": 0.0352,
-     "SF": 0.0074,
-     "F": 0.0012,
+     "R32": 0.4102,
+     "R16": 0.1242,
+     "QF": 0.0356,
+     "SF": 0.0082,
+     "F": 0.0008,
      "Champ": 0.0
     }
    },
@@ -9500,15 +9500,15 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0144,
-    "p_playoffs": 0.2878,
-    "p_home": 0.0596,
+    "p_playoffs": 0.2884,
+    "p_home": 0.0576,
     "mean_seed": 22.9,
     "mean_psr": 0.4664,
     "round_probabilities": {
-     "R32": 0.2878,
-     "R16": 0.0478,
-     "QF": 0.005,
-     "SF": 0.0002,
+     "R32": 0.2884,
+     "R16": 0.0516,
+     "QF": 0.0048,
+     "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -9560,15 +9560,15 @@
     "p_region_champion": 0.5584,
     "p_playoffs": 1.0,
     "p_home": 0.9342,
-    "mean_seed": 7.8,
+    "mean_seed": 7.9,
     "mean_psr": 0.6395,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.7388,
-     "QF": 0.274,
-     "SF": 0.0704,
-     "F": 0.0138,
-     "Champ": 0.0008
+     "R16": 0.737,
+     "QF": 0.2668,
+     "SF": 0.0686,
+     "F": 0.015,
+     "Champ": 0.0012
     }
    },
    "fixtures": []
@@ -9620,16 +9620,16 @@
     "bracket": "Private",
     "p_region_champion": 0.013,
     "p_playoffs": 1.0,
-    "p_home": 0.178,
+    "p_home": 0.1784,
     "mean_seed": 20.0,
     "mean_psr": 0.5352,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.4172,
-     "QF": 0.1276,
-     "SF": 0.034,
-     "F": 0.0068,
-     "Champ": 0.0008
+     "R16": 0.4198,
+     "QF": 0.1316,
+     "SF": 0.036,
+     "F": 0.0082,
+     "Champ": 0.0012
     }
    },
    "fixtures": []
@@ -9678,15 +9678,15 @@
     "bracket": "Private",
     "p_region_champion": 0.3544,
     "p_playoffs": 1.0,
-    "p_home": 0.5794,
-    "mean_seed": 13.8,
+    "p_home": 0.5784,
+    "mean_seed": 13.9,
     "mean_psr": 0.5889,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.5404,
-     "QF": 0.1922,
-     "SF": 0.0466,
-     "F": 0.01,
+     "R16": 0.5356,
+     "QF": 0.1886,
+     "SF": 0.0502,
+     "F": 0.0076,
      "Champ": 0.001
     }
    },
@@ -9735,16 +9735,16 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0036,
-    "p_playoffs": 0.1196,
+    "p_playoffs": 0.117,
     "p_home": 0.0044,
-    "mean_seed": 27.5,
+    "mean_seed": 27.4,
     "mean_psr": 0.4159,
     "round_probabilities": {
-     "R32": 0.1196,
-     "R16": 0.0338,
-     "QF": 0.0086,
-     "SF": 0.001,
-     "F": 0.0,
+     "R32": 0.117,
+     "R16": 0.0294,
+     "QF": 0.0078,
+     "SF": 0.0008,
+     "F": 0.0004,
      "Champ": 0.0
     }
    },
@@ -9795,16 +9795,16 @@
     "bracket": "Private",
     "p_region_champion": 0.0278,
     "p_playoffs": 1.0,
-    "p_home": 0.375,
-    "mean_seed": 17.6,
+    "p_home": 0.4494,
+    "mean_seed": 17.0,
     "mean_psr": 0.5587,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.436,
-     "QF": 0.1244,
-     "SF": 0.0316,
-     "F": 0.0046,
-     "Champ": 0.0004
+     "R16": 0.448,
+     "QF": 0.1356,
+     "SF": 0.035,
+     "F": 0.0058,
+     "Champ": 0.0014
     }
    },
    "fixtures": []
@@ -9852,16 +9852,16 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0022,
-    "p_playoffs": 0.3534,
+    "p_playoffs": 0.3488,
     "p_home": 0.016,
     "mean_seed": 26.0,
     "mean_psr": 0.4609,
     "round_probabilities": {
-     "R32": 0.3534,
-     "R16": 0.0902,
-     "QF": 0.022,
-     "SF": 0.0042,
-     "F": 0.0012,
+     "R32": 0.3488,
+     "R16": 0.0924,
+     "QF": 0.0208,
+     "SF": 0.003,
+     "F": 0.0,
      "Champ": 0.0
     }
    },
@@ -9912,13 +9912,13 @@
     "bracket": "AAAAAA",
     "p_region_champion": 0.0,
     "p_playoffs": 0.0262,
-    "p_home": 0.0018,
-    "mean_seed": 25.5,
+    "p_home": 0.0016,
+    "mean_seed": 25.6,
     "mean_psr": 0.398,
     "round_probabilities": {
      "R32": 0.0262,
-     "R16": 0.005,
-     "QF": 0.0006,
+     "R16": 0.0044,
+     "QF": 0.0004,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -9970,16 +9970,16 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0642,
-    "p_playoffs": 0.6398,
-    "p_home": 0.205,
-    "mean_seed": 20.3,
-    "mean_psr": 0.5188,
+    "p_playoffs": 0.6384,
+    "p_home": 0.2018,
+    "mean_seed": 20.4,
+    "mean_psr": 0.5187,
     "round_probabilities": {
-     "R32": 0.6398,
-     "R16": 0.1108,
-     "QF": 0.0106,
-     "SF": 0.0006,
-     "F": 0.0,
+     "R32": 0.6384,
+     "R16": 0.104,
+     "QF": 0.0108,
+     "SF": 0.001,
+     "F": 0.0002,
      "Champ": 0.0
     }
    },
@@ -10030,16 +10030,16 @@
     "bracket": "Private",
     "p_region_champion": 0.1334,
     "p_playoffs": 1.0,
-    "p_home": 0.5906,
-    "mean_seed": 15.0,
+    "p_home": 0.5658,
+    "mean_seed": 15.2,
     "mean_psr": 0.5764,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.4834,
-     "QF": 0.1452,
-     "SF": 0.0312,
-     "F": 0.0058,
-     "Champ": 0.0008
+     "R16": 0.4742,
+     "QF": 0.1346,
+     "SF": 0.027,
+     "F": 0.005,
+     "Champ": 0.0
     }
    },
    "fixtures": []
@@ -10088,16 +10088,16 @@
     "bracket": "AA",
     "p_region_champion": 0.305,
     "p_playoffs": 0.9958,
-    "p_home": 0.8554,
-    "mean_seed": 9.2,
+    "p_home": 0.8548,
+    "mean_seed": 9.3,
     "mean_psr": 0.5843,
     "round_probabilities": {
      "R32": 0.9958,
-     "R16": 0.8858,
-     "QF": 0.6672,
-     "SF": 0.4664,
-     "F": 0.2922,
-     "Champ": 0.1768
+     "R16": 0.8816,
+     "QF": 0.6648,
+     "SF": 0.4634,
+     "F": 0.292,
+     "Champ": 0.1782
     }
    },
    "fixtures": []
@@ -10150,11 +10150,11 @@
     "mean_psr": 0.5678,
     "round_probabilities": {
      "R32": 0.9032,
-     "R16": 0.6002,
-     "QF": 0.3074,
-     "SF": 0.1406,
-     "F": 0.0512,
-     "Champ": 0.0186
+     "R16": 0.6046,
+     "QF": 0.3142,
+     "SF": 0.1474,
+     "F": 0.0552,
+     "Champ": 0.0206
     }
    },
    "fixtures": [
@@ -10216,15 +10216,15 @@
     "bracket": "Private",
     "p_region_champion": 0.0068,
     "p_playoffs": 1.0,
-    "p_home": 0.1178,
+    "p_home": 0.118,
     "mean_seed": 21.0,
     "mean_psr": 0.5241,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.3556,
-     "QF": 0.1024,
-     "SF": 0.0236,
-     "F": 0.0036,
+     "R16": 0.3546,
+     "QF": 0.106,
+     "SF": 0.0228,
+     "F": 0.0032,
      "Champ": 0.0002
     }
    },
@@ -10279,11 +10279,11 @@
     "mean_psr": 0.6552,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.936,
-     "QF": 0.7098,
-     "SF": 0.4922,
-     "F": 0.3242,
-     "Champ": 0.2008
+     "R16": 0.9358,
+     "QF": 0.7122,
+     "SF": 0.4936,
+     "F": 0.324,
+     "Champ": 0.1988
     }
    },
    "fixtures": []
@@ -10331,16 +10331,16 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0008,
-    "p_playoffs": 0.2832,
+    "p_playoffs": 0.2772,
     "p_home": 0.0122,
-    "mean_seed": 26.7,
+    "mean_seed": 26.6,
     "mean_psr": 0.4491,
     "round_probabilities": {
-     "R32": 0.2832,
-     "R16": 0.0642,
-     "QF": 0.0108,
-     "SF": 0.0016,
-     "F": 0.0004,
+     "R32": 0.2772,
+     "R16": 0.0608,
+     "QF": 0.0122,
+     "SF": 0.0026,
+     "F": 0.0006,
      "Champ": 0.0
     }
    },
@@ -10389,16 +10389,16 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0618,
-    "p_playoffs": 0.7036,
+    "p_playoffs": 0.698,
     "p_home": 0.1486,
-    "mean_seed": 21.7,
+    "mean_seed": 21.6,
     "mean_psr": 0.5175,
     "round_probabilities": {
-     "R32": 0.7036,
-     "R16": 0.1778,
-     "QF": 0.0398,
-     "SF": 0.0066,
-     "F": 0.0008,
+     "R32": 0.698,
+     "R16": 0.177,
+     "QF": 0.038,
+     "SF": 0.0052,
+     "F": 0.0012,
      "Champ": 0.0
     }
    },
@@ -10446,17 +10446,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0396,
-    "p_playoffs": 0.719,
+    "p_playoffs": 0.714,
     "p_home": 0.1732,
-    "mean_seed": 21.6,
+    "mean_seed": 21.7,
     "mean_psr": 0.5085,
     "round_probabilities": {
-     "R32": 0.719,
-     "R16": 0.3902,
-     "QF": 0.1936,
-     "SF": 0.077,
-     "F": 0.0266,
-     "Champ": 0.009
+     "R32": 0.714,
+     "R16": 0.3878,
+     "QF": 0.1912,
+     "SF": 0.0804,
+     "F": 0.0272,
+     "Champ": 0.0084
     }
    },
    "fixtures": []
@@ -10513,11 +10513,11 @@
     "mean_psr": 0.5183,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.3116,
-     "QF": 0.0814,
-     "SF": 0.016,
-     "F": 0.0016,
-     "Champ": 0.0
+     "R16": 0.3152,
+     "QF": 0.0826,
+     "SF": 0.0148,
+     "F": 0.0018,
+     "Champ": 0.0002
     }
    },
    "fixtures": []
@@ -10566,17 +10566,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0294,
-    "p_playoffs": 0.3316,
-    "p_home": 0.0712,
-    "mean_seed": 22.3,
+    "p_playoffs": 0.3348,
+    "p_home": 0.0798,
+    "mean_seed": 22.1,
     "mean_psr": 0.4723,
     "round_probabilities": {
-     "R32": 0.3316,
-     "R16": 0.0822,
-     "QF": 0.0184,
-     "SF": 0.0028,
-     "F": 0.0002,
-     "Champ": 0.0002
+     "R32": 0.3348,
+     "R16": 0.0866,
+     "QF": 0.0196,
+     "SF": 0.0022,
+     "F": 0.0,
+     "Champ": 0.0
     }
    },
    "fixtures": []
@@ -10625,16 +10625,16 @@
     "bracket": "Private",
     "p_region_champion": 0.412,
     "p_playoffs": 1.0,
-    "p_home": 0.8546,
-    "mean_seed": 9.8,
+    "p_home": 0.8548,
+    "mean_seed": 9.9,
     "mean_psr": 0.6242,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.6088,
-     "QF": 0.179,
+     "R16": 0.6098,
+     "QF": 0.1802,
      "SF": 0.0388,
-     "F": 0.005,
-     "Champ": 0.0004
+     "F": 0.0052,
+     "Champ": 0.0006
     }
    },
    "fixtures": []
@@ -10683,15 +10683,15 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0458,
-    "p_playoffs": 0.529,
-    "p_home": 0.1508,
+    "p_playoffs": 0.5294,
+    "p_home": 0.1474,
     "mean_seed": 21.1,
     "mean_psr": 0.5038,
     "round_probabilities": {
-     "R32": 0.529,
-     "R16": 0.0746,
-     "QF": 0.007,
-     "SF": 0.0004,
+     "R32": 0.5294,
+     "R16": 0.069,
+     "QF": 0.0052,
+     "SF": 0.0006,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -10742,16 +10742,16 @@
     "bracket": "AA",
     "p_region_champion": 0.7142,
     "p_playoffs": 0.9998,
-    "p_home": 0.9802,
+    "p_home": 0.98,
     "mean_seed": 4.6,
     "mean_psr": 0.6352,
     "round_probabilities": {
      "R32": 0.9998,
-     "R16": 0.8956,
-     "QF": 0.6602,
-     "SF": 0.4418,
-     "F": 0.2662,
-     "Champ": 0.1416
+     "R16": 0.896,
+     "QF": 0.66,
+     "SF": 0.4454,
+     "F": 0.2694,
+     "Champ": 0.1456
     }
    },
    "fixtures": []
@@ -10799,16 +10799,16 @@
     "bracket": "AA",
     "p_region_champion": 0.1334,
     "p_playoffs": 0.9958,
-    "p_home": 0.7592,
+    "p_home": 0.7594,
     "mean_seed": 12.4,
     "mean_psr": 0.5573,
     "round_probabilities": {
      "R32": 0.9958,
-     "R16": 0.8204,
-     "QF": 0.5706,
-     "SF": 0.3654,
-     "F": 0.2242,
-     "Champ": 0.1254
+     "R16": 0.8192,
+     "QF": 0.572,
+     "SF": 0.3672,
+     "F": 0.2236,
+     "Champ": 0.1238
     }
    },
    "fixtures": []
@@ -10861,11 +10861,11 @@
     "mean_psr": 0.6313,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.8104,
-     "QF": 0.5604,
-     "SF": 0.3382,
-     "F": 0.1746,
-     "Champ": 0.0618
+     "R16": 0.8124,
+     "QF": 0.5598,
+     "SF": 0.3378,
+     "F": 0.1688,
+     "Champ": 0.0532
     }
    },
    "fixtures": []
@@ -10915,17 +10915,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.124,
-    "p_playoffs": 0.9958,
-    "p_home": 0.7964,
-    "mean_seed": 10.9,
+    "p_playoffs": 0.9966,
+    "p_home": 0.7982,
+    "mean_seed": 10.8,
     "mean_psr": 0.5916,
     "round_probabilities": {
-     "R32": 0.9958,
-     "R16": 0.6336,
-     "QF": 0.2918,
-     "SF": 0.1156,
-     "F": 0.0332,
-     "Champ": 0.0104
+     "R32": 0.9966,
+     "R16": 0.6408,
+     "QF": 0.2978,
+     "SF": 0.1234,
+     "F": 0.0416,
+     "Champ": 0.0124
     }
    },
    "fixtures": []
@@ -10973,17 +10973,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.436,
-    "p_playoffs": 0.9468,
+    "p_playoffs": 0.9456,
     "p_home": 0.6906,
-    "mean_seed": 12.4,
+    "mean_seed": 12.5,
     "mean_psr": 0.579,
     "round_probabilities": {
-     "R32": 0.9468,
-     "R16": 0.5924,
-     "QF": 0.274,
-     "SF": 0.112,
-     "F": 0.0396,
-     "Champ": 0.0102
+     "R32": 0.9456,
+     "R16": 0.5952,
+     "QF": 0.2738,
+     "SF": 0.1124,
+     "F": 0.043,
+     "Champ": 0.0142
     }
    },
    "fixtures": []
@@ -11032,17 +11032,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.6046,
-    "p_playoffs": 0.999,
-    "p_home": 0.9306,
-    "mean_seed": 7.7,
+    "p_playoffs": 0.9986,
+    "p_home": 0.9312,
+    "mean_seed": 7.5,
     "mean_psr": 0.622,
     "round_probabilities": {
-     "R32": 0.999,
-     "R16": 0.8124,
-     "QF": 0.5574,
-     "SF": 0.3236,
-     "F": 0.1588,
-     "Champ": 0.0502
+     "R32": 0.9986,
+     "R16": 0.8172,
+     "QF": 0.5506,
+     "SF": 0.3196,
+     "F": 0.154,
+     "Champ": 0.0492
     }
    },
    "fixtures": []
@@ -11092,17 +11092,17 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0362,
-    "p_playoffs": 0.7298,
-    "p_home": 0.2416,
-    "mean_seed": 20.3,
+    "p_playoffs": 0.7494,
+    "p_home": 0.2418,
+    "mean_seed": 20.5,
     "mean_psr": 0.5305,
     "round_probabilities": {
-     "R32": 0.7298,
-     "R16": 0.1836,
-     "QF": 0.0338,
-     "SF": 0.0058,
+     "R32": 0.7494,
+     "R16": 0.1772,
+     "QF": 0.0328,
+     "SF": 0.0044,
      "F": 0.0008,
-     "Champ": 0.0002
+     "Champ": 0.0004
     }
    },
    "fixtures": []
@@ -11151,16 +11151,16 @@
     "bracket": "AA",
     "p_region_champion": 0.2034,
     "p_playoffs": 0.9918,
-    "p_home": 0.7566,
+    "p_home": 0.7526,
     "mean_seed": 11.6,
     "mean_psr": 0.5634,
     "round_probabilities": {
      "R32": 0.9918,
-     "R16": 0.828,
-     "QF": 0.5826,
-     "SF": 0.3684,
-     "F": 0.2184,
-     "Champ": 0.1142
+     "R16": 0.8246,
+     "QF": 0.5788,
+     "SF": 0.368,
+     "F": 0.2178,
+     "Champ": 0.1132
     }
    },
    "fixtures": []
@@ -11209,17 +11209,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0758,
-    "p_playoffs": 0.9916,
-    "p_home": 0.7002,
-    "mean_seed": 13.7,
+    "p_playoffs": 0.9946,
+    "p_home": 0.7022,
+    "mean_seed": 13.4,
     "mean_psr": 0.5733,
     "round_probabilities": {
-     "R32": 0.9916,
-     "R16": 0.7784,
-     "QF": 0.5096,
-     "SF": 0.307,
-     "F": 0.1526,
-     "Champ": 0.0494
+     "R32": 0.9946,
+     "R16": 0.785,
+     "QF": 0.5186,
+     "SF": 0.2964,
+     "F": 0.1496,
+     "Champ": 0.0448
     }
    },
    "fixtures": []
@@ -11268,16 +11268,16 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.016,
-    "p_playoffs": 0.3818,
-    "p_home": 0.0806,
-    "mean_seed": 22.4,
+    "p_playoffs": 0.3822,
+    "p_home": 0.0828,
+    "mean_seed": 22.5,
     "mean_psr": 0.4814,
     "round_probabilities": {
-     "R32": 0.3818,
-     "R16": 0.0346,
-     "QF": 0.0028,
-     "SF": 0.0,
-     "F": 0.0,
+     "R32": 0.3822,
+     "R16": 0.0344,
+     "QF": 0.0026,
+     "SF": 0.0004,
+     "F": 0.0002,
      "Champ": 0.0
     }
    },
@@ -11328,15 +11328,15 @@
     "bracket": "Private",
     "p_region_champion": 0.0084,
     "p_playoffs": 1.0,
-    "p_home": 0.2256,
-    "mean_seed": 19.8,
+    "p_home": 0.2446,
+    "mean_seed": 19.6,
     "mean_psr": 0.5337,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.2852,
-     "QF": 0.0616,
-     "SF": 0.0088,
-     "F": 0.0012,
+     "R16": 0.2958,
+     "QF": 0.0682,
+     "SF": 0.0078,
+     "F": 0.001,
      "Champ": 0.0
     }
    },
@@ -11387,15 +11387,15 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0016,
-    "p_playoffs": 0.3136,
-    "p_home": 0.0426,
-    "mean_seed": 23.9,
+    "p_playoffs": 0.3774,
+    "p_home": 0.0428,
+    "mean_seed": 24.7,
     "mean_psr": 0.4845,
     "round_probabilities": {
-     "R32": 0.3136,
-     "R16": 0.0284,
-     "QF": 0.0026,
-     "SF": 0.0,
+     "R32": 0.3774,
+     "R16": 0.0432,
+     "QF": 0.0034,
+     "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -11445,16 +11445,16 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.026,
-    "p_playoffs": 0.4778,
+    "p_playoffs": 0.4758,
     "p_home": 0.0596,
-    "mean_seed": 24.0,
+    "mean_seed": 24.1,
     "mean_psr": 0.4807,
     "round_probabilities": {
-     "R32": 0.4778,
-     "R16": 0.095,
-     "QF": 0.0144,
-     "SF": 0.0008,
-     "F": 0.0,
+     "R32": 0.4758,
+     "R16": 0.093,
+     "QF": 0.0166,
+     "SF": 0.0022,
+     "F": 0.0004,
      "Champ": 0.0
     }
    },
@@ -11504,17 +11504,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0586,
-    "p_playoffs": 0.934,
-    "p_home": 0.433,
-    "mean_seed": 17.5,
+    "p_playoffs": 0.9284,
+    "p_home": 0.4296,
+    "mean_seed": 17.7,
     "mean_psr": 0.5388,
     "round_probabilities": {
-     "R32": 0.934,
-     "R16": 0.6556,
-     "QF": 0.4046,
-     "SF": 0.2316,
-     "F": 0.109,
-     "Champ": 0.0328
+     "R32": 0.9284,
+     "R16": 0.6578,
+     "QF": 0.4062,
+     "SF": 0.222,
+     "F": 0.1006,
+     "Champ": 0.0302
     }
    },
    "fixtures": []
@@ -11567,11 +11567,11 @@
     "mean_psr": 0.6205,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.796,
-     "QF": 0.4978,
-     "SF": 0.2622,
-     "F": 0.1166,
-     "Champ": 0.0352
+     "R16": 0.7976,
+     "QF": 0.5034,
+     "SF": 0.2566,
+     "F": 0.1134,
+     "Champ": 0.0308
     }
    },
    "fixtures": []
@@ -11619,14 +11619,14 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0004,
-    "p_playoffs": 0.0222,
+    "p_playoffs": 0.0216,
     "p_home": 0.0006,
-    "mean_seed": 28.0,
+    "mean_seed": 27.9,
     "mean_psr": 0.3734,
     "round_probabilities": {
-     "R32": 0.0222,
-     "R16": 0.0032,
-     "QF": 0.0,
+     "R32": 0.0216,
+     "R16": 0.0044,
+     "QF": 0.0002,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -11677,14 +11677,14 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.002,
-    "p_playoffs": 0.054,
+    "p_playoffs": 0.0518,
     "p_home": 0.0028,
     "mean_seed": 27.2,
     "mean_psr": 0.3898,
     "round_probabilities": {
-     "R32": 0.054,
-     "R16": 0.0048,
-     "QF": 0.0002,
+     "R32": 0.0518,
+     "R16": 0.0046,
+     "QF": 0.0004,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -11734,17 +11734,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.1082,
-    "p_playoffs": 0.8402,
+    "p_playoffs": 0.8404,
     "p_home": 0.317,
-    "mean_seed": 19.1,
+    "mean_seed": 19.2,
     "mean_psr": 0.531,
     "round_probabilities": {
-     "R32": 0.8402,
-     "R16": 0.421,
-     "QF": 0.1668,
-     "SF": 0.0574,
-     "F": 0.0152,
-     "Champ": 0.0044
+     "R32": 0.8404,
+     "R16": 0.4128,
+     "QF": 0.162,
+     "SF": 0.0564,
+     "F": 0.0144,
+     "Champ": 0.0048
     }
    },
    "fixtures": []
@@ -11794,17 +11794,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.4694,
-    "p_playoffs": 0.972,
-    "p_home": 0.7364,
+    "p_playoffs": 0.9738,
+    "p_home": 0.7332,
     "mean_seed": 11.2,
     "mean_psr": 0.589,
     "round_probabilities": {
-     "R32": 0.972,
-     "R16": 0.568,
-     "QF": 0.2406,
-     "SF": 0.0812,
-     "F": 0.0226,
-     "Champ": 0.0056
+     "R32": 0.9738,
+     "R16": 0.5698,
+     "QF": 0.2472,
+     "SF": 0.0784,
+     "F": 0.0254,
+     "Champ": 0.006
     }
    },
    "fixtures": []
@@ -11853,17 +11853,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0452,
-    "p_playoffs": 0.9086,
-    "p_home": 0.367,
-    "mean_seed": 18.6,
+    "p_playoffs": 0.9054,
+    "p_home": 0.3654,
+    "mean_seed": 18.9,
     "mean_psr": 0.5288,
     "round_probabilities": {
-     "R32": 0.9086,
-     "R16": 0.624,
-     "QF": 0.3618,
-     "SF": 0.1798,
-     "F": 0.076,
-     "Champ": 0.0218
+     "R32": 0.9054,
+     "R16": 0.6084,
+     "QF": 0.3518,
+     "SF": 0.1864,
+     "F": 0.08,
+     "Champ": 0.019
     }
    },
    "fixtures": []
@@ -11910,17 +11910,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.1066,
-    "p_playoffs": 0.8104,
+    "p_playoffs": 0.8072,
     "p_home": 0.2844,
-    "mean_seed": 19.6,
+    "mean_seed": 19.7,
     "mean_psr": 0.5257,
     "round_probabilities": {
-     "R32": 0.8104,
-     "R16": 0.384,
-     "QF": 0.15,
-     "SF": 0.0524,
-     "F": 0.0108,
-     "Champ": 0.0032
+     "R32": 0.8072,
+     "R16": 0.38,
+     "QF": 0.1442,
+     "SF": 0.0512,
+     "F": 0.0138,
+     "Champ": 0.0036
     }
    },
    "fixtures": []
@@ -11969,15 +11969,15 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0008,
-    "p_playoffs": 0.0608,
+    "p_playoffs": 0.0612,
     "p_home": 0.0058,
-    "mean_seed": 24.9,
+    "mean_seed": 25.0,
     "mean_psr": 0.4109,
     "round_probabilities": {
-     "R32": 0.0608,
-     "R16": 0.005,
-     "QF": 0.001,
-     "SF": 0.0002,
+     "R32": 0.0612,
+     "R16": 0.0048,
+     "QF": 0.0,
+     "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -12028,16 +12028,16 @@
     "bracket": "AA",
     "p_region_champion": 0.126,
     "p_playoffs": 0.9776,
-    "p_home": 0.621,
-    "mean_seed": 13.9,
+    "p_home": 0.6186,
+    "mean_seed": 14.0,
     "mean_psr": 0.5409,
     "round_probabilities": {
      "R32": 0.9776,
-     "R16": 0.746,
-     "QF": 0.4472,
-     "SF": 0.252,
-     "F": 0.1272,
-     "Champ": 0.0592
+     "R16": 0.7414,
+     "QF": 0.4446,
+     "SF": 0.2496,
+     "F": 0.1282,
+     "Champ": 0.0598
     }
    },
    "fixtures": []
@@ -12084,17 +12084,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0112,
-    "p_playoffs": 0.3878,
+    "p_playoffs": 0.3862,
     "p_home": 0.0438,
-    "mean_seed": 24.5,
+    "mean_seed": 24.7,
     "mean_psr": 0.466,
     "round_probabilities": {
-     "R32": 0.3878,
-     "R16": 0.1592,
-     "QF": 0.0684,
-     "SF": 0.0264,
-     "F": 0.008,
-     "Champ": 0.0018
+     "R32": 0.3862,
+     "R16": 0.1524,
+     "QF": 0.0656,
+     "SF": 0.0236,
+     "F": 0.006,
+     "Champ": 0.0012
     }
    },
    "fixtures": []
@@ -12143,15 +12143,15 @@
     "p_region_champion": 0.7268,
     "p_playoffs": 1.0,
     "p_home": 0.9306,
-    "mean_seed": 7.9,
+    "mean_seed": 8.0,
     "mean_psr": 0.615,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.7402,
-     "QF": 0.4402,
-     "SF": 0.2138,
-     "F": 0.0954,
-     "Champ": 0.026
+     "R16": 0.7406,
+     "QF": 0.4406,
+     "SF": 0.2156,
+     "F": 0.0928,
+     "Champ": 0.0272
     }
    },
    "fixtures": []
@@ -12198,16 +12198,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0036,
-    "p_playoffs": 0.329,
+    "p_playoffs": 0.3266,
     "p_home": 0.0218,
-    "mean_seed": 25.6,
+    "mean_seed": 25.8,
     "mean_psr": 0.4579,
     "round_probabilities": {
-     "R32": 0.329,
+     "R32": 0.3266,
      "R16": 0.1256,
-     "QF": 0.0504,
-     "SF": 0.017,
-     "F": 0.0048,
+     "QF": 0.0522,
+     "SF": 0.0154,
+     "F": 0.0032,
      "Champ": 0.001
     }
    },
@@ -12257,15 +12257,15 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0038,
-    "p_playoffs": 0.1232,
+    "p_playoffs": 0.1256,
     "p_home": 0.0148,
-    "mean_seed": 24.1,
+    "mean_seed": 24.3,
     "mean_psr": 0.43,
     "round_probabilities": {
-     "R32": 0.1232,
-     "R16": 0.018,
-     "QF": 0.0018,
-     "SF": 0.0,
+     "R32": 0.1256,
+     "R16": 0.02,
+     "QF": 0.0028,
+     "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -12317,15 +12317,15 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.2262,
-    "p_home": 0.0142,
-    "mean_seed": 26.1,
+    "p_playoffs": 0.2796,
+    "p_home": 0.0144,
+    "mean_seed": 26.5,
     "mean_psr": 0.466,
     "round_probabilities": {
-     "R32": 0.2262,
-     "R16": 0.0134,
-     "QF": 0.001,
-     "SF": 0.0,
+     "R32": 0.2796,
+     "R16": 0.0162,
+     "QF": 0.0004,
+     "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -12376,17 +12376,17 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0036,
-    "p_playoffs": 0.9888,
+    "p_playoffs": 0.9892,
     "p_home": 0.5276,
     "mean_seed": 16.7,
     "mean_psr": 0.5223,
     "round_probabilities": {
-     "R32": 0.9888,
-     "R16": 0.707,
-     "QF": 0.3982,
-     "SF": 0.2168,
-     "F": 0.1098,
-     "Champ": 0.0482
+     "R32": 0.9892,
+     "R16": 0.7062,
+     "QF": 0.3948,
+     "SF": 0.2154,
+     "F": 0.1076,
+     "Champ": 0.0476
     }
    },
    "fixtures": []
@@ -12439,10 +12439,10 @@
     "mean_psr": 0.517,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.2156,
-     "QF": 0.0368,
-     "SF": 0.0092,
-     "F": 0.0012,
+     "R16": 0.2178,
+     "QF": 0.0392,
+     "SF": 0.0078,
+     "F": 0.0008,
      "Champ": 0.0
     }
    },
@@ -12489,13 +12489,13 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.025,
-    "p_home": 0.0002,
+    "p_playoffs": 0.0254,
+    "p_home": 0.0,
     "mean_seed": 29.1,
     "mean_psr": 0.3673,
     "round_probabilities": {
-     "R32": 0.025,
-     "R16": 0.001,
+     "R32": 0.0254,
+     "R16": 0.0014,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -12548,17 +12548,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0374,
-    "p_playoffs": 0.9574,
-    "p_home": 0.4474,
-    "mean_seed": 17.4,
+    "p_playoffs": 0.957,
+    "p_home": 0.4452,
+    "mean_seed": 17.5,
     "mean_psr": 0.5417,
     "round_probabilities": {
-     "R32": 0.9574,
-     "R16": 0.6264,
-     "QF": 0.3414,
-     "SF": 0.1704,
-     "F": 0.066,
-     "Champ": 0.0188
+     "R32": 0.957,
+     "R16": 0.6426,
+     "QF": 0.3492,
+     "SF": 0.1732,
+     "F": 0.0694,
+     "Champ": 0.0156
     }
    },
    "fixtures": []
@@ -12606,17 +12606,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.201,
-    "p_playoffs": 0.8216,
+    "p_playoffs": 0.8186,
     "p_home": 0.4442,
-    "mean_seed": 16.7,
+    "mean_seed": 16.8,
     "mean_psr": 0.5362,
     "round_probabilities": {
-     "R32": 0.8216,
-     "R16": 0.3902,
-     "QF": 0.1418,
-     "SF": 0.0418,
-     "F": 0.0112,
-     "Champ": 0.0034
+     "R32": 0.8186,
+     "R16": 0.3898,
+     "QF": 0.1392,
+     "SF": 0.0408,
+     "F": 0.0116,
+     "Champ": 0.0024
     }
    },
    "fixtures": []
@@ -12666,17 +12666,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0004,
-    "p_playoffs": 0.6374,
-    "p_home": 0.048,
-    "mean_seed": 24.8,
+    "p_playoffs": 0.6536,
+    "p_home": 0.0538,
+    "mean_seed": 24.4,
     "mean_psr": 0.494,
     "round_probabilities": {
-     "R32": 0.6374,
-     "R16": 0.2418,
-     "QF": 0.0932,
-     "SF": 0.03,
-     "F": 0.0064,
-     "Champ": 0.001
+     "R32": 0.6536,
+     "R16": 0.2424,
+     "QF": 0.0886,
+     "SF": 0.0264,
+     "F": 0.0056,
+     "Champ": 0.0008
     }
    },
    "fixtures": []
@@ -12725,15 +12725,15 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0098,
-    "p_playoffs": 0.2224,
-    "p_home": 0.036,
-    "mean_seed": 23.5,
+    "p_playoffs": 0.2254,
+    "p_home": 0.037,
+    "mean_seed": 23.6,
     "mean_psr": 0.4528,
     "round_probabilities": {
-     "R32": 0.2224,
-     "R16": 0.0214,
-     "QF": 0.0024,
-     "SF": 0.0,
+     "R32": 0.2254,
+     "R16": 0.022,
+     "QF": 0.002,
+     "SF": 0.0006,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -12783,14 +12783,14 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.006,
-    "p_playoffs": 0.2584,
+    "p_playoffs": 0.2558,
     "p_home": 0.0152,
     "mean_seed": 26.2,
     "mean_psr": 0.4438,
     "round_probabilities": {
-     "R32": 0.2584,
+     "R32": 0.2558,
      "R16": 0.0278,
-     "QF": 0.002,
+     "QF": 0.0022,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -12847,10 +12847,10 @@
     "round_probabilities": {
      "R32": 1.0,
      "R16": 1.0,
-     "QF": 0.9562,
-     "SF": 0.783,
+     "QF": 0.9572,
+     "SF": 0.7846,
      "F": 0.6028,
-     "Champ": 0.4316
+     "Champ": 0.4348
     }
    },
    "fixtures": []
@@ -12898,16 +12898,16 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0242,
-    "p_playoffs": 0.482,
+    "p_playoffs": 0.4826,
     "p_home": 0.0572,
     "mean_seed": 24.3,
     "mean_psr": 0.4857,
     "round_probabilities": {
-     "R32": 0.482,
-     "R16": 0.064,
-     "QF": 0.0074,
+     "R32": 0.4826,
+     "R16": 0.067,
+     "QF": 0.0082,
      "SF": 0.0008,
-     "F": 0.0002,
+     "F": 0.0,
      "Champ": 0.0
     }
    },
@@ -12957,17 +12957,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.021,
-    "p_playoffs": 0.8304,
-    "p_home": 0.236,
-    "mean_seed": 20.7,
+    "p_playoffs": 0.8246,
+    "p_home": 0.2346,
+    "mean_seed": 21.0,
     "mean_psr": 0.5074,
     "round_probabilities": {
-     "R32": 0.8304,
-     "R16": 0.506,
-     "QF": 0.2692,
-     "SF": 0.1226,
-     "F": 0.0394,
-     "Champ": 0.0076
+     "R32": 0.8246,
+     "R16": 0.496,
+     "QF": 0.266,
+     "SF": 0.1208,
+     "F": 0.0432,
+     "Champ": 0.009
     }
    },
    "fixtures": []
@@ -13016,14 +13016,14 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0066,
-    "p_playoffs": 0.158,
-    "p_home": 0.0246,
-    "mean_seed": 23.5,
+    "p_playoffs": 0.1606,
+    "p_home": 0.0248,
+    "mean_seed": 23.7,
     "mean_psr": 0.4416,
     "round_probabilities": {
-     "R32": 0.158,
-     "R16": 0.0112,
-     "QF": 0.0002,
+     "R32": 0.1606,
+     "R16": 0.0104,
+     "QF": 0.0008,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -13074,14 +13074,14 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0052,
-    "p_playoffs": 0.2432,
-    "p_home": 0.0148,
+    "p_playoffs": 0.2412,
+    "p_home": 0.0146,
     "mean_seed": 26.4,
     "mean_psr": 0.44,
     "round_probabilities": {
-     "R32": 0.2432,
-     "R16": 0.0306,
-     "QF": 0.0032,
+     "R32": 0.2412,
+     "R16": 0.0296,
+     "QF": 0.004,
      "SF": 0.0004,
      "F": 0.0,
      "Champ": 0.0
@@ -13134,15 +13134,15 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0034,
-    "p_playoffs": 0.384,
-    "p_home": 0.036,
-    "mean_seed": 25.4,
+    "p_playoffs": 0.388,
+    "p_home": 0.0356,
+    "mean_seed": 25.2,
     "mean_psr": 0.4775,
     "round_probabilities": {
-     "R32": 0.384,
-     "R16": 0.042,
-     "QF": 0.0034,
-     "SF": 0.0002,
+     "R32": 0.388,
+     "R16": 0.0448,
+     "QF": 0.0038,
+     "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -13192,17 +13192,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.134,
-    "p_playoffs": 0.7398,
+    "p_playoffs": 0.7334,
     "p_home": 0.3416,
-    "mean_seed": 18.5,
+    "mean_seed": 18.6,
     "mean_psr": 0.5173,
     "round_probabilities": {
-     "R32": 0.7398,
-     "R16": 0.297,
-     "QF": 0.087,
-     "SF": 0.0218,
-     "F": 0.0046,
-     "Champ": 0.0014
+     "R32": 0.7334,
+     "R16": 0.301,
+     "QF": 0.0912,
+     "SF": 0.0228,
+     "F": 0.0048,
+     "Champ": 0.001
     }
    },
    "fixtures": []
@@ -13309,16 +13309,16 @@
     "bracket": "AA",
     "p_region_champion": 0.2226,
     "p_playoffs": 0.9912,
-    "p_home": 0.809,
+    "p_home": 0.8098,
     "mean_seed": 10.6,
     "mean_psr": 0.5765,
     "round_probabilities": {
      "R32": 0.9912,
-     "R16": 0.7322,
-     "QF": 0.3904,
-     "SF": 0.187,
-     "F": 0.0736,
-     "Champ": 0.0288
+     "R16": 0.7344,
+     "QF": 0.393,
+     "SF": 0.1888,
+     "F": 0.0734,
+     "Champ": 0.027
     }
    },
    "fixtures": []
@@ -13367,13 +13367,13 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0038,
+    "p_playoffs": 0.0032,
     "p_home": 0.0,
-    "mean_seed": 30.2,
+    "mean_seed": 30.1,
     "mean_psr": 0.3429,
     "round_probabilities": {
-     "R32": 0.0038,
-     "R16": 0.0,
+     "R32": 0.0032,
+     "R16": 0.0002,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -13427,15 +13427,15 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0016,
-    "p_playoffs": 0.2988,
-    "p_home": 0.019,
-    "mean_seed": 26.5,
+    "p_playoffs": 0.3034,
+    "p_home": 0.0192,
+    "mean_seed": 26.2,
     "mean_psr": 0.4655,
     "round_probabilities": {
-     "R32": 0.2988,
-     "R16": 0.0262,
-     "QF": 0.0026,
-     "SF": 0.0004,
+     "R32": 0.3034,
+     "R16": 0.024,
+     "QF": 0.0018,
+     "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -13489,15 +13489,15 @@
     "p_region_champion": 0.838,
     "p_playoffs": 1.0,
     "p_home": 1.0,
-    "mean_seed": 3.0,
+    "mean_seed": 3.1,
     "mean_psr": 0.6633,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.7064,
-     "QF": 0.3856,
-     "SF": 0.1542,
-     "F": 0.0464,
-     "Champ": 0.0064
+     "R16": 0.6986,
+     "QF": 0.3878,
+     "SF": 0.1612,
+     "F": 0.0526,
+     "Champ": 0.0086
     }
    },
    "fixtures": []
@@ -13546,17 +13546,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.098,
-    "p_playoffs": 0.8712,
+    "p_playoffs": 0.87,
     "p_home": 0.4674,
     "mean_seed": 17.0,
     "mean_psr": 0.545,
     "round_probabilities": {
-     "R32": 0.8712,
-     "R16": 0.3502,
-     "QF": 0.1068,
-     "SF": 0.0252,
-     "F": 0.0046,
-     "Champ": 0.0012
+     "R32": 0.87,
+     "R16": 0.348,
+     "QF": 0.1104,
+     "SF": 0.031,
+     "F": 0.0066,
+     "Champ": 0.001
     }
    },
    "fixtures": []
@@ -13605,17 +13605,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.01,
-    "p_playoffs": 0.739,
-    "p_home": 0.1478,
-    "mean_seed": 22.4,
+    "p_playoffs": 0.733,
+    "p_home": 0.1462,
+    "mean_seed": 22.7,
     "mean_psr": 0.4895,
     "round_probabilities": {
-     "R32": 0.739,
-     "R16": 0.4022,
-     "QF": 0.19,
-     "SF": 0.0754,
-     "F": 0.0252,
-     "Champ": 0.0052
+     "R32": 0.733,
+     "R16": 0.3956,
+     "QF": 0.1892,
+     "SF": 0.0772,
+     "F": 0.0242,
+     "Champ": 0.004
     }
    },
    "fixtures": []
@@ -13663,16 +13663,16 @@
     "bracket": "AA",
     "p_region_champion": 0.0108,
     "p_playoffs": 0.8864,
-    "p_home": 0.2316,
+    "p_home": 0.2318,
     "mean_seed": 20.6,
     "mean_psr": 0.4901,
     "round_probabilities": {
      "R32": 0.8864,
      "R16": 0.5098,
-     "QF": 0.2648,
-     "SF": 0.12,
-     "F": 0.045,
-     "Champ": 0.0162
+     "QF": 0.2662,
+     "SF": 0.1204,
+     "F": 0.0448,
+     "Champ": 0.0164
     }
    },
    "fixtures": []
@@ -13720,15 +13720,15 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0158,
-    "p_playoffs": 0.3584,
+    "p_playoffs": 0.3592,
     "p_home": 0.0336,
-    "mean_seed": 25.2,
+    "mean_seed": 25.3,
     "mean_psr": 0.4657,
     "round_probabilities": {
-     "R32": 0.3584,
-     "R16": 0.0388,
-     "QF": 0.0036,
-     "SF": 0.0002,
+     "R32": 0.3592,
+     "R16": 0.0394,
+     "QF": 0.0034,
+     "SF": 0.0004,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -13776,12 +13776,12 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0182,
+    "p_playoffs": 0.0188,
     "p_home": 0.0002,
-    "mean_seed": 30.2,
+    "mean_seed": 30.0,
     "mean_psr": 0.3853,
     "round_probabilities": {
-     "R32": 0.0182,
+     "R32": 0.0188,
      "R16": 0.0002,
      "QF": 0.0,
      "SF": 0.0,
@@ -13835,17 +13835,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0106,
-    "p_playoffs": 0.89,
-    "p_home": 0.2464,
+    "p_playoffs": 0.8868,
+    "p_home": 0.2484,
     "mean_seed": 20.8,
     "mean_psr": 0.5139,
     "round_probabilities": {
-     "R32": 0.89,
-     "R16": 0.4972,
-     "QF": 0.2458,
-     "SF": 0.0978,
-     "F": 0.0272,
-     "Champ": 0.0042
+     "R32": 0.8868,
+     "R16": 0.4944,
+     "QF": 0.2406,
+     "SF": 0.0974,
+     "F": 0.0282,
+     "Champ": 0.0048
     }
    },
    "fixtures": []
@@ -13893,13 +13893,13 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0288,
+    "p_playoffs": 0.0284,
     "p_home": 0.0002,
-    "mean_seed": 28.5,
+    "mean_seed": 28.6,
     "mean_psr": 0.3753,
     "round_probabilities": {
-     "R32": 0.0288,
-     "R16": 0.003,
+     "R32": 0.0284,
+     "R16": 0.0024,
      "QF": 0.0004,
      "SF": 0.0,
      "F": 0.0,
@@ -13952,16 +13952,16 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.1648,
-    "p_playoffs": 0.9798,
-    "p_home": 0.6288,
-    "mean_seed": 14.5,
+    "p_playoffs": 0.9818,
+    "p_home": 0.6302,
+    "mean_seed": 14.4,
     "mean_psr": 0.5656,
     "round_probabilities": {
-     "R32": 0.9798,
-     "R16": 0.618,
-     "QF": 0.2866,
-     "SF": 0.1134,
-     "F": 0.0318,
+     "R32": 0.9818,
+     "R16": 0.6044,
+     "QF": 0.2792,
+     "SF": 0.106,
+     "F": 0.0316,
      "Champ": 0.005
     }
    },
@@ -14022,16 +14022,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.1532,
-    "p_playoffs": 0.843,
-    "p_home": 0.3892,
-    "mean_seed": 17.0,
+    "p_playoffs": 0.8438,
+    "p_home": 0.384,
+    "mean_seed": 17.1,
     "mean_psr": 0.5394,
     "round_probabilities": {
-     "R32": 0.843,
-     "R16": 0.3342,
-     "QF": 0.0888,
-     "SF": 0.0216,
-     "F": 0.004,
+     "R32": 0.8438,
+     "R16": 0.3284,
+     "QF": 0.0846,
+     "SF": 0.018,
+     "F": 0.0032,
      "Champ": 0.001
     }
    },
@@ -14086,11 +14086,11 @@
     "mean_psr": 0.5982,
     "round_probabilities": {
      "R32": 0.9958,
-     "R16": 0.7434,
-     "QF": 0.3998,
-     "SF": 0.1702,
-     "F": 0.0632,
-     "Champ": 0.0204
+     "R16": 0.7446,
+     "QF": 0.4012,
+     "SF": 0.1686,
+     "F": 0.0624,
+     "Champ": 0.0206
     }
    },
    "fixtures": []
@@ -14138,15 +14138,15 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0864,
-    "p_playoffs": 0.643,
+    "p_playoffs": 0.6372,
     "p_home": 0.2294,
-    "mean_seed": 20.6,
+    "mean_seed": 20.7,
     "mean_psr": 0.4968,
     "round_probabilities": {
-     "R32": 0.643,
-     "R16": 0.2206,
-     "QF": 0.0606,
-     "SF": 0.0124,
+     "R32": 0.6372,
+     "R16": 0.2204,
+     "QF": 0.0616,
+     "SF": 0.0122,
      "F": 0.0024,
      "Champ": 0.0
     }
@@ -14196,17 +14196,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0864,
-    "p_playoffs": 0.6372,
+    "p_playoffs": 0.636,
     "p_home": 0.2348,
-    "mean_seed": 20.3,
+    "mean_seed": 20.6,
     "mean_psr": 0.4962,
     "round_probabilities": {
-     "R32": 0.6372,
-     "R16": 0.2118,
-     "QF": 0.0578,
-     "SF": 0.014,
+     "R32": 0.636,
+     "R16": 0.2052,
+     "QF": 0.0538,
+     "SF": 0.0118,
      "F": 0.002,
-     "Champ": 0.0004
+     "Champ": 0.0006
     }
    },
    "fixtures": []
@@ -14255,17 +14255,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0072,
-    "p_playoffs": 0.6898,
-    "p_home": 0.114,
-    "mean_seed": 23.1,
+    "p_playoffs": 0.6836,
+    "p_home": 0.1138,
+    "mean_seed": 23.3,
     "mean_psr": 0.4808,
     "round_probabilities": {
-     "R32": 0.6898,
-     "R16": 0.3604,
-     "QF": 0.1616,
-     "SF": 0.064,
-     "F": 0.0168,
-     "Champ": 0.0026
+     "R32": 0.6836,
+     "R16": 0.3488,
+     "QF": 0.1646,
+     "SF": 0.0608,
+     "F": 0.014,
+     "Champ": 0.0022
     }
    },
    "fixtures": []
@@ -14313,16 +14313,16 @@
     "bracket": "AA",
     "p_region_champion": 0.0032,
     "p_playoffs": 0.8358,
-    "p_home": 0.1656,
+    "p_home": 0.166,
     "mean_seed": 21.6,
     "mean_psr": 0.4804,
     "round_probabilities": {
      "R32": 0.8358,
-     "R16": 0.4652,
-     "QF": 0.2298,
-     "SF": 0.0984,
-     "F": 0.0348,
-     "Champ": 0.0106
+     "R16": 0.4646,
+     "QF": 0.23,
+     "SF": 0.0974,
+     "F": 0.034,
+     "Champ": 0.0104
     }
    },
    "fixtures": []
@@ -14369,17 +14369,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0176,
-    "p_playoffs": 0.4382,
+    "p_playoffs": 0.434,
     "p_home": 0.0504,
-    "mean_seed": 24.1,
+    "mean_seed": 24.3,
     "mean_psr": 0.4714,
     "round_probabilities": {
-     "R32": 0.4382,
-     "R16": 0.12,
-     "QF": 0.034,
-     "SF": 0.0076,
+     "R32": 0.434,
+     "R16": 0.1266,
+     "QF": 0.037,
+     "SF": 0.0078,
      "F": 0.0014,
-     "Champ": 0.0
+     "Champ": 0.0002
     }
    },
    "fixtures": []
@@ -14428,16 +14428,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0692,
-    "p_playoffs": 0.8332,
-    "p_home": 0.3886,
+    "p_playoffs": 0.8326,
+    "p_home": 0.3882,
     "mean_seed": 18.4,
     "mean_psr": 0.5338,
     "round_probabilities": {
-     "R32": 0.8332,
-     "R16": 0.294,
-     "QF": 0.0786,
-     "SF": 0.0176,
-     "F": 0.003,
+     "R32": 0.8326,
+     "R16": 0.2794,
+     "QF": 0.0722,
+     "SF": 0.0178,
+     "F": 0.0034,
      "Champ": 0.0006
     }
    },
@@ -14486,13 +14486,13 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0012,
-    "p_playoffs": 0.1326,
+    "p_playoffs": 0.1306,
     "p_home": 0.003,
-    "mean_seed": 27.3,
+    "mean_seed": 27.4,
     "mean_psr": 0.4133,
     "round_probabilities": {
-     "R32": 0.1326,
-     "R16": 0.0112,
+     "R32": 0.1306,
+     "R16": 0.0122,
      "QF": 0.0012,
      "SF": 0.0,
      "F": 0.0,
@@ -14545,17 +14545,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0078,
-    "p_playoffs": 0.8382,
-    "p_home": 0.1934,
+    "p_playoffs": 0.8378,
+    "p_home": 0.1952,
     "mean_seed": 21.7,
     "mean_psr": 0.5035,
     "round_probabilities": {
-     "R32": 0.8382,
-     "R16": 0.4428,
-     "QF": 0.195,
-     "SF": 0.0732,
-     "F": 0.021,
-     "Champ": 0.0032
+     "R32": 0.8378,
+     "R16": 0.4334,
+     "QF": 0.1838,
+     "SF": 0.0666,
+     "F": 0.0176,
+     "Champ": 0.0036
     }
    },
    "fixtures": []
@@ -14605,16 +14605,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.1138,
-    "p_playoffs": 0.7552,
-    "p_home": 0.2886,
-    "mean_seed": 18.7,
+    "p_playoffs": 0.7692,
+    "p_home": 0.2974,
+    "mean_seed": 18.3,
     "mean_psr": 0.5252,
     "round_probabilities": {
-     "R32": 0.7552,
-     "R16": 0.2642,
-     "QF": 0.068,
-     "SF": 0.0128,
-     "F": 0.0024,
+     "R32": 0.7692,
+     "R16": 0.2686,
+     "QF": 0.0696,
+     "SF": 0.0124,
+     "F": 0.002,
      "Champ": 0.0002
     }
    },
@@ -14664,16 +14664,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0684,
-    "p_playoffs": 0.8302,
-    "p_home": 0.3816,
-    "mean_seed": 18.6,
+    "p_playoffs": 0.8284,
+    "p_home": 0.3822,
+    "mean_seed": 18.5,
     "mean_psr": 0.5323,
     "round_probabilities": {
-     "R32": 0.8302,
-     "R16": 0.2786,
-     "QF": 0.074,
-     "SF": 0.0184,
-     "F": 0.0024,
+     "R32": 0.8284,
+     "R16": 0.2744,
+     "QF": 0.0708,
+     "SF": 0.0146,
+     "F": 0.001,
      "Champ": 0.0002
     }
    },
@@ -14722,17 +14722,17 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.1654,
-    "p_playoffs": 0.9972,
-    "p_home": 0.89,
+    "p_playoffs": 0.9974,
+    "p_home": 0.8904,
     "mean_seed": 8.8,
     "mean_psr": 0.5883,
     "round_probabilities": {
-     "R32": 0.9972,
-     "R16": 0.7052,
-     "QF": 0.3536,
-     "SF": 0.1346,
-     "F": 0.044,
-     "Champ": 0.0126
+     "R32": 0.9974,
+     "R16": 0.7028,
+     "QF": 0.3518,
+     "SF": 0.1344,
+     "F": 0.0436,
+     "Champ": 0.012
     }
    },
    "fixtures": [
@@ -14792,16 +14792,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0976,
-    "p_playoffs": 0.755,
-    "p_home": 0.2792,
+    "p_playoffs": 0.754,
+    "p_home": 0.2748,
     "mean_seed": 19.0,
     "mean_psr": 0.5199,
     "round_probabilities": {
-     "R32": 0.755,
-     "R16": 0.252,
-     "QF": 0.064,
-     "SF": 0.0136,
-     "F": 0.002,
+     "R32": 0.754,
+     "R16": 0.2446,
+     "QF": 0.0622,
+     "SF": 0.0134,
+     "F": 0.0022,
      "Champ": 0.0
     }
    },
@@ -14852,17 +14852,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.3374,
-    "p_home": 0.011,
-    "mean_seed": 26.6,
+    "p_playoffs": 0.344,
+    "p_home": 0.0126,
+    "mean_seed": 26.0,
     "mean_psr": 0.4678,
     "round_probabilities": {
-     "R32": 0.3374,
-     "R16": 0.0846,
-     "QF": 0.0206,
-     "SF": 0.004,
-     "F": 0.0008,
-     "Champ": 0.0
+     "R32": 0.344,
+     "R16": 0.0818,
+     "QF": 0.0216,
+     "SF": 0.0046,
+     "F": 0.0012,
+     "Champ": 0.0002
     }
    },
    "fixtures": []
@@ -14914,16 +14914,16 @@
     "bracket": "AA",
     "p_region_champion": 0.1198,
     "p_playoffs": 1.0,
-    "p_home": 0.9816,
+    "p_home": 0.9818,
     "mean_seed": 7.3,
     "mean_psr": 0.603,
     "round_probabilities": {
      "R32": 1.0,
      "R16": 0.7286,
-     "QF": 0.3606,
-     "SF": 0.1406,
-     "F": 0.0478,
-     "Champ": 0.0152
+     "QF": 0.3628,
+     "SF": 0.1404,
+     "F": 0.048,
+     "Champ": 0.0158
     }
    },
    "fixtures": []
@@ -14972,13 +14972,13 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.001,
-    "p_playoffs": 0.049,
+    "p_playoffs": 0.0486,
     "p_home": 0.003,
-    "mean_seed": 25.3,
+    "mean_seed": 25.0,
     "mean_psr": 0.405,
     "round_probabilities": {
-     "R32": 0.049,
-     "R16": 0.0016,
+     "R32": 0.0486,
+     "R16": 0.0014,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -15029,17 +15029,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0086,
-    "p_playoffs": 0.3282,
+    "p_playoffs": 0.3236,
     "p_home": 0.0326,
-    "mean_seed": 25.0,
+    "mean_seed": 25.2,
     "mean_psr": 0.4564,
     "round_probabilities": {
-     "R32": 0.3282,
-     "R16": 0.0816,
-     "QF": 0.0222,
+     "R32": 0.3236,
+     "R16": 0.0818,
+     "QF": 0.0242,
      "SF": 0.005,
-     "F": 0.0006,
-     "Champ": 0.0004
+     "F": 0.0004,
+     "Champ": 0.0002
     }
    },
    "fixtures": []
@@ -15089,16 +15089,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0772,
-    "p_playoffs": 0.6776,
-    "p_home": 0.2178,
-    "mean_seed": 20.0,
+    "p_playoffs": 0.6926,
+    "p_home": 0.2254,
+    "mean_seed": 19.6,
     "mean_psr": 0.5106,
     "round_probabilities": {
-     "R32": 0.6776,
-     "R16": 0.204,
-     "QF": 0.0522,
-     "SF": 0.007,
-     "F": 0.001,
+     "R32": 0.6926,
+     "R16": 0.2194,
+     "QF": 0.061,
+     "SF": 0.0116,
+     "F": 0.002,
      "Champ": 0.0002
     }
    },
@@ -15148,13 +15148,13 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0006,
-    "p_playoffs": 0.0186,
-    "p_home": 0.001,
-    "mean_seed": 25.8,
+    "p_playoffs": 0.0172,
+    "p_home": 0.0012,
+    "mean_seed": 25.2,
     "mean_psr": 0.384,
     "round_probabilities": {
-     "R32": 0.0186,
-     "R16": 0.0016,
+     "R32": 0.0172,
+     "R16": 0.0018,
      "QF": 0.0002,
      "SF": 0.0,
      "F": 0.0,
@@ -15207,17 +15207,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.102,
-    "p_playoffs": 0.9466,
-    "p_home": 0.444,
-    "mean_seed": 17.8,
+    "p_playoffs": 0.9488,
+    "p_home": 0.4458,
+    "mean_seed": 17.5,
     "mean_psr": 0.5416,
     "round_probabilities": {
-     "R32": 0.9466,
-     "R16": 0.4906,
-     "QF": 0.2032,
-     "SF": 0.0664,
-     "F": 0.0194,
-     "Champ": 0.0018
+     "R32": 0.9488,
+     "R16": 0.4886,
+     "QF": 0.1984,
+     "SF": 0.0684,
+     "F": 0.0184,
+     "Champ": 0.003
     }
    },
    "fixtures": [
@@ -15281,11 +15281,11 @@
     "mean_psr": 0.5767,
     "round_probabilities": {
      "R32": 0.991,
-     "R16": 0.6524,
-     "QF": 0.286,
-     "SF": 0.106,
-     "F": 0.0278,
-     "Champ": 0.0078
+     "R16": 0.6494,
+     "QF": 0.2858,
+     "SF": 0.1066,
+     "F": 0.0292,
+     "Champ": 0.008
     }
    },
    "fixtures": []
@@ -15332,14 +15332,14 @@
     "p_region_champion": 0.9982,
     "p_playoffs": 1.0,
     "p_home": 1.0,
-    "mean_seed": 2.1,
+    "mean_seed": 2.2,
     "mean_psr": 0.6715,
     "round_probabilities": {
      "R32": 1.0,
      "R16": 0.9996,
-     "QF": 0.9428,
-     "SF": 0.7006,
-     "F": 0.4368,
+     "QF": 0.9456,
+     "SF": 0.7048,
+     "F": 0.4402,
      "Champ": 0.2176
     }
    },
@@ -15388,16 +15388,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0512,
-    "p_playoffs": 0.489,
+    "p_playoffs": 0.4846,
     "p_home": 0.1478,
-    "mean_seed": 21.7,
+    "mean_seed": 21.9,
     "mean_psr": 0.4727,
     "round_probabilities": {
-     "R32": 0.489,
-     "R16": 0.1416,
-     "QF": 0.0318,
-     "SF": 0.0058,
-     "F": 0.001,
+     "R32": 0.4846,
+     "R16": 0.138,
+     "QF": 0.0334,
+     "SF": 0.0054,
+     "F": 0.0014,
      "Champ": 0.0
     }
    },
@@ -15448,17 +15448,17 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.008,
-    "p_playoffs": 0.8718,
-    "p_home": 0.2454,
+    "p_playoffs": 0.861,
+    "p_home": 0.2422,
     "mean_seed": 20.0,
     "mean_psr": 0.527,
     "round_probabilities": {
-     "R32": 0.8718,
-     "R16": 0.248,
-     "QF": 0.0594,
-     "SF": 0.0108,
-     "F": 0.002,
-     "Champ": 0.0
+     "R32": 0.861,
+     "R16": 0.2544,
+     "QF": 0.0576,
+     "SF": 0.0092,
+     "F": 0.0014,
+     "Champ": 0.0002
     }
    },
    "fixtures": []
@@ -15508,12 +15508,12 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0246,
+    "p_playoffs": 0.0352,
     "p_home": 0.0008,
     "mean_seed": 28.6,
     "mean_psr": 0.4109,
     "round_probabilities": {
-     "R32": 0.0246,
+     "R32": 0.0352,
      "R16": 0.0006,
      "QF": 0.0,
      "SF": 0.0,
@@ -15567,17 +15567,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0024,
-    "p_playoffs": 0.5002,
-    "p_home": 0.0502,
-    "mean_seed": 24.8,
+    "p_playoffs": 0.4986,
+    "p_home": 0.0486,
+    "mean_seed": 25.1,
     "mean_psr": 0.4539,
     "round_probabilities": {
-     "R32": 0.5002,
-     "R16": 0.2106,
-     "QF": 0.0784,
-     "SF": 0.0268,
-     "F": 0.006,
-     "Champ": 0.0004
+     "R32": 0.4986,
+     "R16": 0.2122,
+     "QF": 0.084,
+     "SF": 0.0276,
+     "F": 0.0066,
+     "Champ": 0.0002
     }
    },
    "fixtures": []
@@ -15626,17 +15626,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0054,
-    "p_playoffs": 0.7422,
-    "p_home": 0.109,
-    "mean_seed": 23.4,
-    "mean_psr": 0.4864,
+    "p_playoffs": 0.746,
+    "p_home": 0.1092,
+    "mean_seed": 23.3,
+    "mean_psr": 0.4865,
     "round_probabilities": {
-     "R32": 0.7422,
-     "R16": 0.3378,
-     "QF": 0.13,
-     "SF": 0.0416,
-     "F": 0.0102,
-     "Champ": 0.0012
+     "R32": 0.746,
+     "R16": 0.334,
+     "QF": 0.1262,
+     "SF": 0.0394,
+     "F": 0.0124,
+     "Champ": 0.0014
     }
    },
    "fixtures": []
@@ -15689,11 +15689,11 @@
     "mean_psr": 0.5538,
     "round_probabilities": {
      "R32": 0.978,
-     "R16": 0.5242,
-     "QF": 0.1788,
-     "SF": 0.0542,
-     "F": 0.0132,
-     "Champ": 0.0026
+     "R16": 0.5236,
+     "QF": 0.1802,
+     "SF": 0.0574,
+     "F": 0.0148,
+     "Champ": 0.002
     }
    },
    "fixtures": []
@@ -15750,11 +15750,11 @@
     "mean_psr": 0.594,
     "round_probabilities": {
      "R32": 0.9998,
-     "R16": 0.6762,
-     "QF": 0.2902,
-     "SF": 0.1006,
-     "F": 0.0312,
-     "Champ": 0.0094
+     "R16": 0.6786,
+     "QF": 0.2918,
+     "SF": 0.1004,
+     "F": 0.032,
+     "Champ": 0.0096
     }
    },
    "fixtures": []
@@ -15807,10 +15807,10 @@
     "mean_psr": 0.4621,
     "round_probabilities": {
      "R32": 0.2964,
-     "R16": 0.081,
-     "QF": 0.0166,
+     "R16": 0.0774,
+     "QF": 0.0152,
      "SF": 0.0024,
-     "F": 0.0008,
+     "F": 0.0004,
      "Champ": 0.0
     }
    },
@@ -16024,14 +16024,14 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0962,
+    "p_playoffs": 0.1048,
     "p_home": 0.0014,
-    "mean_seed": 28.2,
+    "mean_seed": 27.9,
     "mean_psr": 0.4268,
     "round_probabilities": {
-     "R32": 0.0962,
-     "R16": 0.0042,
-     "QF": 0.0002,
+     "R32": 0.1048,
+     "R16": 0.0064,
+     "QF": 0.0004,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -16083,16 +16083,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.038,
-    "p_playoffs": 0.7006,
-    "p_home": 0.2248,
+    "p_playoffs": 0.6986,
+    "p_home": 0.2244,
     "mean_seed": 21.1,
     "mean_psr": 0.5075,
     "round_probabilities": {
-     "R32": 0.7006,
-     "R16": 0.1772,
-     "QF": 0.0378,
-     "SF": 0.0068,
-     "F": 0.0006,
+     "R32": 0.6986,
+     "R16": 0.185,
+     "QF": 0.0402,
+     "SF": 0.0078,
+     "F": 0.0004,
      "Champ": 0.0
     }
    },
@@ -16139,12 +16139,12 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0018,
+    "p_playoffs": 0.0022,
     "p_home": 0.0,
-    "mean_seed": 29.8,
+    "mean_seed": 30.3,
     "mean_psr": 0.363,
     "round_probabilities": {
-     "R32": 0.0018,
+     "R32": 0.0022,
      "R16": 0.0,
      "QF": 0.0,
      "SF": 0.0,
@@ -16197,17 +16197,17 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0088,
-    "p_playoffs": 0.8022,
-    "p_home": 0.1512,
+    "p_playoffs": 0.8004,
+    "p_home": 0.1506,
     "mean_seed": 22.1,
     "mean_psr": 0.4644,
     "round_probabilities": {
-     "R32": 0.8022,
-     "R16": 0.3754,
-     "QF": 0.1478,
-     "SF": 0.0494,
+     "R32": 0.8004,
+     "R16": 0.376,
+     "QF": 0.1468,
+     "SF": 0.0496,
      "F": 0.0136,
-     "Champ": 0.0034
+     "Champ": 0.0038
     }
    },
    "fixtures": []
@@ -16264,11 +16264,11 @@
     "mean_psr": 0.5911,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.6612,
-     "QF": 0.2644,
+     "R16": 0.6624,
+     "QF": 0.2654,
      "SF": 0.0846,
-     "F": 0.0238,
-     "Champ": 0.0046
+     "F": 0.0236,
+     "Champ": 0.0048
     }
    },
    "fixtures": []
@@ -16317,12 +16317,12 @@
     "p_region_champion": 0.0,
     "p_playoffs": 0.0282,
     "p_home": 0.0006,
-    "mean_seed": 27.5,
+    "mean_seed": 27.7,
     "mean_psr": 0.3891,
     "round_probabilities": {
      "R32": 0.0282,
-     "R16": 0.0066,
-     "QF": 0.001,
+     "R16": 0.007,
+     "QF": 0.0012,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -16374,14 +16374,14 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0006,
-    "p_playoffs": 0.1152,
-    "p_home": 0.0084,
-    "mean_seed": 25.2,
-    "mean_psr": 0.4418,
+    "p_playoffs": 0.1226,
+    "p_home": 0.0082,
+    "mean_seed": 25.5,
+    "mean_psr": 0.4419,
     "round_probabilities": {
-     "R32": 0.1152,
-     "R16": 0.0066,
-     "QF": 0.0002,
+     "R32": 0.1226,
+     "R16": 0.0058,
+     "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -16437,10 +16437,10 @@
     "mean_psr": 0.547,
     "round_probabilities": {
      "R32": 0.9718,
-     "R16": 0.485,
-     "QF": 0.1502,
-     "SF": 0.0422,
-     "F": 0.0082,
+     "R16": 0.481,
+     "QF": 0.1532,
+     "SF": 0.0436,
+     "F": 0.0094,
      "Champ": 0.0014
     }
    },
@@ -16489,14 +16489,14 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0018,
-    "p_playoffs": 0.1352,
+    "p_playoffs": 0.134,
     "p_home": 0.0046,
-    "mean_seed": 27.1,
+    "mean_seed": 27.2,
     "mean_psr": 0.4212,
     "round_probabilities": {
-     "R32": 0.1352,
-     "R16": 0.0058,
-     "QF": 0.0002,
+     "R32": 0.134,
+     "R16": 0.0054,
+     "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -16552,10 +16552,10 @@
     "mean_psr": 0.5473,
     "round_probabilities": {
      "R32": 0.9926,
-     "R16": 0.5002,
-     "QF": 0.1566,
-     "SF": 0.0392,
-     "F": 0.0096,
+     "R16": 0.4984,
+     "QF": 0.153,
+     "SF": 0.039,
+     "F": 0.0082,
      "Champ": 0.0004
     }
    },
@@ -16605,16 +16605,16 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0654,
-    "p_playoffs": 0.908,
-    "p_home": 0.3374,
-    "mean_seed": 19.2,
+    "p_playoffs": 0.9118,
+    "p_home": 0.3386,
+    "mean_seed": 19.1,
     "mean_psr": 0.5268,
     "round_probabilities": {
-     "R32": 0.908,
-     "R16": 0.4116,
-     "QF": 0.1498,
-     "SF": 0.0462,
-     "F": 0.011,
+     "R32": 0.9118,
+     "R16": 0.4252,
+     "QF": 0.1586,
+     "SF": 0.0458,
+     "F": 0.0084,
      "Champ": 0.0006
     }
    },
@@ -16684,16 +16684,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0458,
-    "p_playoffs": 0.5358,
-    "p_home": 0.1296,
-    "mean_seed": 21.6,
+    "p_playoffs": 0.5324,
+    "p_home": 0.1298,
+    "mean_seed": 21.4,
     "mean_psr": 0.487,
     "round_probabilities": {
-     "R32": 0.5358,
-     "R16": 0.1186,
-     "QF": 0.023,
-     "SF": 0.004,
-     "F": 0.0002,
+     "R32": 0.5324,
+     "R16": 0.127,
+     "QF": 0.0256,
+     "SF": 0.0026,
+     "F": 0.0,
      "Champ": 0.0
     }
    },
@@ -16741,16 +16741,16 @@
     "bracket": "A",
     "p_region_champion": 0.68,
     "p_playoffs": 1.0,
-    "p_home": 0.9996,
+    "p_home": 0.9998,
     "mean_seed": 4.8,
     "mean_psr": 0.6317,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.998,
-     "QF": 0.8808,
-     "SF": 0.5908,
-     "F": 0.3218,
-     "Champ": 0.1376
+     "R16": 0.9976,
+     "QF": 0.8776,
+     "SF": 0.5846,
+     "F": 0.3162,
+     "Champ": 0.135
     }
    },
    "fixtures": []
@@ -16807,8 +16807,8 @@
     "mean_psr": 0.4138,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.0442,
-     "QF": 0.0044,
+     "R16": 0.0488,
+     "QF": 0.005,
      "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
@@ -16860,17 +16860,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0464,
-    "p_playoffs": 0.8662,
-    "p_home": 0.2664,
-    "mean_seed": 20.5,
+    "p_playoffs": 0.8674,
+    "p_home": 0.2688,
+    "mean_seed": 20.3,
     "mean_psr": 0.5144,
     "round_probabilities": {
-     "R32": 0.8662,
-     "R16": 0.3484,
-     "QF": 0.1096,
-     "SF": 0.0256,
-     "F": 0.0054,
-     "Champ": 0.0006
+     "R32": 0.8674,
+     "R16": 0.3494,
+     "QF": 0.1122,
+     "SF": 0.0328,
+     "F": 0.0072,
+     "Champ": 0.0012
     }
    },
    "fixtures": [
@@ -16937,9 +16937,9 @@
     "mean_psr": 0.4105,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.046,
-     "QF": 0.0024,
-     "SF": 0.0,
+     "R16": 0.0474,
+     "QF": 0.002,
+     "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -16991,16 +16991,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0256,
-    "p_playoffs": 0.4136,
-    "p_home": 0.079,
-    "mean_seed": 22.8,
+    "p_playoffs": 0.426,
+    "p_home": 0.0796,
+    "mean_seed": 22.5,
     "mean_psr": 0.4709,
     "round_probabilities": {
-     "R32": 0.4136,
-     "R16": 0.081,
-     "QF": 0.014,
-     "SF": 0.0018,
-     "F": 0.0,
+     "R32": 0.426,
+     "R16": 0.0914,
+     "QF": 0.0146,
+     "SF": 0.0014,
+     "F": 0.0002,
      "Champ": 0.0
     }
    },
@@ -17050,13 +17050,13 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0622,
-    "p_home": 0.0016,
-    "mean_seed": 27.2,
+    "p_playoffs": 0.0588,
+    "p_home": 0.0018,
+    "mean_seed": 26.8,
     "mean_psr": 0.4264,
     "round_probabilities": {
-     "R32": 0.0622,
-     "R16": 0.002,
+     "R32": 0.0588,
+     "R16": 0.001,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -17106,12 +17106,12 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0168,
+    "p_playoffs": 0.019,
     "p_home": 0.0,
     "mean_seed": 30.9,
     "mean_psr": 0.3961,
     "round_probabilities": {
-     "R32": 0.0168,
+     "R32": 0.019,
      "R16": 0.0,
      "QF": 0.0,
      "SF": 0.0,
@@ -17166,15 +17166,15 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0168,
-    "p_playoffs": 0.382,
-    "p_home": 0.0566,
-    "mean_seed": 23.6,
+    "p_playoffs": 0.3908,
+    "p_home": 0.0594,
+    "mean_seed": 23.1,
     "mean_psr": 0.4644,
     "round_probabilities": {
-     "R32": 0.382,
-     "R16": 0.0742,
-     "QF": 0.0136,
-     "SF": 0.0014,
+     "R32": 0.3908,
+     "R16": 0.0772,
+     "QF": 0.0158,
+     "SF": 0.0024,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -17226,12 +17226,12 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0068,
+    "p_playoffs": 0.0106,
     "p_home": 0.0,
-    "mean_seed": 28.3,
+    "mean_seed": 28.7,
     "mean_psr": 0.3858,
     "round_probabilities": {
-     "R32": 0.0068,
+     "R32": 0.0106,
      "R16": 0.0,
      "QF": 0.0,
      "SF": 0.0,
@@ -17285,15 +17285,15 @@
     "bracket": "AA",
     "p_region_champion": 0.0238,
     "p_playoffs": 0.9506,
-    "p_home": 0.4618,
+    "p_home": 0.462,
     "mean_seed": 17.3,
     "mean_psr": 0.5187,
     "round_probabilities": {
      "R32": 0.9506,
-     "R16": 0.436,
-     "QF": 0.1466,
-     "SF": 0.0412,
-     "F": 0.011,
+     "R16": 0.4374,
+     "QF": 0.145,
+     "SF": 0.042,
+     "F": 0.0104,
      "Champ": 0.0022
     }
    },
@@ -17347,9 +17347,9 @@
     "mean_psr": 0.5182,
     "round_probabilities": {
      "R32": 0.8982,
-     "R16": 0.353,
-     "QF": 0.099,
-     "SF": 0.0236,
+     "R16": 0.356,
+     "QF": 0.0996,
+     "SF": 0.0242,
      "F": 0.0044,
      "Champ": 0.0002
     }
@@ -17400,17 +17400,17 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0002,
-    "p_playoffs": 0.8878,
-    "p_home": 0.0242,
-    "mean_seed": 26.9,
+    "p_playoffs": 0.8974,
+    "p_home": 0.024,
+    "mean_seed": 26.8,
     "mean_psr": 0.4832,
     "round_probabilities": {
-     "R32": 0.8878,
-     "R16": 0.2728,
-     "QF": 0.0808,
-     "SF": 0.0208,
-     "F": 0.0034,
-     "Champ": 0.0002
+     "R32": 0.8974,
+     "R16": 0.2734,
+     "QF": 0.0852,
+     "SF": 0.0222,
+     "F": 0.0032,
+     "Champ": 0.0
     }
    },
    "fixtures": []
@@ -17458,17 +17458,17 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0282,
-    "p_playoffs": 0.8722,
-    "p_home": 0.3102,
+    "p_playoffs": 0.8724,
+    "p_home": 0.3112,
     "mean_seed": 19.3,
     "mean_psr": 0.4943,
     "round_probabilities": {
-     "R32": 0.8722,
-     "R16": 0.3662,
-     "QF": 0.1128,
+     "R32": 0.8724,
+     "R16": 0.3722,
+     "QF": 0.114,
      "SF": 0.0274,
      "F": 0.0054,
-     "Champ": 0.0006
+     "Champ": 0.0004
     }
    },
    "fixtures": []
@@ -17515,15 +17515,15 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.001,
-    "p_playoffs": 0.0814,
+    "p_playoffs": 0.0812,
     "p_home": 0.0026,
-    "mean_seed": 26.9,
+    "mean_seed": 27.2,
     "mean_psr": 0.41,
     "round_probabilities": {
-     "R32": 0.0814,
-     "R16": 0.0118,
-     "QF": 0.002,
-     "SF": 0.0002,
+     "R32": 0.0812,
+     "R16": 0.011,
+     "QF": 0.0018,
+     "SF": 0.0004,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -17575,13 +17575,13 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0284,
+    "p_playoffs": 0.028,
     "p_home": 0.0002,
-    "mean_seed": 28.7,
+    "mean_seed": 28.4,
     "mean_psr": 0.3975,
     "round_probabilities": {
-     "R32": 0.0284,
-     "R16": 0.0008,
+     "R32": 0.028,
+     "R16": 0.0002,
      "QF": 0.0002,
      "SF": 0.0,
      "F": 0.0,
@@ -17638,11 +17638,11 @@
     "mean_psr": 0.6174,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.9906,
+     "R16": 0.9908,
      "QF": 0.81,
-     "SF": 0.4154,
-     "F": 0.2002,
-     "Champ": 0.0786
+     "SF": 0.4164,
+     "F": 0.1976,
+     "Champ": 0.0778
     }
    },
    "fixtures": []
@@ -17692,16 +17692,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.001,
-    "p_playoffs": 0.662,
-    "p_home": 0.0702,
-    "mean_seed": 24.0,
+    "p_playoffs": 0.6632,
+    "p_home": 0.0696,
+    "mean_seed": 23.9,
     "mean_psr": 0.4965,
     "round_probabilities": {
-     "R32": 0.662,
-     "R16": 0.0946,
-     "QF": 0.0146,
-     "SF": 0.0012,
-     "F": 0.0002,
+     "R32": 0.6632,
+     "R16": 0.101,
+     "QF": 0.0138,
+     "SF": 0.002,
+     "F": 0.0004,
      "Champ": 0.0
     }
    },
@@ -17752,15 +17752,15 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0012,
-    "p_playoffs": 0.6528,
-    "p_home": 0.076,
-    "mean_seed": 23.5,
+    "p_playoffs": 0.6384,
+    "p_home": 0.0744,
+    "mean_seed": 23.4,
     "mean_psr": 0.4958,
     "round_probabilities": {
-     "R32": 0.6528,
-     "R16": 0.112,
-     "QF": 0.0164,
-     "SF": 0.0004,
+     "R32": 0.6384,
+     "R16": 0.1024,
+     "QF": 0.0152,
+     "SF": 0.0012,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -17812,13 +17812,13 @@
    "playoff_odds": {
     "bracket": "AAAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.005,
+    "p_playoffs": 0.0082,
     "p_home": 0.0,
-    "mean_seed": 28.0,
+    "mean_seed": 28.6,
     "mean_psr": 0.382,
     "round_probabilities": {
-     "R32": 0.005,
-     "R16": 0.0002,
+     "R32": 0.0082,
+     "R16": 0.0,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -17870,15 +17870,15 @@
     "p_region_champion": 0.9374,
     "p_playoffs": 1.0,
     "p_home": 0.9902,
-    "mean_seed": 4.8,
+    "mean_seed": 4.7,
     "mean_psr": 0.6424,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.4832,
-     "QF": 0.1518,
-     "SF": 0.0312,
-     "F": 0.0046,
-     "Champ": 0.0002
+     "R16": 0.4804,
+     "QF": 0.139,
+     "SF": 0.028,
+     "F": 0.0034,
+     "Champ": 0.0
     }
    },
    "fixtures": []
@@ -17927,16 +17927,16 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0102,
-    "p_playoffs": 0.4404,
-    "p_home": 0.0726,
+    "p_playoffs": 0.4462,
+    "p_home": 0.0724,
     "mean_seed": 24.2,
     "mean_psr": 0.4688,
     "round_probabilities": {
-     "R32": 0.4404,
+     "R32": 0.4462,
      "R16": 0.0678,
-     "QF": 0.0116,
-     "SF": 0.0014,
-     "F": 0.0002,
+     "QF": 0.0146,
+     "SF": 0.0018,
+     "F": 0.0004,
      "Champ": 0.0
     }
    },
@@ -17986,16 +17986,16 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0168,
-    "p_playoffs": 0.7554,
-    "p_home": 0.1412,
-    "mean_seed": 22.9,
+    "p_playoffs": 0.7612,
+    "p_home": 0.1404,
+    "mean_seed": 22.7,
     "mean_psr": 0.4907,
     "round_probabilities": {
-     "R32": 0.7554,
-     "R16": 0.2356,
-     "QF": 0.0654,
-     "SF": 0.0148,
-     "F": 0.0034,
+     "R32": 0.7612,
+     "R16": 0.2514,
+     "QF": 0.0676,
+     "SF": 0.0144,
+     "F": 0.0032,
      "Champ": 0.0002
     }
    },
@@ -18054,15 +18054,15 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.005,
-    "p_playoffs": 0.1192,
+    "p_playoffs": 0.118,
     "p_home": 0.0168,
-    "mean_seed": 24.6,
+    "mean_seed": 25.0,
     "mean_psr": 0.4017,
     "round_probabilities": {
-     "R32": 0.1192,
-     "R16": 0.0148,
-     "QF": 0.0032,
-     "SF": 0.0008,
+     "R32": 0.118,
+     "R16": 0.0146,
+     "QF": 0.0028,
+     "SF": 0.0006,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -18112,15 +18112,15 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0024,
-    "p_playoffs": 0.545,
-    "p_home": 0.0418,
-    "mean_seed": 25.1,
+    "p_playoffs": 0.5442,
+    "p_home": 0.0416,
+    "mean_seed": 25.2,
     "mean_psr": 0.4275,
     "round_probabilities": {
-     "R32": 0.545,
-     "R16": 0.1704,
-     "QF": 0.0542,
-     "SF": 0.0118,
+     "R32": 0.5442,
+     "R16": 0.1696,
+     "QF": 0.054,
+     "SF": 0.0116,
      "F": 0.0008,
      "Champ": 0.0
     }
@@ -18174,11 +18174,11 @@
     "mean_psr": 0.6023,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.9856,
+     "R16": 0.9852,
      "QF": 0.7546,
-     "SF": 0.387,
-     "F": 0.156,
-     "Champ": 0.0618
+     "SF": 0.3834,
+     "F": 0.1544,
+     "Champ": 0.0602
     }
    },
    "fixtures": []
@@ -18226,16 +18226,16 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0156,
-    "p_playoffs": 0.7644,
-    "p_home": 0.1874,
+    "p_playoffs": 0.7642,
+    "p_home": 0.1878,
     "mean_seed": 21.4,
     "mean_psr": 0.4688,
     "round_probabilities": {
-     "R32": 0.7644,
+     "R32": 0.7642,
      "R16": 0.2552,
-     "QF": 0.0746,
-     "SF": 0.0146,
-     "F": 0.0012,
+     "QF": 0.0744,
+     "SF": 0.0148,
+     "F": 0.0018,
      "Champ": 0.0
     }
    },
@@ -18284,16 +18284,16 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0604,
-    "p_playoffs": 0.905,
-    "p_home": 0.3686,
+    "p_playoffs": 0.9048,
+    "p_home": 0.3688,
     "mean_seed": 18.4,
     "mean_psr": 0.5057,
     "round_probabilities": {
-     "R32": 0.905,
-     "R16": 0.358,
-     "QF": 0.0926,
-     "SF": 0.0184,
-     "F": 0.0028,
+     "R32": 0.9048,
+     "R16": 0.356,
+     "QF": 0.0914,
+     "SF": 0.0186,
+     "F": 0.003,
      "Champ": 0.0004
     }
    },
@@ -18344,13 +18344,13 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.018,
+    "p_playoffs": 0.019,
     "p_home": 0.0004,
-    "mean_seed": 28.7,
+    "mean_seed": 28.3,
     "mean_psr": 0.3863,
     "round_probabilities": {
-     "R32": 0.018,
-     "R16": 0.0008,
+     "R32": 0.019,
+     "R16": 0.0006,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -18402,15 +18402,15 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.069,
-    "p_playoffs": 0.8934,
-    "p_home": 0.3524,
+    "p_playoffs": 0.8938,
+    "p_home": 0.3538,
     "mean_seed": 18.4,
     "mean_psr": 0.5031,
     "round_probabilities": {
-     "R32": 0.8934,
-     "R16": 0.3488,
-     "QF": 0.0946,
-     "SF": 0.0204,
+     "R32": 0.8938,
+     "R16": 0.3506,
+     "QF": 0.097,
+     "SF": 0.0214,
      "F": 0.002,
      "Champ": 0.0002
     }
@@ -18461,15 +18461,15 @@
     "bracket": "AA",
     "p_region_champion": 0.0622,
     "p_playoffs": 0.8846,
-    "p_home": 0.3448,
-    "mean_seed": 18.7,
+    "p_home": 0.3454,
+    "mean_seed": 18.6,
     "mean_psr": 0.5002,
     "round_probabilities": {
      "R32": 0.8846,
-     "R16": 0.3468,
-     "QF": 0.0872,
-     "SF": 0.0202,
-     "F": 0.0038,
+     "R16": 0.349,
+     "QF": 0.0882,
+     "SF": 0.0194,
+     "F": 0.0034,
      "Champ": 0.0002
     }
    },
@@ -18517,15 +18517,15 @@
     "p_region_champion": 0.4938,
     "p_playoffs": 1.0,
     "p_home": 0.9818,
-    "mean_seed": 8.0,
+    "mean_seed": 8.1,
     "mean_psr": 0.5859,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.9808,
-     "QF": 0.6918,
-     "SF": 0.3424,
-     "F": 0.1176,
-     "Champ": 0.0364
+     "R16": 0.9814,
+     "QF": 0.6924,
+     "SF": 0.3436,
+     "F": 0.1182,
+     "Champ": 0.038
     }
    },
    "fixtures": []
@@ -18576,15 +18576,15 @@
     "bracket": "AAA",
     "p_region_champion": 0.1524,
     "p_playoffs": 0.9998,
-    "p_home": 0.9482,
-    "mean_seed": 7.7,
+    "p_home": 0.9456,
+    "mean_seed": 7.8,
     "mean_psr": 0.6112,
     "round_probabilities": {
      "R32": 0.9998,
-     "R16": 0.4138,
-     "QF": 0.0902,
-     "SF": 0.0134,
-     "F": 0.0012,
+     "R16": 0.4332,
+     "QF": 0.0974,
+     "SF": 0.017,
+     "F": 0.002,
      "Champ": 0.0002
     }
    },
@@ -18698,7 +18698,7 @@
     "mean_psr": 0.4137,
     "round_probabilities": {
      "R32": 0.0808,
-     "R16": 0.0128,
+     "R16": 0.0138,
      "QF": 0.0018,
      "SF": 0.0,
      "F": 0.0,
@@ -18760,17 +18760,17 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.009,
-    "p_playoffs": 0.6874,
+    "p_playoffs": 0.6872,
     "p_home": 0.1214,
-    "mean_seed": 22.9,
+    "mean_seed": 22.8,
     "mean_psr": 0.4521,
     "round_probabilities": {
-     "R32": 0.6874,
-     "R16": 0.1978,
+     "R32": 0.6872,
+     "R16": 0.1974,
      "QF": 0.0498,
-     "SF": 0.0104,
+     "SF": 0.0108,
      "F": 0.001,
-     "Champ": 0.0002
+     "Champ": 0.0
     }
    },
    "fixtures": []
@@ -18827,8 +18827,8 @@
     "mean_psr": 0.3818,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.0306,
-     "QF": 0.0024,
+     "R16": 0.0348,
+     "QF": 0.0022,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -18879,15 +18879,15 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0092,
-    "p_playoffs": 0.6852,
-    "p_home": 0.131,
+    "p_playoffs": 0.6858,
+    "p_home": 0.132,
     "mean_seed": 22.6,
     "mean_psr": 0.4522,
     "round_probabilities": {
-     "R32": 0.6852,
+     "R32": 0.6858,
      "R16": 0.2018,
-     "QF": 0.054,
-     "SF": 0.0098,
+     "QF": 0.0538,
+     "SF": 0.0096,
      "F": 0.001,
      "Champ": 0.0002
     }
@@ -18943,8 +18943,8 @@
     "mean_psr": 0.4875,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.0296,
-     "QF": 0.0008,
+     "R16": 0.0292,
+     "QF": 0.001,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -18993,16 +18993,16 @@
     "bracket": "A",
     "p_region_champion": 0.4154,
     "p_playoffs": 1.0,
-    "p_home": 0.9706,
+    "p_home": 0.9708,
     "mean_seed": 8.9,
     "mean_psr": 0.5733,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.9714,
-     "QF": 0.6424,
-     "SF": 0.2924,
-     "F": 0.0992,
-     "Champ": 0.028
+     "R16": 0.9724,
+     "QF": 0.6392,
+     "SF": 0.2934,
+     "F": 0.1008,
+     "Champ": 0.0276
     }
    },
    "fixtures": [
@@ -19069,8 +19069,8 @@
     "mean_psr": 0.3749,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.0204,
-     "QF": 0.0006,
+     "R16": 0.0228,
+     "QF": 0.0004,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -19122,13 +19122,13 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.008,
+    "p_playoffs": 0.0086,
     "p_home": 0.0002,
-    "mean_seed": 27.4,
+    "mean_seed": 27.5,
     "mean_psr": 0.3855,
     "round_probabilities": {
-     "R32": 0.008,
-     "R16": 0.0,
+     "R32": 0.0086,
+     "R16": 0.0002,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -19180,17 +19180,17 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.019,
-    "p_playoffs": 0.8924,
+    "p_playoffs": 0.8926,
     "p_home": 0.3186,
     "mean_seed": 19.3,
     "mean_psr": 0.4983,
     "round_probabilities": {
-     "R32": 0.8924,
-     "R16": 0.2912,
-     "QF": 0.0716,
-     "SF": 0.0116,
+     "R32": 0.8926,
+     "R16": 0.291,
+     "QF": 0.0708,
+     "SF": 0.0114,
      "F": 0.0026,
-     "Champ": 0.0008
+     "Champ": 0.001
     }
    },
    "fixtures": []
@@ -19238,13 +19238,13 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0084,
+    "p_playoffs": 0.0076,
     "p_home": 0.0,
-    "mean_seed": 29.4,
+    "mean_seed": 29.1,
     "mean_psr": 0.3605,
     "round_probabilities": {
-     "R32": 0.0084,
-     "R16": 0.0004,
+     "R32": 0.0076,
+     "R16": 0.0002,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -19297,14 +19297,14 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0012,
-    "p_playoffs": 0.2174,
+    "p_playoffs": 0.217,
     "p_home": 0.017,
     "mean_seed": 26.7,
     "mean_psr": 0.4327,
     "round_probabilities": {
-     "R32": 0.2174,
-     "R16": 0.0168,
-     "QF": 0.0022,
+     "R32": 0.217,
+     "R16": 0.017,
+     "QF": 0.0024,
      "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
@@ -19356,12 +19356,12 @@
    "playoff_odds": {
     "bracket": "AAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.004,
+    "p_playoffs": 0.005,
     "p_home": 0.0,
-    "mean_seed": 27.4,
+    "mean_seed": 28.2,
     "mean_psr": 0.3772,
     "round_probabilities": {
-     "R32": 0.004,
+     "R32": 0.005,
      "R16": 0.0,
      "QF": 0.0,
      "SF": 0.0,
@@ -19414,15 +19414,15 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0074,
-    "p_playoffs": 0.8666,
+    "p_playoffs": 0.8668,
     "p_home": 0.261,
     "mean_seed": 20.2,
     "mean_psr": 0.4885,
     "round_probabilities": {
-     "R32": 0.8666,
-     "R16": 0.2324,
-     "QF": 0.0476,
-     "SF": 0.0078,
+     "R32": 0.8668,
+     "R16": 0.2334,
+     "QF": 0.0486,
+     "SF": 0.0074,
      "F": 0.0004,
      "Champ": 0.0
     }
@@ -19486,11 +19486,11 @@
     "p_region_champion": 0.0,
     "p_playoffs": 0.0178,
     "p_home": 0.0,
-    "mean_seed": 27.7,
+    "mean_seed": 27.4,
     "mean_psr": 0.4075,
     "round_probabilities": {
      "R32": 0.0178,
-     "R16": 0.0012,
+     "R16": 0.0014,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -19544,13 +19544,13 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0006,
-    "p_playoffs": 0.0486,
-    "p_home": 0.0022,
-    "mean_seed": 25.7,
+    "p_playoffs": 0.0478,
+    "p_home": 0.003,
+    "mean_seed": 25.5,
     "mean_psr": 0.3936,
     "round_probabilities": {
-     "R32": 0.0486,
-     "R16": 0.0034,
+     "R32": 0.0478,
+     "R16": 0.004,
      "QF": 0.0004,
      "SF": 0.0,
      "F": 0.0,
@@ -19602,15 +19602,15 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0012,
-    "p_playoffs": 0.4928,
+    "p_playoffs": 0.4922,
     "p_home": 0.0568,
-    "mean_seed": 24.4,
+    "mean_seed": 24.5,
     "mean_psr": 0.4208,
     "round_probabilities": {
-     "R32": 0.4928,
+     "R32": 0.4922,
      "R16": 0.0996,
-     "QF": 0.0192,
-     "SF": 0.0034,
+     "QF": 0.019,
+     "SF": 0.0036,
      "F": 0.0004,
      "Champ": 0.0
     }
@@ -19661,15 +19661,15 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0098,
+    "p_playoffs": 0.01,
     "p_home": 0.0,
-    "mean_seed": 28.1,
+    "mean_seed": 28.6,
     "mean_psr": 0.3495,
     "round_probabilities": {
-     "R32": 0.0098,
-     "R16": 0.0012,
-     "QF": 0.0002,
-     "SF": 0.0,
+     "R32": 0.01,
+     "R16": 0.002,
+     "QF": 0.0004,
+     "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -19717,12 +19717,12 @@
    "playoff_odds": {
     "bracket": "AAAAAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0004,
+    "p_playoffs": 0.0006,
     "p_home": 0.0,
-    "mean_seed": 32.0,
+    "mean_seed": 31.7,
     "mean_psr": 0.348,
     "round_probabilities": {
-     "R32": 0.0004,
+     "R32": 0.0006,
      "R16": 0.0,
      "QF": 0.0,
      "SF": 0.0,
@@ -19776,13 +19776,13 @@
     "bracket": "AA",
     "p_region_champion": 0.0026,
     "p_playoffs": 0.7994,
-    "p_home": 0.1584,
+    "p_home": 0.1586,
     "mean_seed": 22.1,
     "mean_psr": 0.4678,
     "round_probabilities": {
      "R32": 0.7994,
-     "R16": 0.1558,
-     "QF": 0.02,
+     "R16": 0.1566,
+     "QF": 0.0198,
      "SF": 0.0036,
      "F": 0.0002,
      "Champ": 0.0
@@ -19843,15 +19843,15 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0012,
-    "p_playoffs": 0.6848,
-    "p_home": 0.0896,
+    "p_playoffs": 0.6852,
+    "p_home": 0.0898,
     "mean_seed": 23.8,
     "mean_psr": 0.4492,
     "round_probabilities": {
-     "R32": 0.6848,
+     "R32": 0.6852,
      "R16": 0.136,
      "QF": 0.0246,
-     "SF": 0.0024,
+     "SF": 0.0022,
      "F": 0.0002,
      "Champ": 0.0
     }
@@ -19905,10 +19905,10 @@
     "p_playoffs": 1.0,
     "p_home": 0.0,
     "mean_seed": 27.6,
-    "mean_psr": 0.4236,
+    "mean_psr": 0.4237,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.0052,
+     "R16": 0.005,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -19961,15 +19961,15 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0242,
+    "p_playoffs": 0.0244,
     "p_home": 0.0,
-    "mean_seed": 28.3,
+    "mean_seed": 28.4,
     "mean_psr": 0.3776,
     "round_probabilities": {
-     "R32": 0.0242,
-     "R16": 0.0026,
-     "QF": 0.0004,
-     "SF": 0.0,
+     "R32": 0.0244,
+     "R16": 0.003,
+     "QF": 0.0006,
+     "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -20019,14 +20019,14 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0054,
-    "p_playoffs": 0.4996,
-    "p_home": 0.0502,
+    "p_playoffs": 0.5,
+    "p_home": 0.0504,
     "mean_seed": 24.7,
     "mean_psr": 0.4221,
     "round_probabilities": {
-     "R32": 0.4996,
-     "R16": 0.077,
-     "QF": 0.0098,
+     "R32": 0.5,
+     "R16": 0.0792,
+     "QF": 0.0102,
      "SF": 0.0014,
      "F": 0.0002,
      "Champ": 0.0
@@ -20080,10 +20080,10 @@
     "mean_psr": 0.5007,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.8658,
-     "QF": 0.3014,
-     "SF": 0.095,
-     "F": 0.0186,
+     "R16": 0.8674,
+     "QF": 0.3004,
+     "SF": 0.0946,
+     "F": 0.0198,
      "Champ": 0.0034
     }
    },
@@ -20130,16 +20130,16 @@
     "bracket": "A",
     "p_region_champion": 0.687,
     "p_playoffs": 1.0,
-    "p_home": 0.996,
+    "p_home": 0.9958,
     "mean_seed": 5.9,
     "mean_psr": 0.6174,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.9696,
-     "QF": 0.5852,
-     "SF": 0.169,
-     "F": 0.024,
-     "Champ": 0.004
+     "R16": 0.9694,
+     "QF": 0.5868,
+     "SF": 0.1684,
+     "F": 0.0262,
+     "Champ": 0.0044
     }
    },
    "fixtures": []
@@ -20192,9 +20192,9 @@
     "mean_psr": 0.4298,
     "round_probabilities": {
      "R32": 0.2196,
-     "R16": 0.0134,
-     "QF": 0.0014,
-     "SF": 0.0002,
+     "R16": 0.0142,
+     "QF": 0.0006,
+     "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -20304,14 +20304,14 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0082,
-    "p_playoffs": 0.9456,
-    "p_home": 0.5422,
-    "mean_seed": 16.0,
+    "p_playoffs": 0.9444,
+    "p_home": 0.54,
+    "mean_seed": 16.1,
     "mean_psr": 0.5452,
     "round_probabilities": {
-     "R32": 0.9456,
-     "R16": 0.165,
-     "QF": 0.0104,
+     "R32": 0.9444,
+     "R16": 0.1638,
+     "QF": 0.0112,
      "SF": 0.0006,
      "F": 0.0,
      "Champ": 0.0
@@ -20367,7 +20367,7 @@
     "mean_psr": 0.3505,
     "round_probabilities": {
      "R32": 0.0052,
-     "R16": 0.0,
+     "R16": 0.0002,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -20434,9 +20434,9 @@
     "mean_psr": 0.4037,
     "round_probabilities": {
      "R32": 0.0982,
-     "R16": 0.0096,
-     "QF": 0.0018,
-     "SF": 0.0002,
+     "R16": 0.0088,
+     "QF": 0.0014,
+     "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -20484,15 +20484,15 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0338,
-    "p_playoffs": 0.8272,
-    "p_home": 0.3322,
-    "mean_seed": 19.0,
+    "p_playoffs": 0.825,
+    "p_home": 0.3336,
+    "mean_seed": 19.1,
     "mean_psr": 0.5158,
     "round_probabilities": {
-     "R32": 0.8272,
-     "R16": 0.1212,
-     "QF": 0.0084,
-     "SF": 0.0008,
+     "R32": 0.825,
+     "R16": 0.1224,
+     "QF": 0.0066,
+     "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -20542,14 +20542,14 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.001,
-    "p_playoffs": 0.2998,
-    "p_home": 0.0156,
+    "p_playoffs": 0.3,
+    "p_home": 0.0158,
     "mean_seed": 26.1,
     "mean_psr": 0.394,
     "round_probabilities": {
-     "R32": 0.2998,
+     "R32": 0.3,
      "R16": 0.0302,
-     "QF": 0.0034,
+     "QF": 0.0032,
      "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
@@ -20603,13 +20603,13 @@
     "p_region_champion": 0.0,
     "p_playoffs": 0.054,
     "p_home": 0.0004,
-    "mean_seed": 28.0,
+    "mean_seed": 27.9,
     "mean_psr": 0.385,
     "round_probabilities": {
      "R32": 0.054,
-     "R16": 0.003,
-     "QF": 0.0002,
-     "SF": 0.0,
+     "R16": 0.005,
+     "QF": 0.0008,
+     "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -20671,13 +20671,13 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0014,
+    "p_playoffs": 0.002,
     "p_home": 0.0,
-    "mean_seed": 28.0,
+    "mean_seed": 29.7,
     "mean_psr": 0.3753,
     "round_probabilities": {
-     "R32": 0.0014,
-     "R16": 0.0,
+     "R32": 0.002,
+     "R16": 0.0002,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -20730,13 +20730,13 @@
     "bracket": "AA",
     "p_region_champion": 0.0,
     "p_playoffs": 0.373,
-    "p_home": 0.0104,
+    "p_home": 0.0106,
     "mean_seed": 26.7,
     "mean_psr": 0.4043,
     "round_probabilities": {
      "R32": 0.373,
      "R16": 0.0302,
-     "QF": 0.0028,
+     "QF": 0.003,
      "SF": 0.0004,
      "F": 0.0,
      "Champ": 0.0
@@ -20785,15 +20785,15 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0268,
-    "p_playoffs": 0.758,
-    "p_home": 0.247,
+    "p_playoffs": 0.776,
+    "p_home": 0.2666,
     "mean_seed": 20.2,
     "mean_psr": 0.5056,
     "round_probabilities": {
-     "R32": 0.758,
-     "R16": 0.095,
-     "QF": 0.0068,
-     "SF": 0.0,
+     "R32": 0.776,
+     "R16": 0.0918,
+     "QF": 0.005,
+     "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -20852,9 +20852,9 @@
     "mean_psr": 0.4898,
     "round_probabilities": {
      "R32": 0.9432,
-     "R16": 0.106,
+     "R16": 0.1064,
      "QF": 0.0062,
-     "SF": 0.0006,
+     "SF": 0.0004,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -20902,16 +20902,16 @@
     "bracket": "A",
     "p_region_champion": 0.309,
     "p_playoffs": 1.0,
-    "p_home": 0.9638,
+    "p_home": 0.964,
     "mean_seed": 8.8,
     "mean_psr": 0.5734,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.8806,
-     "QF": 0.3632,
-     "SF": 0.0836,
-     "F": 0.0092,
-     "Champ": 0.0006
+     "R16": 0.8804,
+     "QF": 0.3638,
+     "SF": 0.0832,
+     "F": 0.0096,
+     "Champ": 0.0004
     }
    },
    "fixtures": []
@@ -20960,12 +20960,12 @@
     "p_region_champion": 0.0,
     "p_playoffs": 0.06,
     "p_home": 0.0004,
-    "mean_seed": 30.3,
+    "mean_seed": 30.4,
     "mean_psr": 0.3976,
     "round_probabilities": {
      "R32": 0.06,
-     "R16": 0.0016,
-     "QF": 0.0004,
+     "R16": 0.0028,
+     "QF": 0.0006,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -21015,16 +21015,16 @@
     "bracket": "A",
     "p_region_champion": 0.0026,
     "p_playoffs": 1.0,
-    "p_home": 0.7202,
-    "mean_seed": 15.2,
+    "p_home": 0.717,
+    "mean_seed": 15.1,
     "mean_psr": 0.4809,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.7462,
-     "QF": 0.1494,
-     "SF": 0.0368,
-     "F": 0.005,
-     "Champ": 0.0002
+     "R16": 0.7506,
+     "QF": 0.1574,
+     "SF": 0.0386,
+     "F": 0.0044,
+     "Champ": 0.0004
     }
    },
    "fixtures": []
@@ -21075,12 +21075,12 @@
     "bracket": "AAAA",
     "p_region_champion": 0.0,
     "p_playoffs": 0.0102,
-    "p_home": 0.0,
-    "mean_seed": 27.1,
+    "p_home": 0.0002,
+    "mean_seed": 27.8,
     "mean_psr": 0.3971,
     "round_probabilities": {
      "R32": 0.0102,
-     "R16": 0.0002,
+     "R16": 0.0,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -21133,12 +21133,12 @@
    "playoff_odds": {
     "bracket": "AAAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0034,
+    "p_playoffs": 0.0036,
     "p_home": 0.0002,
     "mean_seed": 30.2,
     "mean_psr": 0.3481,
     "round_probabilities": {
-     "R32": 0.0034,
+     "R32": 0.0036,
      "R16": 0.0,
      "QF": 0.0,
      "SF": 0.0,
@@ -21200,8 +21200,8 @@
     "mean_psr": 0.4683,
     "round_probabilities": {
      "R32": 0.856,
-     "R16": 0.052,
-     "QF": 0.0026,
+     "R16": 0.0512,
+     "QF": 0.0024,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -21255,11 +21255,11 @@
     "p_region_champion": 0.0,
     "p_playoffs": 0.0012,
     "p_home": 0.0,
-    "mean_seed": 27.0,
-    "mean_psr": 0.3462,
+    "mean_seed": 27.5,
+    "mean_psr": 0.3461,
     "round_probabilities": {
      "R32": 0.0012,
-     "R16": 0.0,
+     "R16": 0.0004,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -21312,14 +21312,14 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0494,
+    "p_playoffs": 0.05,
     "p_home": 0.0,
-    "mean_seed": 28.7,
-    "mean_psr": 0.4078,
+    "mean_seed": 28.8,
+    "mean_psr": 0.4079,
     "round_probabilities": {
-     "R32": 0.0494,
-     "R16": 0.0026,
-     "QF": 0.0004,
+     "R32": 0.05,
+     "R16": 0.003,
+     "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -21372,14 +21372,14 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0008,
-    "p_playoffs": 0.7154,
-    "p_home": 0.2026,
-    "mean_seed": 21.1,
+    "p_playoffs": 0.7092,
+    "p_home": 0.1942,
+    "mean_seed": 21.2,
     "mean_psr": 0.496,
     "round_probabilities": {
-     "R32": 0.7154,
-     "R16": 0.068,
-     "QF": 0.0036,
+     "R32": 0.7092,
+     "R16": 0.0642,
+     "QF": 0.0026,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -21435,7 +21435,7 @@
     "mean_psr": 0.3624,
     "round_probabilities": {
      "R32": 0.0052,
-     "R16": 0.0002,
+     "R16": 0.0,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -21487,13 +21487,13 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.18,
+    "p_playoffs": 0.1802,
     "p_home": 0.003,
     "mean_seed": 27.8,
     "mean_psr": 0.3766,
     "round_probabilities": {
-     "R32": 0.18,
-     "R16": 0.0068,
+     "R32": 0.1802,
+     "R16": 0.007,
      "QF": 0.0006,
      "SF": 0.0,
      "F": 0.0,
@@ -21547,14 +21547,14 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0006,
-    "p_playoffs": 0.6166,
-    "p_home": 0.1404,
-    "mean_seed": 22.4,
+    "p_playoffs": 0.6126,
+    "p_home": 0.1342,
+    "mean_seed": 22.5,
     "mean_psr": 0.482,
     "round_probabilities": {
-     "R32": 0.6166,
-     "R16": 0.0486,
-     "QF": 0.0024,
+     "R32": 0.6126,
+     "R16": 0.0544,
+     "QF": 0.0032,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -21606,11 +21606,11 @@
     "p_region_champion": 0.0,
     "p_playoffs": 0.0176,
     "p_home": 0.0,
-    "mean_seed": 30.8,
+    "mean_seed": 30.9,
     "mean_psr": 0.3736,
     "round_probabilities": {
      "R32": 0.0176,
-     "R16": 0.0008,
+     "R16": 0.0004,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -21665,11 +21665,11 @@
     "mean_psr": 0.596,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.8722,
-     "QF": 0.3594,
-     "SF": 0.0538,
-     "F": 0.0064,
-     "Champ": 0.0002
+     "R16": 0.8708,
+     "QF": 0.358,
+     "SF": 0.0542,
+     "F": 0.0068,
+     "Champ": 0.0004
     }
    },
    "fixtures": []
@@ -21715,13 +21715,13 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0014,
-    "p_playoffs": 0.2926,
-    "p_home": 0.0326,
+    "p_playoffs": 0.3052,
+    "p_home": 0.0356,
     "mean_seed": 25.0,
     "mean_psr": 0.4387,
     "round_probabilities": {
-     "R32": 0.2926,
-     "R16": 0.0146,
+     "R32": 0.3052,
+     "R16": 0.0148,
      "QF": 0.0004,
      "SF": 0.0,
      "F": 0.0,
@@ -21774,13 +21774,13 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0074,
+    "p_playoffs": 0.0082,
     "p_home": 0.0,
-    "mean_seed": 28.3,
+    "mean_seed": 28.4,
     "mean_psr": 0.354,
     "round_probabilities": {
-     "R32": 0.0074,
-     "R16": 0.0004,
+     "R32": 0.0082,
+     "R16": 0.0002,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -21834,14 +21834,14 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.5532,
-    "p_home": 0.0916,
+    "p_playoffs": 0.5442,
+    "p_home": 0.0864,
     "mean_seed": 23.5,
     "mean_psr": 0.4727,
     "round_probabilities": {
-     "R32": 0.5532,
-     "R16": 0.0298,
-     "QF": 0.0012,
+     "R32": 0.5442,
+     "R16": 0.031,
+     "QF": 0.0018,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -21895,13 +21895,13 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.6756,
+    "p_playoffs": 0.676,
     "p_home": 0.0336,
     "mean_seed": 26.1,
     "mean_psr": 0.4431,
     "round_probabilities": {
-     "R32": 0.6756,
-     "R16": 0.0234,
+     "R32": 0.676,
+     "R16": 0.024,
      "QF": 0.0018,
      "SF": 0.0,
      "F": 0.0,
@@ -21951,15 +21951,15 @@
     "bracket": "A",
     "p_region_champion": 0.0018,
     "p_playoffs": 1.0,
-    "p_home": 0.8648,
+    "p_home": 0.865,
     "mean_seed": 12.6,
     "mean_psr": 0.5179,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.6868,
-     "QF": 0.1282,
-     "SF": 0.0168,
-     "F": 0.001,
+     "R16": 0.6878,
+     "QF": 0.1302,
+     "SF": 0.017,
+     "F": 0.0014,
      "Champ": 0.0
     }
    },
@@ -22124,15 +22124,15 @@
     "bracket": "A",
     "p_region_champion": 0.302,
     "p_playoffs": 1.0,
-    "p_home": 0.937,
+    "p_home": 0.9362,
     "mean_seed": 10.0,
     "mean_psr": 0.5557,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.7324,
-     "QF": 0.1776,
-     "SF": 0.0194,
-     "F": 0.0012,
+     "R16": 0.7332,
+     "QF": 0.1754,
+     "SF": 0.0198,
+     "F": 0.0014,
      "Champ": 0.0
     }
    },
@@ -22187,7 +22187,7 @@
     "mean_psr": 0.3635,
     "round_probabilities": {
      "R32": 0.1076,
-     "R16": 0.003,
+     "R16": 0.0028,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -22243,7 +22243,7 @@
     "p_region_champion": 0.0,
     "p_playoffs": 0.0006,
     "p_home": 0.0,
-    "mean_seed": 31.3,
+    "mean_seed": 29.0,
     "mean_psr": 0.3673,
     "round_probabilities": {
      "R32": 0.0006,
@@ -22297,14 +22297,14 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0006,
-    "p_playoffs": 0.098,
-    "p_home": 0.006,
+    "p_playoffs": 0.0992,
+    "p_home": 0.0058,
     "mean_seed": 27.3,
     "mean_psr": 0.3975,
     "round_probabilities": {
-     "R32": 0.098,
-     "R16": 0.0032,
-     "QF": 0.0002,
+     "R32": 0.0992,
+     "R16": 0.0022,
+     "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -22356,12 +22356,12 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0056,
+    "p_playoffs": 0.0052,
     "p_home": 0.0,
-    "mean_seed": 28.9,
+    "mean_seed": 29.2,
     "mean_psr": 0.3783,
     "round_probabilities": {
-     "R32": 0.0056,
+     "R32": 0.0052,
      "R16": 0.0,
      "QF": 0.0,
      "SF": 0.0,
@@ -22476,14 +22476,14 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.2346,
-    "p_home": 0.0188,
+    "p_playoffs": 0.2334,
+    "p_home": 0.019,
     "mean_seed": 26.1,
     "mean_psr": 0.4293,
     "round_probabilities": {
-     "R32": 0.2346,
-     "R16": 0.0052,
-     "QF": 0.0002,
+     "R32": 0.2334,
+     "R16": 0.0056,
+     "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -22533,13 +22533,13 @@
     "bracket": "A",
     "p_region_champion": 0.0,
     "p_playoffs": 1.0,
-    "p_home": 0.1536,
+    "p_home": 0.1558,
     "mean_seed": 20.5,
     "mean_psr": 0.4099,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.3552,
-     "QF": 0.041,
+     "R16": 0.351,
+     "QF": 0.0386,
      "SF": 0.003,
      "F": 0.0002,
      "Champ": 0.0
@@ -22591,12 +22591,12 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0138,
+    "p_playoffs": 0.0134,
     "p_home": 0.0,
     "mean_seed": 31.3,
     "mean_psr": 0.3675,
     "round_probabilities": {
-     "R32": 0.0138,
+     "R32": 0.0134,
      "R16": 0.0,
      "QF": 0.0,
      "SF": 0.0,
@@ -22652,12 +22652,12 @@
    "playoff_odds": {
     "bracket": "AA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.3974,
+    "p_playoffs": 0.3978,
     "p_home": 0.0072,
     "mean_seed": 27.9,
     "mean_psr": 0.4123,
     "round_probabilities": {
-     "R32": 0.3974,
+     "R32": 0.3978,
      "R16": 0.0054,
      "QF": 0.0002,
      "SF": 0.0,
@@ -22710,13 +22710,13 @@
     "bracket": "A",
     "p_region_champion": 0.0,
     "p_playoffs": 1.0,
-    "p_home": 0.388,
+    "p_home": 0.3882,
     "mean_seed": 17.9,
     "mean_psr": 0.4421,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.3818,
-     "QF": 0.0278,
+     "R16": 0.3802,
+     "QF": 0.0292,
      "SF": 0.0022,
      "F": 0.0,
      "Champ": 0.0
@@ -22824,14 +22824,14 @@
     "bracket": "A",
     "p_region_champion": 0.0,
     "p_playoffs": 1.0,
-    "p_home": 0.3696,
+    "p_home": 0.37,
     "mean_seed": 18.1,
     "mean_psr": 0.4398,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.3776,
-     "QF": 0.0214,
-     "SF": 0.0014,
+     "R16": 0.3788,
+     "QF": 0.021,
+     "SF": 0.0008,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -22883,13 +22883,13 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.105,
-    "p_home": 0.0038,
+    "p_playoffs": 0.103,
+    "p_home": 0.004,
     "mean_seed": 27.8,
     "mean_psr": 0.4018,
     "round_probabilities": {
-     "R32": 0.105,
-     "R16": 0.0012,
+     "R32": 0.103,
+     "R16": 0.0008,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -22939,14 +22939,14 @@
     "bracket": "A",
     "p_region_champion": 0.0854,
     "p_playoffs": 1.0,
-    "p_home": 0.7294,
+    "p_home": 0.728,
     "mean_seed": 13.7,
     "mean_psr": 0.5005,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.4986,
-     "QF": 0.0552,
-     "SF": 0.003,
+     "R16": 0.4992,
+     "QF": 0.0532,
+     "SF": 0.0032,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -22998,12 +22998,12 @@
    "playoff_odds": {
     "bracket": "AAA",
     "p_region_champion": 0.0,
-    "p_playoffs": 0.0968,
-    "p_home": 0.0028,
-    "mean_seed": 27.6,
+    "p_playoffs": 0.0908,
+    "p_home": 0.0032,
+    "mean_seed": 27.5,
     "mean_psr": 0.3986,
     "round_probabilities": {
-     "R32": 0.0968,
+     "R32": 0.0908,
      "R16": 0.001,
      "QF": 0.0,
      "SF": 0.0,
@@ -23055,13 +23055,13 @@
     "bracket": "A",
     "p_region_champion": 0.0,
     "p_playoffs": 1.0,
-    "p_home": 0.0378,
+    "p_home": 0.04,
     "mean_seed": 23.1,
     "mean_psr": 0.3752,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.1874,
-     "QF": 0.0202,
+     "R16": 0.1822,
+     "QF": 0.017,
      "SF": 0.0004,
      "F": 0.0,
      "Champ": 0.0
@@ -23110,14 +23110,14 @@
     "bracket": "A",
     "p_region_champion": 0.0038,
     "p_playoffs": 1.0,
-    "p_home": 0.2624,
+    "p_home": 0.2626,
     "mean_seed": 18.9,
     "mean_psr": 0.4294,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.3184,
+     "R16": 0.3176,
      "QF": 0.0222,
-     "SF": 0.0014,
+     "SF": 0.001,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -23167,14 +23167,14 @@
     "bracket": "A",
     "p_region_champion": 0.0,
     "p_playoffs": 1.0,
-    "p_home": 0.2428,
+    "p_home": 0.2426,
     "mean_seed": 19.3,
     "mean_psr": 0.4244,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.2984,
-     "QF": 0.0164,
-     "SF": 0.001,
+     "R16": 0.2978,
+     "QF": 0.0156,
+     "SF": 0.0012,
      "F": 0.0,
      "Champ": 0.0
     }
@@ -23233,7 +23233,7 @@
     "mean_psr": 0.3962,
     "round_probabilities": {
      "R32": 0.2554,
-     "R16": 0.0016,
+     "R16": 0.0018,
      "QF": 0.0,
      "SF": 0.0,
      "F": 0.0,
@@ -23290,7 +23290,7 @@
     "mean_psr": 0.4199,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.2756,
+     "R16": 0.2748,
      "QF": 0.0132,
      "SF": 0.0006,
      "F": 0.0,
@@ -23345,8 +23345,8 @@
     "mean_psr": 0.3402,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.1106,
-     "QF": 0.0158,
+     "R16": 0.1122,
+     "QF": 0.0168,
      "SF": 0.0004,
      "F": 0.0,
      "Champ": 0.0
@@ -23395,13 +23395,13 @@
     "bracket": "A",
     "p_region_champion": 0.0,
     "p_playoffs": 1.0,
-    "p_home": 0.3152,
-    "mean_seed": 18.1,
+    "p_home": 0.3148,
+    "mean_seed": 18.2,
     "mean_psr": 0.4391,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.2858,
-     "QF": 0.0122,
+     "R16": 0.288,
+     "QF": 0.0124,
      "SF": 0.0002,
      "F": 0.0,
      "Champ": 0.0
@@ -23455,7 +23455,7 @@
     "p_region_champion": 0.0,
     "p_playoffs": 0.0002,
     "p_home": 0.0,
-    "mean_seed": 30.0,
+    "mean_seed": 29.0,
     "mean_psr": 0.3443,
     "round_probabilities": {
      "R32": 0.0002,
@@ -23515,7 +23515,7 @@
     "round_probabilities": {
      "R32": 1.0,
      "R16": 0.1274,
-     "QF": 0.007,
+     "QF": 0.0076,
      "SF": 0.0,
      "F": 0.0,
      "Champ": 0.0
@@ -23569,7 +23569,7 @@
     "p_region_champion": 0.0,
     "p_playoffs": 0.0016,
     "p_home": 0.0,
-    "mean_seed": 31.5,
+    "mean_seed": 31.4,
     "mean_psr": 0.3392,
     "round_probabilities": {
      "R32": 0.0016,
@@ -23623,12 +23623,12 @@
     "bracket": "A",
     "p_region_champion": 0.0,
     "p_playoffs": 1.0,
-    "p_home": 0.0492,
+    "p_home": 0.0494,
     "mean_seed": 23.1,
     "mean_psr": 0.3715,
     "round_probabilities": {
      "R32": 1.0,
-     "R16": 0.082,
+     "R16": 0.0826,
      "QF": 0.004,
      "SF": 0.0004,
      "F": 0.0,
