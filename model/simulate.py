@@ -20,7 +20,7 @@ from typing import Optional
 
 import numpy as np
 
-from model import dixon_coles
+from model import dixon_coles, pi_ratings
 
 log = logging.getLogger(__name__)
 
@@ -39,23 +39,46 @@ _BYE = np.int64(-1)  # sentinel for unresolved bracket slots
 # PMF helpers
 # ---------------------------------------------------------------------------
 
+def _match_rates(team_h: int, team_a: int, neutral: bool,
+                 model: dict) -> tuple[float, float]:
+    """Expected (home, away) goals per 80 min under either rating model."""
+    if model.get("model") == "pi":
+        return pi_ratings.match_rates(model, team_h, team_a, neutral)
+    alpha = model["alpha"]
+    beta  = model["beta"]
+    gamma = model["gamma"]
+    a_h = alpha.get(team_h, 1.0)
+    b_a = beta.get(team_a, 1.0)
+    a_a = alpha.get(team_a, 1.0)
+    b_h = beta.get(team_h, 1.0)
+    return a_h * b_a * (gamma if not neutral else 1.0), a_a * b_h
+
+
+def _pk_prob(team_h: int, team_a: int, model: dict) -> float:
+    """P(team_h wins a shootout): slight edge to the stronger attack."""
+    if model.get("model") == "pi":
+        lam, mu = pi_ratings.match_rates(model, team_h, team_a, True)
+        log_ratio = np.log(max(lam, 1e-10)) - np.log(max(mu, 1e-10))
+    else:
+        alpha = model["alpha"]
+        log_ratio = (np.log(max(alpha.get(team_h, 1.0), 1e-10))
+                     - np.log(max(alpha.get(team_a, 1.0), 1e-10)))
+    return float(1.0 / (1.0 + np.exp(-0.3 * log_ratio)))
+
+
 def _get_flat_pmf(team_h: int, team_a: int, neutral: bool,
                   dc_result: dict, scale: float,
                   cache: dict) -> np.ndarray:
-    """Return cached flat joint PMF for (team_h, team_a, neutral, scale)."""
+    """Return cached flat joint PMF for (team_h, team_a, neutral, scale).
+
+    dc_result may be a Dixon-Coles fit or a Pi model dict
+    (model.pi_ratings.to_model); both reduce to Poisson rates here.
+    """
     key = (team_h, team_a, neutral, scale)
     if key not in cache:
-        alpha = dc_result["alpha"]
-        beta  = dc_result["beta"]
-        gamma = dc_result["gamma"]
-        rho   = dc_result["rho"]
-        a_h = alpha.get(team_h, 1.0)
-        b_a = beta.get(team_a, 1.0)
-        a_a = alpha.get(team_a, 1.0)
-        b_h = beta.get(team_h, 1.0)
-        lam = a_h * b_a * (gamma if not neutral else 1.0) * scale
-        mu  = a_a * b_h * scale
-        cache[key] = dixon_coles._joint_pmf(lam, mu, rho, MAX_GOALS).ravel()
+        lam, mu = _match_rates(team_h, team_a, neutral, dc_result)
+        rho = dc_result.get("rho", 0.0)
+        cache[key] = dixon_coles._joint_pmf(lam * scale, mu * scale, rho, MAX_GOALS).ravel()
     return cache[key]
 
 
@@ -81,14 +104,9 @@ def _win_prob(team_h: int, team_a: int, neutral: bool,
     p_h_ot   = float(np.tril(mat_ot, k=-1).sum())
     p_draw_ot = float(np.diag(mat_ot).sum())
 
-    alpha = dc_result["alpha"]
-    a_h   = alpha.get(team_h, 1.0)
-    a_a   = alpha.get(team_a, 1.0)
-    p_h_pk = 1.0 / (1.0 + np.exp(
-        -0.3 * (np.log(max(a_h, 1e-10)) - np.log(max(a_a, 1e-10)))
-    ))
+    p_h_pk = _pk_prob(team_h, team_a, dc_result)
 
-    return p_h_reg + p_draw * (p_h_ot + p_draw_ot * float(p_h_pk))
+    return p_h_reg + p_draw * (p_h_ot + p_draw_ot * p_h_pk)
 
 
 # ---------------------------------------------------------------------------
@@ -115,12 +133,7 @@ def simulate_game(team_h: int, team_a: int, neutral: bool,
     if hg_ot != ag_ot:
         return team_h if hg_ot > ag_ot else team_a
 
-    alpha = dc_result["alpha"]
-    a_h = alpha.get(team_h, 1.0)
-    a_a = alpha.get(team_a, 1.0)
-    p_h = 1.0 / (1.0 + np.exp(
-        -0.3 * (np.log(max(a_h, 1e-10)) - np.log(max(a_a, 1e-10)))
-    ))
+    p_h = _pk_prob(team_h, team_a, dc_result)
     return team_h if rng.random() < p_h else team_a
 
 

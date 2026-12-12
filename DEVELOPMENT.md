@@ -29,6 +29,12 @@
 
 ## Pending — Priority Order
 
+### 0. Pi ratings — decide whether to switch the site from Dixon-Coles
+**Status:** `model/pi_ratings.py` (Constantinou & Fenton 2013) added alongside Dixon-Coles; not yet used by the pipeline or site.
+**Design:** home/away ratings per team; neutral games use the average of the two. Raw goal difference goes into Pi's own `psi(e) = 3·log10(1+|e|)` weighting (no log-MOV on top). Mercy-rule games keep the NFHS duration offset by scaling the margin to 80 minutes. Between seasons, ratings regress toward the pool mean. For the Monte Carlo (`model.simulate` accepts `pi_ratings.to_model(...)`), Poisson rates satisfy `lam − mu =` Pi's predicted GD and `lam + mu =` league/class average total goals.
+**Backtest:** `python scripts/backtest_pi.py [--history <older seasons, oldest first>]` → `reports/pi_backtest.md`. Walk-forward on last season vs weekly-refit Dixon-Coles; grid-searches λ/γ (and regression when ≥2 prior seasons are given).
+**Blocker:** the repo only has 2025–26 data, so the first backtest has no prior-season warm-up and λ/γ were tuned on that season's burn-in window. Prior-season game data is needed to warm up Pi and tune regression properly.
+
 ### 1. Region tiebreaker rules (bug)
 **Detail:** Current seeding uses win%, then win-loss diff, then PSR rank, then DC rating. GHSA's actual tiebreaker order ([source](https://www.ghsa.net/constitution-section-2025-2026-soccer)) is:
 1. Region W-L record
