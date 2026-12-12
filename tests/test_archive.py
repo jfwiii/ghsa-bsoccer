@@ -71,3 +71,42 @@ def test_soccer_index_guard():
     assert r.soccer_index_status("2026-27", "<h2>2026-2027 GHSA Boys Soccer Schedule</h2>")[0]
     assert not r.soccer_index_status("2026-27", "<h2>2025-2026 GHSA Boys Soccer Schedule</h2>")[0]
     assert not r.soccer_index_status("2026-27", "nothing here")[0]
+
+
+def _publish(pub, season, tag):
+    import json
+    (pub / "ratings.json").write_text(json.dumps({"season": season, "tag": tag}))
+    (pub / "bracket_odds.json").write_text(json.dumps([tag]))
+    (pub / "brackets.json").write_text(json.dumps([tag]))
+
+
+def test_roll_keeps_previous_season_viewable(tmp_path):
+    import json
+    from pipeline import archive
+    pub = tmp_path / "public"
+    pub.mkdir()
+    _publish(pub, "2025-26", "old")
+    assert archive.roll_public_season("2025-26", pub) is None        # same season: nothing
+    dest = archive.roll_public_season("2026-27", pub)
+    assert json.loads((dest / "ratings.json").read_text())["tag"] == "old"
+    _publish(pub, "2026-27", "new")
+    archive.write_season_index(pub)
+    assert json.loads((pub / "seasons" / "index.json").read_text()) == \
+        {"current": "2026-27", "archived": ["2025-26"]}
+
+
+def test_publish_past_season_leaves_current_in_place(tmp_path):
+    import json
+    from pipeline import archive
+    pub = tmp_path / "public"
+    pub.mkdir()
+    _publish(pub, "2026-27", "current")
+    with archive.publish_past_season("2025-26", pub) as past:
+        assert past.active
+        _publish(pub, "2025-26", "refit")
+    assert json.loads((pub / "ratings.json").read_text())["tag"] == "current"
+    assert json.loads((pub / "seasons" / "2025-26" / "ratings.json").read_text())["tag"] == "refit"
+    assert json.loads((pub / "seasons" / "index.json").read_text())["archived"] == ["2025-26"]
+    # the same season as the site's: a normal publish
+    with archive.publish_past_season("2026-27", pub) as same:
+        assert not same.active

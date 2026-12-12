@@ -41,6 +41,96 @@ def season_label(end_year: Optional[int] = None) -> str:
     return f"{end_year - 1}-{end_year % 100:02d}"
 
 
+# ---------------------------------------------------------------------------
+# Past seasons on the site
+# ---------------------------------------------------------------------------
+# public/ratings.json etc. hold the current season. Past seasons are served
+# from public/seasons/<label>/ and listed in public/seasons/index.json:
+#   {"current": "2026-27", "archived": ["2025-26", ...]}   (newest first)
+
+def public_season(public_dir: Path = PUBLIC_DIR) -> Optional[str]:
+    """Season of the published ratings.json ("2025-26"), or None."""
+    path = public_dir / "ratings.json"
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text()).get("season")
+    except (OSError, ValueError):
+        return None
+
+
+def write_season_index(public_dir: Path = PUBLIC_DIR) -> Path:
+    current = public_season(public_dir)
+    root = public_dir / "seasons"
+    archived = sorted((d.name for d in root.glob("*") if (d / "ratings.json").exists()
+                       and d.name != current), reverse=True) if root.exists() else []
+    root.mkdir(parents=True, exist_ok=True)
+    path = root / "index.json"
+    path.write_text(json.dumps({"current": current, "archived": archived}, indent=1))
+    return path
+
+
+def roll_public_season(new_label: str, public_dir: Path = PUBLIC_DIR) -> Optional[Path]:
+    """
+    Before publishing `new_label` over a different season, keep the old one:
+    copy its files to public/seasons/<old>/ so the site can still show it.
+    """
+    old = public_season(public_dir)
+    if not old or old == new_label:
+        return None
+    dest = public_dir / "seasons" / old
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in ARCHIVED_FILES:
+        src = public_dir / name
+        if src.exists():
+            shutil.copyfile(src, dest / name)
+    log.info("kept %s on the site → %s", old, dest)
+    write_season_index(public_dir)
+    return dest
+
+
+class publish_past_season:
+    """
+    Context manager for re-modelling a past season (--from-season) while the
+    site shows a newer one: the run writes public/*.json as usual, and on exit
+    those files move to public/seasons/<label>/ and the current season's
+    files are put back.
+    """
+
+    def __init__(self, label: str, public_dir: Path = PUBLIC_DIR):
+        self.label, self.public_dir = label, public_dir
+        current = public_season(public_dir)
+        self.active = bool(current) and current != label
+        self._saved: dict[str, bytes] = {}
+
+    def __enter__(self):
+        if self.active:
+            for name in ARCHIVED_FILES:
+                src = self.public_dir / name
+                if src.exists():
+                    self._saved[name] = src.read_bytes()
+        return self
+
+    def __exit__(self, *exc):
+        if not self.active:
+            write_season_index(self.public_dir)
+            return False
+        dest = self.public_dir / "seasons" / self.label
+        dest.mkdir(parents=True, exist_ok=True)
+        for name in ARCHIVED_FILES:
+            src = self.public_dir / name
+            if exc[0] is None and src.exists():
+                shutil.copyfile(src, dest / name)
+            if name in self._saved:
+                src.write_bytes(self._saved[name])
+            elif src.exists():
+                src.unlink()
+        write_season_index(self.public_dir)
+        if exc[0] is None:
+            log.info("past season %s published to %s; current season restored", self.label, dest)
+        return False
+
+
 def archive_season(label: Optional[str] = None, public_dir: Path = PUBLIC_DIR,
                    seasons_dir: Path = SEASONS_DIR) -> Path:
     """Copy the current published artifacts to seasons/<label>/."""

@@ -329,7 +329,7 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
                       team_regions: dict[int, str], enrichment_coverage: dict,
                       brackets: list[dict] | None, args,
                       maxpreps_rankings: dict[int, int] | None = None,
-                      season: str | None = None) -> None:
+                      season: str | None = None, roll: bool = True) -> None:
     """M4–M6: fit models, evaluate, write public/ratings.json and bracket odds."""
     # -----------------------------------------------------------------------
     # M4: Massey warm start
@@ -375,6 +375,9 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     # from last season's (e.g. to stop leading with the preseason view).
     ratings_json = {"season": season or archive_module.season_label(), **ratings_json}
     PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
+    # A new season replacing the old one: keep the old one viewable first.
+    if roll:
+        archive_module.roll_public_season(ratings_json["season"], PUBLIC_DIR)
     (PUBLIC_DIR / "ratings.json").write_text(json.dumps(ratings_json, indent=2, allow_nan=False))
     log.info("saved ratings.json with %d teams", len(ratings_json["teams"]))
 
@@ -472,10 +475,13 @@ def run_from_season(season_dir: Path, args) -> None:
         brackets = playoff_history.brackets_with_results(
             season_dir.name, teams_df, scraped=json.loads(bpath.read_text()),
             seasons_dir=season_dir.parent)
-        PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
-        (PUBLIC_DIR / "brackets.json").write_text(json.dumps(brackets, indent=2, default=str))
-    model_and_publish(teams_df, games_df, team_regions, coverage, brackets, args,
-                      season=season_dir.name)
+    # If the site shows a newer season, publish this one under
+    # public/seasons/<label>/ and leave the current season in place.
+    with archive_module.publish_past_season(season_dir.name, PUBLIC_DIR) as past:
+        if brackets is not None:
+            (PUBLIC_DIR / "brackets.json").write_text(json.dumps(brackets, indent=2, default=str))
+        model_and_publish(teams_df, games_df, team_regions, coverage, brackets, args,
+                          season=season_dir.name, roll=not past.active)
     log.info("=== Re-model of %s complete ===", season_dir)
 
 
@@ -638,6 +644,7 @@ def main():
     model_and_publish(teams_df, games_df, team_regions, enrichment_coverage,
                       brackets, args, maxpreps_rankings=maxpreps_rankings)
 
+    archive_module.write_season_index(PUBLIC_DIR)
     if mini:
         log.info("Mini run — season archive not updated")
     else:

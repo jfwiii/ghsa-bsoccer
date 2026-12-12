@@ -150,6 +150,9 @@
 .bk-round-count{font-size:11px;color:var(--muted);font-weight:normal}
 .bk-round-games{padding:8px;display:flex;flex-direction:column;gap:6px}
 .bk-mobile .bk-game{margin:0}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.header-right .updated{margin-left:0}
+.season-select{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:6px;font-size:12px}
 /* ── Preseason ── */
 .ps-head h2{font-size:17px;margin-bottom:4px}
 .ps-notes{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6;max-width:900px}
@@ -178,7 +181,10 @@
     <h1>GHSA Boys Soccer</h1>
     <div class="subtitle" id="subtitle">Ratings &amp; Bracket Simulator</div>
   </div>
-  <div class="updated" id="updated-ts"></div>
+  <div class="header-right">
+    <select id="season-select" class="season-select" style="display:none" onchange="pickSeason(this.value)" aria-label="Season"></select>
+    <div class="updated" id="updated-ts"></div>
+  </div>
 </header>
 
 <nav>
@@ -396,12 +402,43 @@ let oddsSort = 'champ';
 // ============================================================
 // Data loading
 // ============================================================
+// Seasons on the site: the current one at the top level, past ones under
+// seasons/<label>/ (listed in seasons/index.json). ?season=2025-26 picks one.
+let seasonIndex = null;
+let viewedSeason = null;      // null = current season
+let dataBase = '';
+
+async function loadSeasonIndex() {
+  const res = await fetch('seasons/index.json').catch(() => null);
+  seasonIndex = res && res.ok ? await res.json() : { current: null, archived: [] };
+  const want = new URLSearchParams(location.search).get('season');
+  if (want && want !== seasonIndex.current && (seasonIndex.archived || []).includes(want)) {
+    viewedSeason = want;
+    dataBase = `seasons/${want}/`;
+  }
+  const all = [seasonIndex.current, ...(seasonIndex.archived || [])].filter(Boolean);
+  const sel = document.getElementById('season-select');
+  if (all.length > 1) {
+    sel.innerHTML = all.map(s => `<option value="${esc(s)}">${esc(seasonLabel(s))}${s === seasonIndex.current ? '' : ' (final)'}</option>`).join('');
+    sel.value = viewedSeason || seasonIndex.current;
+    sel.style.display = '';
+  }
+}
+
+function pickSeason(s) {
+  const url = new URL(location.href);
+  if (!s || s === seasonIndex.current) url.searchParams.delete('season');
+  else url.searchParams.set('season', s);
+  location.href = url.toString();
+}
+
 async function loadAll() {
   try {
+    await loadSeasonIndex();
     const [rRes, oRes, bRes] = await Promise.all([
-      fetch('ratings.json').catch(() => null),
-      fetch('bracket_odds.json').catch(() => null),
-      fetch('brackets.json').catch(() => null),
+      fetch(dataBase + 'ratings.json').catch(() => null),
+      fetch(dataBase + 'bracket_odds.json').catch(() => null),
+      fetch(dataBase + 'brackets.json').catch(() => null),
     ]);
 
     if (rRes && rRes.ok) {
@@ -429,7 +466,7 @@ async function loadAll() {
 
     renderBrackets();
     renderOdds();
-    await loadPreseason();
+    if (!viewedSeason) await loadPreseason();   // past seasons: no preseason tab
   } catch (e) {
     console.error(e);
     showError('tab-rankings', 'Error loading data: ' + e.message);
@@ -457,7 +494,8 @@ function updateHeader() {
     sub.textContent = `Preseason Ratings & Region Odds · ${seasonLabel(preseasonData.season)}`;
     ts.textContent = 'Built: ' + new Date(preseasonData.built_at).toLocaleString();
   } else if (ratingsData) {
-    sub.textContent = 'Ratings & Bracket Simulator' + (ratingsData.season ? ` · ${seasonLabel(ratingsData.season)}` : '');
+    sub.textContent = 'Ratings & Bracket Simulator' + (ratingsData.season ? ` · ${seasonLabel(ratingsData.season)}` : '')
+      + (viewedSeason ? ' (final)' : '');
     ts.textContent = 'Updated: ' + new Date(ratingsData.fit_timestamp).toLocaleString();
   }
 }
