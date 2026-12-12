@@ -391,6 +391,37 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
             log.error("Bracket simulation failed: %s", e)
 
 
+def ingest_season_brackets(teams_df: pd.DataFrame) -> list[dict] | None:
+    """
+    This season's brackets with any results. The classes and bracket URLs come
+    from the season (7A-era classes from 2026-27), checked against GHSA's
+    bracket listing; the scraper's hard-coded paths are replaced at runtime.
+    Each bracket is rebuilt from GHSA's export where that fits (draw order,
+    byes, scores, ids by whole name), else the scraped bracket is annotated.
+    """
+    import pipeline.brackets as brackets_module
+    label = archive_module.season_label()
+    slugs = playoff_history.season_class_slugs(label, discover=True)
+    brackets_module.BRACKET_PATHS = {k: playoff_history.bracket_path(label, k, slugs) for k in slugs}
+    scraped = None
+    try:
+        scraped = ingest_all_brackets(teams_df)
+    except Exception as e:
+        log.warning("bracket scrape failed (%s); using GHSA's exports only", e)
+    try:
+        playoff_history.fetch_exports(label, refresh=True, slugs=slugs)
+        brackets = playoff_history.brackets_with_results(label, teams_df, scraped=scraped)
+    except Exception as e:
+        log.error("bracket export ingest failed: %s", e)
+        brackets = scraped
+    brackets = [b for b in (brackets or []) if b.get("rounds")]
+    if not brackets:
+        log.info("no %s brackets posted yet", label)
+        return None
+    save_brackets(brackets)
+    return brackets
+
+
 def run_from_season(season_dir: Path, args) -> None:
     """Re-model an archived season without scraping."""
     teams_df, _, team_regions, coverage = archive_module.load_season_ratings(
@@ -560,17 +591,7 @@ def main():
     brackets = None
     if not args.skip_sim:
         log.info("=== M6a: Bracket ingest ===")
-        try:
-            brackets = ingest_all_brackets(teams_df)
-            # Rebuild from GHSA's bracket exports where they fit (keeps byes
-            # and draw order, attaches scores, fixes ids the scrape guessed);
-            # otherwise annotate the scraped bracket with parsed results.
-            label = archive_module.season_label()
-            playoff_history.fetch_exports(label, refresh=True)
-            brackets = playoff_history.brackets_with_results(label, teams_df, scraped=brackets)
-            save_brackets(brackets)
-        except Exception as e:
-            log.error("Bracket ingest failed: %s", e)
+        brackets = ingest_season_brackets(teams_df)
 
     model_and_publish(teams_df, games_df, team_regions, enrichment_coverage,
                       brackets, args, maxpreps_rankings=maxpreps_rankings)

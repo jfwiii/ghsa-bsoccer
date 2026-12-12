@@ -52,7 +52,20 @@ BASE_URL = "https://www.ghsa.net"
 USER_AGENT = "GHSABSoccerRatings/0.1 (research ratings; respectful-bot)"
 
 # bracket key (= class label used across the repo) -> URL slug
-CLASS_SLUGS = {
+# Bracket keys → URL slug. GHSA reclassified for 2026-28: a 7A class was
+# added and Class A (no longer split into Division I / II) became an area sport.
+CLASS_SLUGS_2026 = {
+    "AAAAAAA": "class-aaaaaaa",
+    "AAAAAA": "class-aaaaaa",
+    "AAAAA": "class-aaaaa",
+    "AAAA": "class-aaaa",
+    "AAA": "class-aaa",
+    "AA": "class-aa",
+    "A": "class-a",
+    "Private": "private",
+}
+
+CLASS_SLUGS = {   # through 2025-26
     "AAAAAA": "class-aaaaaa",
     "AAAAA": "class-aaaaa",
     "AAAA": "class-aaaa",
@@ -77,8 +90,64 @@ def season_long(label: str) -> str:
     return f"{start}-{start + 1}"
 
 
-def bracket_url(label: str, key: str) -> str:
-    return f"{BASE_URL}/{season_long(label)}-ghsa-{CLASS_SLUGS[key]}-boys-state-soccer-championship-bracket"
+def class_slugs(label: str) -> dict[str, str]:
+    """Bracket keys and URL slugs for a season ('2026-27' → the 7A-era classes)."""
+    return dict(CLASS_SLUGS_2026 if int(label[:4]) >= 2026 else CLASS_SLUGS)
+
+
+_SLUG_KEYS = {v: k for k, v in {**CLASS_SLUGS, **CLASS_SLUGS_2026}.items()}
+
+
+def discover_class_slugs(label: str, session: Optional[requests.Session] = None) -> Optional[dict[str, str]]:
+    """
+    Read the season's boys-soccer bracket pages off GHSA's
+    "/<season>-championship-brackets" listing (only the current season has
+    one). None if the page or its soccer links aren't there.
+    """
+    session = session or _session()
+    url = f"{BASE_URL}/{season_long(label)}-championship-brackets"
+    try:
+        page = session.get(url, timeout=30)
+        page.raise_for_status()
+    except requests.RequestException as e:
+        log.info("bracket listing %s unavailable: %s", url, e)
+        return None
+    pat = re.compile(rf"{re.escape(season_long(label))}-ghsa-([a-z-]+?)-boys-state-soccer-championship-bracket")
+    slugs = sorted(set(pat.findall(page.text)))
+    if not slugs:
+        return None
+    out = {}
+    for slug in slugs:
+        key = _SLUG_KEYS.get(slug)
+        if key is None:
+            log.warning("unknown boys-soccer bracket slug %r on %s", slug, url)
+            continue
+        out[key] = slug
+    order = list(CLASS_SLUGS_2026) + [k for k in CLASS_SLUGS if k not in CLASS_SLUGS_2026]
+    return {k: out[k] for k in order if k in out}
+
+
+def season_class_slugs(label: str, discover: bool = False) -> dict[str, str]:
+    """class_slugs(label), replaced by GHSA's own listing when `discover` finds one."""
+    found = discover_class_slugs(label) if discover else None
+    if found and found != class_slugs(label):
+        log.info("bracket classes for %s from GHSA's listing: %s", label, ", ".join(found))
+    return found or class_slugs(label)
+
+
+def bracket_path(label: str, key: str, slugs: Optional[dict[str, str]] = None) -> str:
+    slug = (slugs or class_slugs(label))[key]
+    return f"/{season_long(label)}-ghsa-{slug}-boys-state-soccer-championship-bracket"
+
+
+def bracket_url(label: str, key: str, slugs: Optional[dict[str, str]] = None) -> str:
+    return BASE_URL + bracket_path(label, key, slugs)
+
+
+def _session() -> requests.Session:
+    s = requests.Session()
+    s.headers["User-Agent"] = USER_AGENT
+    return s
 
 
 # ---------------------------------------------------------------------------
@@ -87,20 +156,20 @@ def bracket_url(label: str, key: str) -> str:
 
 def fetch_exports(label: str, seasons_dir: Path = Path("seasons"),
                   session: Optional[requests.Session] = None,
-                  delay: float = 1.5, refresh: bool = False) -> dict[str, Path]:
+                  delay: float = 1.5, refresh: bool = False,
+                  slugs: Optional[dict[str, str]] = None) -> dict[str, Path]:
     """Download each class's bracket export for a season (skips files already saved)."""
     out_dir = seasons_dir / label / "playoff_brackets"
     out_dir.mkdir(parents=True, exist_ok=True)
-    if session is None:
-        session = requests.Session()
-        session.headers["User-Agent"] = USER_AGENT
+    session = session or _session()
+    slugs = slugs or class_slugs(label)
     saved: dict[str, Path] = {}
-    for key in CLASS_SLUGS:
+    for key in slugs:
         dest = out_dir / f"{key.replace(' ', '_')}.txt"
         if dest.exists() and not refresh:
             saved[key] = dest
             continue
-        url = bracket_url(label, key)
+        url = bracket_url(label, key, slugs)
         try:
             time.sleep(delay)
             page = session.get(url, timeout=30)
@@ -287,7 +356,7 @@ def build_playoff_games(label: str, teams_df: pd.DataFrame,
     end_year = int(label[:4]) + 1
     resolver = NameResolver(teams_df)
     rows = []
-    for key in CLASS_SLUGS:
+    for key in class_slugs(label):
         path = seasons_dir / label / "playoff_brackets" / f"{key.replace(' ', '_')}.txt"
         if not path.exists():
             continue
@@ -545,12 +614,12 @@ def brackets_with_results(label: str, teams_df: pd.DataFrame,
     Each bracket is built from its saved export when that fits a clean
     bracket shape; otherwise the scraped bracket (pipeline.brackets) is
     annotated with the parsed results instead. Order follows `scraped` when
-    given, else CLASS_SLUGS.
+    given, else the season's classes.
     """
     resolver = NameResolver(teams_df)
     games = load_playoff_games(seasons_dir / label)
     by_key = {b["bracket"]: b for b in (scraped or [])}
-    keys = list(by_key) or list(CLASS_SLUGS)
+    keys = list(by_key) or list(class_slugs(label))
     out = []
     for key in keys:
         path = seasons_dir / label / "playoff_brackets" / f"{key.replace(' ', '_')}.txt"

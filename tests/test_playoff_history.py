@@ -111,3 +111,33 @@ def test_bracket_from_export_rejects_odd_shape():
     odd = "Title\n\nRound 1\nA: 1, B: 0\nC: 1, D: 0\nE: 1, F: 0\n"
     assert ph.bracket_from_export(odd, "X", ph.NameResolver(_teams())) is None
     assert ph.bracket_from_export("", "X", ph.NameResolver(_teams())) is None
+
+
+def test_class_slugs_follow_reclassification():
+    assert list(ph.class_slugs("2025-26")) == ["AAAAAA", "AAAAA", "AAAA", "AAA", "AA",
+                                               "A DI", "A DII", "Private"]
+    assert list(ph.class_slugs("2026-27")) == ["AAAAAAA", "AAAAAA", "AAAAA", "AAAA", "AAA",
+                                               "AA", "A", "Private"]
+    assert ph.bracket_path("2026-27", "AAAAAAA") == \
+        "/2026-2027-ghsa-class-aaaaaaa-boys-state-soccer-championship-bracket"
+    assert ph.bracket_path("2024-25", "A DII") == \
+        "/2024-2025-ghsa-class-a-division-ii-boys-state-soccer-championship-bracket"
+
+
+def test_discover_class_slugs_reads_listing():
+    class Resp:
+        text = ('<a href="2026-2027-ghsa-private-boys-state-soccer-championship-bracket">'
+                '<a href="2026-2027-ghsa-class-a-boys-state-soccer-championship-bracket">'
+                '<a href="2026-2027-ghsa-class-aaaaaaa-boys-state-soccer-championship-bracket">'
+                '<a href="2026-2027-ghsa-class-a-girls-state-soccer-championship-bracket">')
+
+        def raise_for_status(self):
+            pass
+
+    class Sess:
+        def get(self, url, timeout):
+            assert url.endswith("/2026-2027-championship-brackets")
+            return Resp()
+
+    assert ph.discover_class_slugs("2026-27", session=Sess()) == {
+        "AAAAAAA": "class-aaaaaaa", "A": "class-a", "Private": "private"}
