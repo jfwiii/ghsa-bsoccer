@@ -28,6 +28,11 @@
     Cache-Control = "no-cache, must-revalidate"
 
 [[headers]]
+  for = "/playoff_odds.json"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
   for = "/preseason.json"
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"

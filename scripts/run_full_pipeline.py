@@ -41,6 +41,8 @@ from pipeline import tiebreak
 from model import massey as massey_module
 from model import dixon_coles
 from model import simulate as sim_module
+from model import playoff_odds as playoff_odds_module
+from model import psr as psr_module
 from model import evaluate as eval_module
 
 import pandas as pd
@@ -382,6 +384,22 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     log.info("saved ratings.json with %d teams", len(ratings_json["teams"]))
 
     # -----------------------------------------------------------------------
+    # M6: Season playoff odds (2026-27 format) and a projected bracket until
+    # GHSA posts the real ones
+    # -----------------------------------------------------------------------
+    if not args.skip_sim and playoff_odds_module.uses_psr_format(ratings_json["season"]):
+        try:
+            projected = publish_playoff_odds(ratings_json, games_df[~playoff_mask], sim_fit,
+                                             n_sims=getattr(args, "n_playoff_sims", 2000))
+            if not brackets and projected:
+                brackets = projected
+                (PUBLIC_DIR / "brackets.json").write_text(json.dumps(brackets, indent=2, default=str))
+                log.info("no GHSA brackets yet: published the projected field (%d brackets)",
+                         len(brackets))
+        except Exception as e:
+            log.error("Playoff odds failed: %s", e)
+
+    # -----------------------------------------------------------------------
     # M6: Bracket simulation
     # -----------------------------------------------------------------------
     if args.skip_sim:
@@ -396,6 +414,57 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
             sim_module.save_bracket_odds(odds)
         except Exception as e:
             log.error("Bracket simulation failed: %s", e)
+
+
+def publish_playoff_odds(ratings_json: dict, games_df: pd.DataFrame, model: dict,
+                         n_sims: int = 2000) -> list[dict] | None:
+    """
+    Write public/playoff_odds.json — P(region title), P(make the field), P(home
+    game), P(each round) from simulating the rest of the season under GHSA's
+    2026-27 format — and return "if the season ended today" brackets (current
+    region leaders and PSR), or None before any games count.
+    """
+    label = ratings_json["season"]
+    keys = set(playoff_history.class_slugs(label))
+    meta = {t["team_id"]: t for t in ratings_json["teams"] if t.get("playoff_bracket") in keys}
+    teams = {t: {"bracket": m["playoff_bracket"], "region": m.get("region_or_area")}
+             for t, m in meta.items()}
+    regions: dict[str, list[int]] = {}
+    for t, v in teams.items():
+        if v["region"]:
+            regions.setdefault(v["region"], []).append(t)
+    played = [(int(g.home_team_id), int(g.away_team_id), int(g.home_goals), int(g.away_goals))
+              for g in games_df.itertuples() if pd.notna(g.home_goals) and pd.notna(g.away_goals)]
+    region_of = {t: v["region"] for t, v in teams.items()}
+    played_region = [g for g in played if region_of.get(g[0]) and region_of.get(g[0]) == region_of.get(g[1])]
+    fixtures = playoff_odds_module.remaining_region_fixtures(regions, played_region)
+    log.info("=== M6p: season playoff odds (%d games played, %d region games to play, %d sims) ===",
+             len(played), len(fixtures), n_sims)
+    out = playoff_odds_module.simulate_season(model, teams, regions, played, fixtures,
+                                              n_sims=n_sims, seed=11)
+    now = psr_module.psr_table(sorted(teams), played)
+    rows = []
+    for t, o in out["teams"].items():
+        m = meta[t]
+        rows.append({"team_id": t, "name": m.get("name"), "class": m.get("class"),
+                     "region": m.get("region_or_area"), "rating": m.get("rating"),
+                     "psr_now": round(now[t]["psr"], 4), "contests": int(now[t]["contests"]), **o})
+    rows.sort(key=lambda r: -r["round_probabilities"]["Champ"])
+    payload = {"season": label,
+               "built_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+               "n_simulations": n_sims, "field_size": psr_module.FIELD_SIZE,
+               "home_seeds": psr_module.HOME_SEEDS, "games_played": len(played),
+               "region_games_to_play": len(fixtures),
+               "brackets": out["brackets"], "teams": rows}
+    (PUBLIC_DIR / "playoff_odds.json").write_text(json.dumps(payload, indent=1, allow_nan=False))
+    log.info("saved playoff_odds.json (%d teams)", len(rows))
+
+    if not played:
+        return None
+    field = playoff_odds_module.current_field(teams, regions, played)
+    names = {t: m.get("name") for t, m in meta.items()}
+    order = list(playoff_history.class_slugs(label))
+    return [psr_module.projected_bracket(k, field[k], names) for k in order if field.get(k)]
 
 
 def soccer_index_status(label: str, page_text: str | None = None) -> tuple[bool, str]:
@@ -493,6 +562,8 @@ def main():
     parser.add_argument("--playoffs", action="store_true", help="Shorter cache TTL")
     parser.add_argument("--skip-sim", action="store_true", help="Skip Monte Carlo")
     parser.add_argument("--n-sims", type=int, default=sim_module.N_SIMS)
+    parser.add_argument("--n-playoff-sims", type=int, default=2000,
+                        help="season simulations for playoff_odds.json (2026-27 on)")
     parser.add_argument("--from-season", type=Path, default=None,
                         help="Re-model an archived season dir (seasons/<label>) without scraping")
     args = parser.parse_args()

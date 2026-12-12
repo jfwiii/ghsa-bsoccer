@@ -120,6 +120,8 @@
 
 /* ── Bracket display ── */
 .bk-meta{color:var(--muted);font-size:12px;margin-bottom:12px}
+.bk-projected{font-size:13px;margin-bottom:8px;padding:8px 12px;border:1px dashed var(--border);border-radius:8px;color:var(--text)}
+#odds-note:empty{display:none}
 .bk-desktop{display:flex;gap:0;overflow-x:auto;align-items:stretch;min-height:500px}
 .bk-col{display:flex;flex-direction:column;min-width:190px;max-width:220px;flex-shrink:0}
 .bk-col-header{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:5px 8px;text-align:center;border-bottom:1px solid var(--border);margin-bottom:2px}
@@ -219,9 +221,6 @@
     <input type="search" id="search-teams" placeholder="Search teams…" oninput="renderRankings()">
     <select id="filter-class" onchange="onRankingsClassChange()">
       <option value="">All Classes</option>
-      <option>AAAAAA</option><option>AAAAA</option><option>AAAA</option>
-      <option>AAA</option><option>AA</option><option>A DI</option>
-      <option>A DII</option><option>Private</option>
     </select>
     <select id="filter-region" onchange="renderRankings()">
       <option value="">All Regions/Areas</option>
@@ -267,6 +266,7 @@
 <!-- ===================== ODDS ===================== -->
 <div id="tab-odds" class="tab">
   <div class="bracket-tabs" id="odds-nav"></div>
+  <div class="bk-meta" id="odds-note"></div>
   <div class="tbl-wrap">
     <table class="odds-table">
       <thead id="odds-head">
@@ -358,8 +358,31 @@
       <li>Overtime (20-min period): repeat with goals scaled to <code>20/80</code> of full-game rates</li>
       <li>Penalty kicks: sigmoid of log attack-rate ratio (α_h / α_a)</li>
     </ol>
-    <p style="margin-top:8px"><strong>Home advantage:</strong> the higher-rated team hosts rounds 1–4; the
-    championship is on a neutral site. Home advantage applies γ to the home team's expected goal rate.</p>
+    <p style="margin-top:8px"><strong>Home advantage:</strong> with GHSA's seeded brackets (2026–27 on) the
+    home seed hosts the first round and the better seed hosts after that; for earlier seasons the higher-rated
+    team hosts rounds 1–4. The championship is on a neutral site. Home advantage applies γ to the home team's
+    expected goal rate.</p>
+  </div>
+
+  <div class="method-section">
+    <h3>2026–27 Playoff Format &amp; PSR</h3>
+    <p>From 2026–27 every class has a 32-team bracket. Each region (Class A: area) champion qualifies and
+    hosts a first-round game; the rest of the field comes from GHSA's Post Season Ranking:</p>
+    <p><code>PSR = 0.35·WP + 0.35·OWP + 0.30·OOWP</code></p>
+    <ul style="margin:6px 0 0 18px;line-height:1.7">
+      <li><strong>WP</strong>: wins ÷ games. A win over a non-GHSA opponent counts 0.9, and at most 20% of a team's games can be non-GHSA wins.</li>
+      <li><strong>OWP</strong>: average WP of each opponent, per game played, with the games against the team removed.</li>
+      <li><strong>OOWP</strong>: average OWP of each opponent, per game played.</li>
+      <li>Ties on PSR: head-to-head, WP, OWP, OOWP, coin toss. Teams need 14 games to qualify.</li>
+    </ul>
+    <p style="margin-top:6px"><strong>Seeding:</strong> seeds 1–16 (home games) go to the region champions plus the best
+    other teams by PSR, in PSR order; seeds 17–32 are the next teams by PSR. First-round pairings: 1–32, 16–17, 9–24,
+    8–25, 5–28, 12–21, 13–20, 4–29, 3–30, 14–19, 11–22, 6–27, 7–26, 10–23, 15–18, 2–31. Before the final, the higher
+    PSR-ranked team hosts.</p>
+    <p style="margin-top:6px"><strong>Playoff odds</strong> simulate the rest of the season: unplayed region games
+    (assumed once or twice per pair until schedules are posted), region standings with the GHSA tiebreakers,
+    PSR, seeding and the bracket. Until GHSA posts the bracket, the Brackets tab shows the field <em>if the season
+    ended today</em>.</p>
   </div>
 
   <div class="method-section">
@@ -392,6 +415,7 @@ let ratingsData = null;
 let preseasonData = null;
 let oddsData = null;
 let bracketsData = null;
+let playoffData = null;       // playoff_odds.json (2026-27 format), when published
 let currentBracket = null;
 let currentOddsBracket = null;
 let currentRegionClass = null;
@@ -435,10 +459,11 @@ function pickSeason(s) {
 async function loadAll() {
   try {
     await loadSeasonIndex();
-    const [rRes, oRes, bRes] = await Promise.all([
+    const [rRes, oRes, bRes, pRes] = await Promise.all([
       fetch(dataBase + 'ratings.json').catch(() => null),
       fetch(dataBase + 'bracket_odds.json').catch(() => null),
       fetch(dataBase + 'brackets.json').catch(() => null),
+      fetch(dataBase + 'playoff_odds.json').catch(() => null),
     ]);
 
     if (rRes && rRes.ok) {
@@ -452,17 +477,14 @@ async function loadAll() {
       showError('tab-rankings', 'ratings.json not found — run the pipeline first.');
     }
 
-    if (oRes && oRes.ok) {
-      oddsData = await oRes.json();
-      populateBracketSelects();
-    } else {
-      document.getElementById('bracket-view').innerHTML =
-        '<div class="error-msg">bracket_odds.json not found — run the pipeline first.</div>';
+    if (oRes && oRes.ok) oddsData = await oRes.json();
+    if (bRes && bRes.ok) bracketsData = await bRes.json();
+    if (pRes && pRes.ok) {
+      playoffData = await pRes.json();
+      // only this season's (a stale file from an older season is ignored)
+      if (ratingsData && playoffData.season !== ratingsData.season) playoffData = null;
     }
-
-    if (bRes && bRes.ok) {
-      bracketsData = await bRes.json();
-    }
+    populateBracketSelects();
 
     renderBrackets();
     renderOdds();
@@ -532,6 +554,9 @@ function onRankingsClassChange() {
 
 function populateFilters() {
   if (!ratingsData) return;
+  const clsSel = document.getElementById('filter-class');
+  clsSel.innerHTML = '<option value="">All Classes</option>' + seasonClasses(ratingsData.teams)
+    .map(c => `<option value="${esc(c)}">${esc(classLabel(c))}</option>`).join('');
   onRankingsClassChange();
 
   // Set up sortable headers
@@ -585,7 +610,7 @@ function renderRankings() {
     return `<tr onclick="openTeamPanel(${t.team_id})">
       <td class="rank">${rankCell}</td>
       <td><strong>${esc(t.name)}</strong></td>
-      <td><span class="badge ${isPrivate ? 'badge-private' : 'badge-class'}">${esc(t.class)}</span></td>
+      <td><span class="badge ${isPrivate ? 'badge-private' : 'badge-class'}">${esc(classLabel(t.class))}</span></td>
       <td style="color:var(--muted)">${t.region_or_area ? (t.region_seed ? `${esc(t.region_or_area)} · ${ordinal(t.region_seed)}` : esc(t.region_or_area)) : '—'}</td>
       <td style="font-variant-numeric:tabular-nums">${esc(t.record ?? '—')}</td>
       <td>
@@ -603,18 +628,24 @@ function renderRankings() {
 // ============================================================
 // Regions tab
 // ============================================================
-const CLASS_ORDER = ['AAAAAA','AAAAA','AAAA','AAA','AA','A DI','A DII','Private'];
+// Every class the site has shown: 2026-27 on is 7A…2A, A, Private; through
+// 2025-26 it was 6A…2A, A DI, A DII, Private. Only classes in the data show.
+const CLASS_ORDER = ['AAAAAAA','AAAAAA','AAAAA','AAAA','AAA','AA','A','A DI','A DII','Private'];
+function seasonClasses(teams, key = 'class') {
+  return CLASS_ORDER.filter(c => teams.some(t => t[key] === c));
+}
+function classOrderIndex(c) { const i = CLASS_ORDER.indexOf(c); return i < 0 ? 99 : i; }
 
 function populateRegionClassNav() {
   if (!ratingsData) return;
   const nav = document.getElementById('region-class-nav');
-  const classes = CLASS_ORDER.filter(c => ratingsData.teams.some(t => t.class === c));
+  const classes = seasonClasses(ratingsData.teams);
   currentRegionClass = classes[0] || null;
 
   classes.forEach((cls, i) => {
     const btn = document.createElement('button');
     btn.className = 'bracket-tab-btn' + (i === 0 ? ' active' : '');
-    btn.textContent = cls;
+    btn.textContent = classLabel(cls);
     btn.onclick = () => {
       nav.querySelectorAll('.bracket-tab-btn').forEach(x => x.classList.remove('active'));
       btn.classList.add('active');
@@ -690,48 +721,41 @@ function toggleRegion(i) {
 // Brackets tab
 // ============================================================
 function populateBracketSelects() {
-  if (!oddsData) return;
   const bracketNav = document.getElementById('bracket-nav');
   const oddsNav = document.getElementById('odds-nav');
+  bracketNav.innerHTML = ''; oddsNav.innerHTML = '';
+  const byOrder = keys => [...new Set(keys)].sort((a, b) => classOrderIndex(a) - classOrderIndex(b));
 
-  // "All" button for Odds nav only
-  const allBtn = document.createElement('button');
-  allBtn.className = 'bracket-tab-btn active';
-  allBtn.textContent = 'All';
-  allBtn.onclick = () => {
-    oddsNav.querySelectorAll('.bracket-tab-btn').forEach(x => x.classList.remove('active'));
-    allBtn.classList.add('active');
-    currentOddsBracket = null;
-    renderOdds();
-  };
-  oddsNav.appendChild(allBtn);
-
-  oddsData.forEach((b, i) => {
-    // Brackets tab button
+  // Brackets tab: GHSA's brackets, or the projected field before they're posted.
+  const bKeys = byOrder((bracketsData || oddsData || []).map(b => b.bracket));
+  bKeys.forEach((key, i) => {
     const bBtn = document.createElement('button');
     bBtn.className = 'bracket-tab-btn' + (i === 0 ? ' active' : '');
-    bBtn.textContent = b.bracket;
+    bBtn.textContent = classLabel(key);
     bBtn.onclick = () => {
       bracketNav.querySelectorAll('.bracket-tab-btn').forEach(x => x.classList.remove('active'));
       bBtn.classList.add('active');
-      currentBracket = b.bracket;
+      currentBracket = key;
       renderBrackets();
     };
     bracketNav.appendChild(bBtn);
+  });
+  if (bKeys.length) currentBracket = bKeys[0];
 
-    // Odds tab button
+  // Odds tab: season playoff odds (2026-27 on) or bracket odds.
+  const oKeys = byOrder(playoffData ? playoffData.teams.map(t => t.bracket) : (oddsData || []).map(b => b.bracket));
+  ['', ...oKeys].forEach(key => {
     const oBtn = document.createElement('button');
-    oBtn.className = 'bracket-tab-btn';
-    oBtn.textContent = b.bracket;
+    oBtn.className = 'bracket-tab-btn' + (key === '' ? ' active' : '');
+    oBtn.textContent = key ? classLabel(key) : 'All';
     oBtn.onclick = () => {
       oddsNav.querySelectorAll('.bracket-tab-btn').forEach(x => x.classList.remove('active'));
       oBtn.classList.add('active');
-      currentOddsBracket = b.bracket;
+      currentOddsBracket = key || null;
       renderOdds();
     };
     oddsNav.appendChild(oBtn);
   });
-  if (oddsData.length > 0) currentBracket = oddsData[0].bracket;
   currentOddsBracket = null;
 }
 
@@ -748,7 +772,10 @@ function renderBrackets() {
     b.teams.forEach(t => { oddsLookup[b.bracket][t.team_id] = t.round_probabilities; });
   });
 
-  if (!bracketsData) { view.innerHTML = '<div class="error-msg">No bracket data.</div>'; return; }
+  if (!bracketsData) {
+    view.innerHTML = `<div class="error-msg">${playoffData ? 'No games yet — the projected bracket appears once games are played. Season playoff odds are on the Odds tab.' : 'No bracket data.'}</div>`;
+    return;
+  }
   const braw = bracketsData.find(b => b.bracket === currentBracket) || bracketsData[0];
   if (!braw) { view.innerHTML = '<div class="error-msg">No bracket data.</div>'; return; }
 
@@ -776,7 +803,12 @@ function renderBrackets() {
   // shows "region·place" from the ratings, e.g. 7·1 = Region 7 champion.
   // Places past 4th get no label: those teams got in because private schools
   // above them play in the Private bracket, so "6th" would read as a seed.
-  function seedLabel(id) {
+  function seedLabel(id, seed) {
+    // 2026-27 on: GHSA seeds 1-32 by PSR (region champions take seeds 1-16).
+    if (seed != null) {
+      const rt = id ? ratingTeam[id] : null;
+      return { text: `#${seed}`, title: `Seed ${seed}${seed <= 16 ? ' · hosts the first round' : ''}${rt && rt.region_or_area ? ' · ' + rt.region_or_area : ''}` };
+    }
     const rt = id ? ratingTeam[id] : null;
     if (!rt || !rt.region_or_area || !rt.region_seed) return null;
     if (rt.region_seed > 4) return null;
@@ -794,12 +826,12 @@ function renderBrackets() {
     const played = !!m.played;
     const isBye = m.bot_name_raw === 'BYE';
 
-    function teamRow(id, nameRaw, fromGame, pct, goals, pk) {
+    function teamRow(id, nameRaw, fromGame, pct, goals, pk, seed) {
       let label;
       if (nameRaw === 'BYE') {
         label = `<span class="bk-placeholder">bye</span>`;
       } else if (id || nameRaw) {
-        const sl = seedLabel(id);
+        const sl = seedLabel(id, seed);
         const seedHtml = sl ? `<span class="bk-seed" title="${esc(sl.title)}">${esc(sl.text)}</span>` : '';
         const click = id ? ` onclick="openTeamPanel(${id})" style="cursor:pointer"` : '';
         label = `${seedHtml}<span class="bk-name"${click}>${tName(id, nameRaw)}</span>`;
@@ -822,8 +854,8 @@ function renderBrackets() {
     const tag = played ? (m.top_pk != null ? 'Final · PKs' : 'Final') : (isBye ? 'Bye' : '');
     return `<div class="bk-game${played ? ' bk-played' : ''}" data-game="${m.game}">
       <div class="bk-gnum">Game ${m.game}${tag ? `<span class="bk-tag">${tag}</span>` : ''}</div>
-      <div class="bk-top">${teamRow(topId, m.top_name_raw, m.top_from_game, topPct, m.top_goals, m.top_pk)}</div>
-      ${teamRow(botId, m.bot_name_raw, m.bottom_from_game, botPct, m.bottom_goals, m.bottom_pk)}
+      <div class="bk-top">${teamRow(topId, m.top_name_raw, m.top_from_game, topPct, m.top_goals, m.top_pk, m.top_seed)}</div>
+      ${teamRow(botId, m.bot_name_raw, m.bottom_from_game, botPct, m.bottom_goals, m.bottom_pk, m.bottom_seed)}
     </div>`;
   }
 
@@ -835,12 +867,16 @@ function renderBrackets() {
   const isMobile = window.innerWidth < 700;
   let html = '';
   if (champId) {
-    html += `<div class="bk-champ">🏆 <b onclick="openTeamPanel(${champId})" style="cursor:pointer">${tName(champId)}</b> — ${esc(braw.bracket)} state champion</div>`;
+    html += `<div class="bk-champ">🏆 <b onclick="openTeamPanel(${champId})" style="cursor:pointer">${tName(champId)}</b> — ${esc(classLabel(braw.bracket))} state champion</div>`;
   }
   const pctNote = nPlayed
     ? 'scores are final results (shootout score in parentheses); % = pre-tournament chance of advancing'
     : '% = probability of advancing';
-  html += `<div class="bk-meta">${nSims ? nSims.toLocaleString() + ' simulations · ' : ''}${esc(braw.bracket)} · ${pctNote} · seed = region·place</div>`;
+  const psrSeeds = rounds[0].matchups.some(m => m.top_seed != null);
+  if (braw.source === 'projected') {
+    html += `<div class="bk-projected"><b>Projected field</b> — if the season ended today: current region leaders take home seeds, everyone else is seeded by PSR computed from games so far. GHSA posts the real bracket after region play ends (Apr 15).</div>`;
+  }
+  html += `<div class="bk-meta">${nSims ? nSims.toLocaleString() + ' simulations · ' : ''}${esc(classLabel(braw.bracket))} · ${pctNote} · ${psrSeeds ? 'seed = PSR seed (1–16 host)' : 'seed = region·place'}</div>`;
 
   if (isMobile) {
     html += '<div class="bk-mobile">';
@@ -866,6 +902,7 @@ function renderBrackets() {
 // Odds tab
 // ============================================================
 function renderOdds() {
+  if (playoffData) return renderPlayoffOdds();
   if (!oddsData) return;
   const brackets = currentOddsBracket ? oddsData.filter(b => b.bracket === currentOddsBracket) : oddsData;
 
@@ -920,9 +957,9 @@ function renderOdds() {
       : '—';
     return `<tr onclick="openTeamPanel(${t.team_id})">
       <td><strong>${esc(t.name)}</strong></td>
-      <td><span class="badge badge-class">${esc(t.class)}</span></td>
+      <td><span class="badge badge-class">${esc(classLabel(t.class))}</span></td>
       <td style="color:var(--muted);font-size:12px">${seedLabel}</td>
-      <td style="color:var(--muted)">${esc(t.bracket)}</td>
+      <td style="color:var(--muted)">${esc(classLabel(t.bracket))}</td>
       <td>${pctCell(t.r16)}</td>
       <td>${pctCell(t.qf)}</td>
       <td>${pctCell(t.sf)}</td>
@@ -930,6 +967,45 @@ function renderOdds() {
       <td>${pctCell(t.champ)}${bar(t.champ)}</td>
     </tr>`;
   }).join('');
+}
+
+// Season playoff odds (2026-27 format): simulate the rest of the season,
+// region champions, PSR at-large bids and seeding, then the bracket.
+let poSort = 'champ';
+function renderPlayoffOdds() {
+  const rows = playoffData.teams
+    .filter(t => !currentOddsBracket || t.bracket === currentOddsBracket)
+    .map(t => ({ ...t, region_title: t.p_region_champion, playoffs: t.p_playoffs, home: t.p_home,
+                 qf: t.round_probabilities.QF, sf: t.round_probabilities.SF,
+                 final: t.round_probabilities.F, champ: t.round_probabilities.Champ }));
+  rows.sort((a, b) => (b[poSort] ?? 0) - (a[poSort] ?? 0) || b.rating - a.rating);
+  const cols = [
+    { key: 'region_title', label: 'Region title', tip: 'Win the region: automatic bid and a home first-round game' },
+    { key: 'playoffs', label: 'Playoffs', tip: 'Make the 32-team field (region title or PSR at-large)' },
+    { key: 'home', label: 'Home game', tip: 'Seeded 1–16: host a first-round game' },
+    { key: 'qf', label: 'QF' }, { key: 'sf', label: 'SF' }, { key: 'final', label: 'Final' },
+    { key: 'champ', label: 'Champion' },
+  ];
+  const thead = document.getElementById('odds-head');
+  thead.innerHTML = `<tr><th>Team</th><th>Class</th><th>Region</th>
+    <th title="PSR from games played so far (0.35·WP + 0.35·OWP + 0.30·OOWP)">PSR now</th>
+    <th title="Average seed when in the field">Avg seed</th>
+    ${cols.map(c => `<th style="cursor:pointer;user-select:none" data-po-col="${c.key}" title="${esc(c.tip || '')}">${c.label}${poSort === c.key ? ' ↓' : ''}</th>`).join('')}</tr>`;
+  thead.querySelectorAll('th[data-po-col]').forEach(th =>
+    th.addEventListener('click', () => { poSort = th.dataset.poCol; renderPlayoffOdds(); }));
+  const bar = p => `<span class="prob-bar"><span class="prob-bar-fill" style="width:${Math.round(p*100)}%"></span></span>`;
+  document.getElementById('odds-body').innerHTML = rows.map(t => `<tr onclick="openTeamPanel(${t.team_id})">
+      <td><strong>${esc(t.name)}</strong></td>
+      <td><span class="badge ${t.bracket === 'Private' ? 'badge-private' : 'badge-class'}">${esc(classLabel(t.bracket))}</span></td>
+      <td style="color:var(--muted);font-size:12px">${esc(t.region || '—')}</td>
+      <td style="font-variant-numeric:tabular-nums">${t.contests ? t.psr_now.toFixed(3) : '—'}</td>
+      <td style="color:var(--muted)">${t.mean_seed ?? '—'}</td>
+      <td>${pctCell(t.region_title)}</td><td>${pctCell(t.playoffs)}</td><td>${pctCell(t.home)}</td>
+      <td>${pctCell(t.qf)}</td><td>${pctCell(t.sf)}</td><td>${pctCell(t.final)}</td>
+      <td>${pctCell(t.champ)}${bar(t.champ)}</td></tr>`).join('')
+    || '<tr><td colspan="12" class="loading">No teams.</td></tr>';
+  const note = document.getElementById('odds-note');
+  if (note) note.innerHTML = `${Number(playoffData.n_simulations).toLocaleString()} simulations of the rest of the season (${playoffData.region_games_to_play} region games to play) and the 32-team playoffs: region champions qualify and host, everyone else is seeded by PSR. Higher PSR hosts after the first round; the final is neutral.`;
 }
 
 function pctCell(p) {
@@ -950,8 +1026,17 @@ function openTeamPanel(teamId) {
 
   // Bracket odds for this team
   let oddsHtml = '';
-  if (oddsData) {
-    const bracket = oddsData.find(b => b.bracket === (t.class === 'Private' ? 'Private' : t.class));
+  const po = playoffData && playoffData.teams.find(x => x.team_id === teamId);
+  if (po) {
+    const rp = po.round_probabilities;
+    oddsHtml = '<h4>Playoff Odds</h4>' + [
+      ['Region title', pct(po.p_region_champion, 1)], ['Make playoffs', pct(po.p_playoffs, 1)],
+      ['Home first-round game', pct(po.p_home, 1)], ['Average seed', po.mean_seed ?? '—'],
+      ['PSR now', po.contests ? po.psr_now.toFixed(3) : '—'],
+      ['Quarterfinals', pct(rp.QF, 1)], ['Semifinals', pct(rp.SF, 1)], ['Final', pct(rp.F, 1)], ['Champion', pct(rp.Champ, 1)],
+    ].map(([l, v]) => `<div class="stat-row"><span class="stat-label">${l}</span><span class="stat-value">${v}</span></div>`).join('');
+  } else if (oddsData) {
+    const bracket = oddsData.find(b => b.bracket === (t.playoff_bracket || t.class));
     if (bracket) {
       const bt = bracket.teams.find(x => x.team_id === teamId);
       if (bt) {
@@ -1002,7 +1087,7 @@ function openTeamPanel(teamId) {
 
   document.getElementById('team-panel-content').innerHTML = `
     <h3>${esc(t.name)}</h3>
-    <div class="meta">${esc(t.class)} · ${esc(regionSeed)} · ${esc(t.record ?? '')}</div>
+    <div class="meta">${esc(classLabel(t.class))} · ${esc(regionSeed)} · ${esc(t.record ?? '')}</div>
     <div class="stat-row"><span class="stat-label">Rating (overall rank)</span><span class="stat-value">${(t.rating||0).toFixed(3)} (#${t.rating_rank_overall??'—'})</span></div>
     <div class="stat-row"><span class="stat-label">Class rank</span><span class="stat-value">#${t.rating_rank_class??'—'}</span></div>
     <div class="stat-row"><span class="stat-label">Region rank</span><span class="stat-value">#${t.rating_rank_region??'—'}</span></div>
@@ -1044,10 +1129,10 @@ async function loadPreseason() {
     `Each team starts from its ${esc(preseasonData.previous_season)} final rating, pulled ${Math.round((1 - k) * 100)}% of the way toward the average of its new class` +
       (cal ? ` (the share that best predicted the ${esc(cal.season)} state playoffs from a year away).` : '.'),
     `Region odds simulate each new region ${Number(preseasonData.n_sims).toLocaleString()} times with GHSA's tiebreakers. Until schedules are posted, region opponents are assumed to meet twice in regions of six or fewer teams and once otherwise.`,
+    ...(preseasonData.playoffs ? [`Playoff odds simulate the whole season ${Number(preseasonData.playoffs.n_sims).toLocaleString()} times under GHSA's new format: each region champion qualifies and hosts a first-round game, the rest of each 32-team bracket is filled by PSR. With no non-region schedules posted yet, PSR comes from region games (and the few known fixtures), so it leans on region strength. A private school that wins a region takes its automatic bid to the Private bracket; the top public school is counted as that region's champion for its class (GHSA hasn't spelled this out).`] : []),
     `Regions are GHSA's 2026–28 alignment; Class A soccer is an area sport, so its areas may differ. Private-class schools play region games but enter the Private bracket. New programs appear once GHSA's ${label} boys-soccer page goes live.`,
   ].map(x => `<div>${x}</div>`).join('');
-  const classes = ['', ...['AAAAAAA','AAAAAA','AAAAA','AAAA','AAA','AA','A','Private']
-    .filter(c => preseasonData.teams.some(t => t.class === c))];
+  const classes = ['', ...seasonClasses(preseasonData.teams)];
   const nav = document.getElementById('ps-class-nav');
   nav.innerHTML = '';
   classes.forEach(c => {
@@ -1096,8 +1181,10 @@ function renderPreseason() {
   if (!teams.length) { body.innerHTML = '<div class="loading">No teams match.</div>'; return; }
   const maxR = Math.max(...preseasonData.teams.map(t => t.rating));
   if (psView === 'rank') {
+    const hasPo = teams.some(t => t.playoff_odds);
     const rows = teams.map(t => {
       const o = t.region_odds;
+      const po = t.playoff_odds;
       const p = t.prev || {};
       return `<tr onclick="openPreseasonPanel(${t.team_id})" style="cursor:pointer">
         <td class="rank">${psClass ? t.rank_class : t.rank_overall}</td>
@@ -1107,21 +1194,22 @@ function renderPreseason() {
         <td style="font-variant-numeric:tabular-nums">${t.rating.toFixed(3)}<span class="rating-bar"><span class="rating-bar-fill" style="display:block;width:${(100 * t.rating / maxR).toFixed(0)}%"></span></span></td>
         <td class="ps-prev">#${p.rank_overall ?? '—'} · ${esc(p.record || '—')} · ${esc(classLabel(p.class || ''))}</td>
         <td><span class="ps-pct">${o ? pct(o.p_champion) : '—'}</span>${o ? `<span class="ps-bar"><span style="width:${(100 * o.p_champion).toFixed(0)}%"></span></span>` : ''}</td>
+        ${hasPo ? `<td class="ps-pct">${po ? pct(po.p_playoffs) : '—'}</td><td class="ps-pct">${po ? pct(po.round_probabilities.Champ) : '—'}</td>` : ''}
       </tr>`;
     }).join('');
     body.innerHTML = `<div class="tbl-wrap"><table><thead><tr>
       <th>${psClass ? 'Class rank' : 'Rank'}</th><th>Team</th><th>Class</th><th>Region</th><th>Preseason rating</th>
       <th>${esc(preseasonData.previous_season)} (rank · record · class)</th><th>Region title</th>
+      ${hasPo ? '<th title="Make the 32-team state playoff field">Playoffs</th><th title="Win the state title">State title</th>' : ''}
       </tr></thead><tbody>${rows}</tbody></table></div>`;
     return;
   }
   // Region view
   const byReg = {};
   teams.forEach(t => { if (t.region) (byReg[t.region] = byReg[t.region] || []).push(t); });
-  const order = ['AAAAAAA','AAAAAA','AAAAA','AAAA','AAA','AA','A'];
   const regs = Object.keys(byReg).sort((a, b) => {
     const [na, ca] = a.split('-'), [nb, cb] = b.split('-');
-    return order.indexOf(ca) - order.indexOf(cb) || (+na) - (+nb);
+    return classOrderIndex(ca) - classOrderIndex(cb) || (+na) - (+nb);
   });
   const colors = ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#64748b', '#475569', '#334155', '#1e293b', '#0f172a', '#020617'];
   body.innerHTML = '<div class="ps-regions">' + regs.map(reg => {
@@ -1177,6 +1265,10 @@ function openPreseasonPanel(teamId) {
     ${o ? `<h4>Region odds</h4>
       <div class="stat-row"><span class="stat-label">Expected region record</span><span class="stat-value">${o.exp_wins.toFixed(1)}–${o.exp_losses.toFixed(1)}</span></div>
       ${placeRows}` : ''}
+    ${t.playoff_odds ? (() => { const q = t.playoff_odds, r = q.round_probabilities; return `<h4>State playoff odds</h4>` + [
+      ['Make playoffs', pct(q.p_playoffs, 1)], ['Home first-round game', pct(q.p_home, 1)], ['Average seed', q.mean_seed ?? '—'],
+      ['Quarterfinals', pct(r.QF, 1)], ['Semifinals', pct(r.SF, 1)], ['Final', pct(r.F, 1)], ['State champion', pct(r.Champ, 1)],
+    ].map(([l, v]) => `<div class="stat-row"><span class="stat-label">${l}</span><span class="stat-value">${v}</span></div>`).join(''); })() : ''}
     ${fx}`;
   document.getElementById('team-panel').classList.add('open');
 }

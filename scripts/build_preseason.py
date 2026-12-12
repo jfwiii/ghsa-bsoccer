@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import pandas as pd  # noqa: E402
 
-from model import preseason as ps, region_odds  # noqa: E402
+from model import playoff_odds, preseason as ps, region_odds  # noqa: E402
 from model.simulate import _win_prob  # noqa: E402
 from pipeline import archive, playoff_history as ph, regions  # noqa: E402
 
@@ -109,6 +109,7 @@ def main() -> None:
     ap.add_argument("--carryover", type=float, default=None,
                     help="override the calibrated carry-over k")
     ap.add_argument("--n-sims", type=int, default=10000)
+    ap.add_argument("--n-playoff-sims", type=int, default=5000)
     ap.add_argument("--offline", action="store_true", help="use saved GHSA pages")
     ap.add_argument("--out", type=Path, default=Path("public/preseason.json"))
     args = ap.parse_args()
@@ -222,6 +223,17 @@ def main() -> None:
              len(groups), args.n_sims, per_pair or "none")
     odds = region_odds.simulate_all(groups, pre, n_sims=args.n_sims, per_pair=per_pair)
 
+    # --- playoff odds (2026-27 format) ---------------------------------------
+    season_teams = {t: {"bracket": new_class[t], "region": team_region.get(t)} for t in teams}
+    known = [(f["home_id"], f["away_id"]) for f in fixtures
+             if f.get("kind") != "scrimmage" and f["home_id"] in season_teams and f["away_id"] in season_teams
+             and not (team_region.get(f["home_id"]) and team_region.get(f["home_id"]) == team_region.get(f["away_id"]))]
+    season_fixtures = playoff_odds.remaining_region_fixtures(groups, [], per_pair) + known
+    log.info("simulating the season and playoffs: %d games to play, %d sims",
+             len(season_fixtures), args.n_playoff_sims)
+    po = playoff_odds.simulate_season(pre, season_teams, groups, [], season_fixtures,
+                                      n_sims=args.n_playoff_sims, seed=7)
+
     # --- assemble -------------------------------------------------------------
     rating = pre["rating"]
     order = sorted(teams, key=lambda t: -rating[t])
@@ -253,6 +265,7 @@ def main() -> None:
                      "rating": r.get("rating"), "rank_overall": r.get("rating_rank_overall"),
                      "rank_class": r.get("rating_rank_class"), "playoff_bracket": r.get("playoff_bracket")},
             "region_odds": o,
+            "playoff_odds": po["teams"].get(t),
             "fixtures": sorted(by_team.get(t, []), key=lambda x: x["date"]),
         })
 
@@ -270,9 +283,12 @@ def main() -> None:
             f"Preseason rating = last season's final rating, regressed {round((1 - k) * 100)}% toward the average of the team's {label} class.",
             "Region odds assume every pair of region teams meets twice in regions of six or fewer and once otherwise, until schedules are posted.",
             "Regions are GHSA's 2026-28 alignment (football regions). Class A soccer is an area sport; its areas may be grouped differently.",
+            "Playoff odds follow GHSA's 2026-27 format: region champions get home seeds (1-16), everyone else is seeded by PSR into 32-team brackets. Until schedules are posted, PSR is projected from region games and the few known fixtures, so it leans on region strength.",
             f"Teams are {prev} boys-soccer teams; new programs appear once GHSA's {label} boys-soccer page is live.",
         ],
         "regions": region_info,
+        "playoffs": {"n_sims": args.n_playoff_sims, "field_size": 32, "home_seeds": 16,
+                     "brackets": po["brackets"]},
         "teams": out_teams,
     }
     text = json.dumps(payload, indent=1, allow_nan=False)

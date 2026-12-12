@@ -27,7 +27,7 @@ log = logging.getLogger(__name__)
 
 SEASONS_DIR = Path("seasons")
 PUBLIC_DIR = Path("public")
-ARCHIVED_FILES = ("ratings.json", "bracket_odds.json", "brackets.json")
+ARCHIVED_FILES = ("ratings.json", "bracket_odds.json", "brackets.json", "playoff_odds.json")
 
 
 def season_end_year(today: Optional[date] = None) -> int:

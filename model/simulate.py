@@ -150,8 +150,9 @@ def simulate_bracket(bracket: dict, dc_result: dict,
     For each matchup in each round, all N outcomes are drawn simultaneously
     via a single rng.random() call — no Python loop over simulations.
 
-    Home advantage: the higher-rated team (DC rating) hosts rounds 1–4.
-    The championship round is neutral.
+    Home advantage: the better seed hosts when the bracket carries seeds
+    (GHSA's PSR seeding from 2026-27), else the higher-rated team (DC
+    rating). The championship round is neutral.
 
     Returns a dict formatted for bracket_odds.json.
     """
@@ -176,6 +177,12 @@ def simulate_bracket(bracket: dict, dc_result: dict,
         if m.get("bottom_team_id"):
             team_ids.add(int(m["bottom_team_id"]))
     team_ids_list = sorted(team_ids)
+    seed_of: dict[int, int] = {}
+    for m in r1_matchups:
+        for side in ("top", "bottom"):
+            tid, sd = m.get(f"{side}_team_id"), m.get(f"{side}_seed")
+            if tid and isinstance(sd, (int, float)):
+                seed_of[int(tid)] = int(sd)
 
     rating   = dc_result.get("rating", {})
     pmf_cache: dict = {}
@@ -253,9 +260,11 @@ def simulate_bracket(bracket: dict, dc_result: dict,
                     if is_champ:
                         p_top = get_wp(team_h, team_a, True)
                     else:
-                        r_h = rating.get(team_h, 0.0)
-                        r_a = rating.get(team_a, 0.0)
-                        if r_h >= r_a:
+                        if team_h in seed_of and team_a in seed_of:
+                            top_hosts = seed_of[team_h] < seed_of[team_a]
+                        else:
+                            top_hosts = rating.get(team_h, 0.0) >= rating.get(team_a, 0.0)
+                        if top_hosts:
                             # top team is higher-rated → home
                             p_top = get_wp(team_h, team_a, False)
                         else:
