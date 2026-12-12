@@ -157,3 +157,84 @@ def fetch_alignment_page(label: str, session=None) -> Optional[dict[str, tuple[s
         return None
     parsed = parse_alignment_page(page.text)
     return parsed or None
+
+
+# ---------------------------------------------------------------------------
+# Class A soccer areas (/soccer-areas-<cycle>), 2026-28 on
+# ---------------------------------------------------------------------------
+# Class A is an "area" sport in soccer: its areas are posted separately and
+# differ from the football regions on the alignment page.
+
+_AREA = re.compile(r"^Area (\d+)-(A)\s*\(\d+\)$")
+_AREA_STOP = re.compile(r"^=+$|^Area Coordinator$")
+
+
+def area_cycle(label: str) -> str:
+    """'2026-27' and '2027-28' → '2026-2028' (GHSA realigns every two years, even years)."""
+    start = int(label[:4])
+    start -= start % 2
+    return f"{start}-{start + 2}"
+
+
+def parse_area_page(page_html: str) -> dict[str, tuple[str, str]]:
+    """{school: ("3-A", "A")} from GHSA's soccer-areas page."""
+    import html as html_mod
+    body = re.sub(r"<script.*?</script>|<style.*?</style>", "", page_html, flags=re.S)
+    lines = [re.sub(r"\s+", " ", html_mod.unescape(x)).strip()
+             for x in re.sub(r"<[^>]+>", "\n", body).split("\n")]
+    out: dict[str, tuple[str, str]] = {}
+    current = None
+    for x in (x for x in lines if x):
+        if _PAGE_END.match(x):
+            break
+        m = _AREA.match(x)
+        if m:
+            current = (f"{m.group(1)}-A", "A")
+            continue
+        if _AREA_STOP.match(x) or _PAGE_CLASS.match(x):
+            current = None
+            continue
+        if current is not None:
+            out[x] = current
+    return out
+
+
+def fetch_area_page(label: str, session=None) -> Optional[dict[str, tuple[str, str]]]:
+    """Class A soccer areas for a season's cycle, or None if not published."""
+    import requests
+    from pipeline.playoff_history import BASE_URL, USER_AGENT
+    session = session or requests.Session()
+    session.headers.setdefault("User-Agent", USER_AGENT)
+    url = f"{BASE_URL}/soccer-areas-{area_cycle(label)}"
+    try:
+        page = session.get(url, timeout=30)
+        page.raise_for_status()
+    except requests.RequestException as e:
+        log.info("soccer areas page %s unavailable: %s", url, e)
+        return None
+    return parse_area_page(page.text) or None
+
+
+def apply_areas(region_map: dict[str, tuple[str, str]],
+                areas: Optional[dict[str, tuple[str, str]]]) -> dict[str, tuple[str, str]]:
+    """
+    The alignment with Class A's football regions replaced by the soccer
+    areas: Class A schools not in an area (no soccer team) lose their region.
+    """
+    if not areas:
+        return region_map
+    out = {s: rc for s, rc in region_map.items() if rc[1] != "A"}
+    out.update(areas)
+    return out
+
+
+def load_areas(label: str, season_dir: Path, offline: bool = False) -> Optional[dict[str, tuple[str, str]]]:
+    """Fetch (unless offline) and save seasons/<label>/soccer_areas.json; else the saved copy."""
+    path = season_dir / "soccer_areas.json"
+    areas = None if offline else fetch_area_page(label)
+    if areas:
+        season_dir.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(areas, indent=1))
+    elif path.exists():
+        areas = {k: tuple(v) for k, v in json.loads(path.read_text()).items()}
+    return areas

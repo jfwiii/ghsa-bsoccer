@@ -1135,7 +1135,7 @@ async function loadPreseason() {
     ...(preseasonData.playoffs ? [`Playoff odds simulate the whole season ${Number(preseasonData.playoffs.n_sims).toLocaleString()} times under GHSA's new format: each region champion qualifies and hosts a first-round game, the rest of each 32-team bracket is filled by PSR. ${preseasonData.playoffs.schedule_basis === 'full schedule'
       ? `PSR is projected from every team's full posted GHSA schedule (non-region and out-of-state games included), and teams need 14 games to qualify.`
       : `Until most teams' schedules are posted on GHSA, PSR is projected from region games only, for every team (even where a schedule is known, so no team gets games the others don't). That makes it mostly region win %: good teams in weaker regions rise and teams in strong regions sink. Treat these as rough until real schedules come in — this page rebuilds itself once they do.`} A private school that wins a region takes its automatic bid to the Private bracket; the top public school is counted as that region's champion for its class (GHSA hasn't spelled this out).`] : []),
-    `Regions are GHSA's 2026–28 alignment; Class A soccer is an area sport, so its areas may differ. Private-class schools play region games but enter the Private bracket. New programs appear once GHSA's ${label} boys-soccer page goes live.`,
+    `Regions are GHSA's 2026–28 alignment; Class A plays in GHSA's 2026–28 soccer areas. Private-class schools play region games but enter the Private bracket. New programs appear once GHSA's ${label} boys-soccer page goes live.`,
   ].map(x => `<div>${x}</div>`).join('');
   const classes = ['', ...seasonClasses(preseasonData.teams)];
   const nav = document.getElementById('ps-class-nav');

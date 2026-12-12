@@ -157,6 +157,11 @@ def main(argv: list[str] | None = None) -> Path:
 
     # --- new classes and regions --------------------------------------------
     align = load_alignment(label, season_dir, args.offline)
+    # Class A soccer plays in areas, posted separately from the football regions
+    areas = regions.load_areas(label, season_dir, args.offline)
+    align = regions.apply_areas(align, areas)
+    log.info("Class A: %s", f"{len(areas)} schools in {len(set(v[0] for v in areas.values()))} soccer areas"
+             if areas else "no soccer areas posted; using the football regions")
     schools = load_school_classes(label, season_dir, args.offline)
     names = pd.DataFrame([{"team_id": t, "name": r["name"], "class": r["class"]}
                           for t, r in prev_teams.items()])
@@ -320,6 +325,7 @@ def main(argv: list[str] | None = None) -> Path:
             f"Preseason rating = last season's final rating, regressed {round((1 - k) * 100)}% toward the average of the team's {label} class.",
             "Region odds: how often region opponents meet comes from GHSA's posted schedule where it shows; otherwise twice in regions of six or fewer and once in larger ones.",
             ("Regions and Class A areas are from GHSA's posted soccer schedule." if schedule is not None else
+             "Regions are GHSA's 2026-28 alignment; Class A plays in GHSA's 2026-28 soccer areas." if areas else
              "Regions are GHSA's 2026-28 alignment (football regions). Class A soccer is an area sport; its areas may be grouped differently."),
             ("Playoff odds follow GHSA's 2026-27 format: region champions get home seeds (1-16), everyone else is seeded by PSR into 32-team brackets. " +
              ("PSR is projected from every team's full posted schedule (non-region and non-GHSA games included), with the 14-game minimum."

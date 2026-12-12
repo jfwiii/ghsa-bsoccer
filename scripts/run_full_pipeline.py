@@ -652,6 +652,10 @@ def main():
         if not mini:
             regions_module.save_region_map(
                 region_map, archive_module.SEASONS_DIR / archive_module.season_label())
+        # Class A soccer plays in areas, posted apart from the football regions
+        region_map = regions_module.apply_areas(region_map, regions_module.load_areas(
+            archive_module.season_label(),
+            archive_module.SEASONS_DIR / archive_module.season_label(), offline=mini))
         team_regions = regions_module.resolve_region_alignments(
             region_map, pd.DataFrame(teams_raw))
     except Exception as e:

@@ -64,3 +64,24 @@ def test_parse_alignment_page():
         "Towns County": ("8-A", "A"),
     }
     assert regions.parse_alignment_page("<html>nothing</html>") == {}
+
+
+AREA_HTML = """<div>Soccer Areas for 2026-2028</div><p>Soccer</p><h3>A (36)</h3>
+<h4>Area 1-A (2)</h4><p>Atkinson County</p><p>Echols County</p>
+<p>============================</p><p>Area Coordinator</p><p>Keenan Thomas</p><p>Atkinson County</p>
+<h3>A (36)</h3><h4>Area 6-A (2)</h4><p>B.E.S.T Academy</p><p>Trion</p>
+<p>============================</p><p>Area Coordinator</p><p>John Cornett</p><p>Trion</p>
+<p>36 Schools</p><p>151 South Bethel Street</p>"""
+
+
+def test_parse_area_page_and_apply():
+    from pipeline import regions
+    areas = regions.parse_area_page(AREA_HTML)
+    assert areas == {"Atkinson County": ("1-A", "A"), "Echols County": ("1-A", "A"),
+                     "B.E.S.T Academy": ("6-A", "A"), "Trion": ("6-A", "A")}
+    football = {"Atkinson County": ("2-A", "A"), "Pelham": ("1-A", "A"), "Dalton": ("7-AAAAA", "AAAAA")}
+    merged = regions.apply_areas(football, areas)
+    assert merged["Atkinson County"] == ("1-A", "A")
+    assert "Pelham" not in merged                      # Class A school with no soccer area
+    assert merged["Dalton"] == ("7-AAAAA", "AAAAA")
+    assert regions.area_cycle("2026-27") == regions.area_cycle("2027-28") == "2026-2028"
