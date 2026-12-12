@@ -176,7 +176,7 @@
 <header>
   <div>
     <h1>GHSA Boys Soccer</h1>
-    <div class="subtitle">Ratings &amp; Bracket Simulator · 2025–2026</div>
+    <div class="subtitle" id="subtitle">Ratings &amp; Bracket Simulator</div>
   </div>
   <div class="updated" id="updated-ts"></div>
 </header>
@@ -383,6 +383,7 @@
 // State
 // ============================================================
 let ratingsData = null;
+let preseasonData = null;
 let oddsData = null;
 let bracketsData = null;
 let currentBracket = null;
@@ -405,8 +406,7 @@ async function loadAll() {
 
     if (rRes && rRes.ok) {
       ratingsData = await rRes.json();
-      document.getElementById('updated-ts').textContent =
-        'Updated: ' + new Date(ratingsData.fit_timestamp).toLocaleString();
+      updateHeader();
       populateFilters();
       renderRankings();
       populateRegionClassNav();
@@ -444,7 +444,27 @@ function showError(tabId, msg) {
 // ============================================================
 // Tab navigation
 // ============================================================
+// "2025-26" → "2025–26"
+function seasonLabel(s) { return s ? String(s).replace('-', '–') : ''; }
+
+// The header names the season of whatever the open tab shows: the preseason
+// tab is next season, every other tab is ratings.json's season.
+let currentTab = 'rankings';
+function updateHeader() {
+  const sub = document.getElementById('subtitle');
+  const ts = document.getElementById('updated-ts');
+  if (currentTab === 'preseason' && preseasonData) {
+    sub.textContent = `Preseason Ratings & Region Odds · ${seasonLabel(preseasonData.season)}`;
+    ts.textContent = 'Built: ' + new Date(preseasonData.built_at).toLocaleString();
+  } else if (ratingsData) {
+    sub.textContent = 'Ratings & Bracket Simulator' + (ratingsData.season ? ` · ${seasonLabel(ratingsData.season)}` : '');
+    ts.textContent = 'Updated: ' + new Date(ratingsData.fit_timestamp).toLocaleString();
+  }
+}
+
 function showTab(name) {
+  currentTab = name;
+  updateHeader();
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('nav button').forEach(b =>
     b.classList.toggle('active', b.dataset.tab === name));
@@ -968,7 +988,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel()
 // ============================================================
 // Preseason tab
 // ============================================================
-let preseasonData = null;
 let psClass = '';
 let psView = 'rank';
 
