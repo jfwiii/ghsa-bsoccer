@@ -1,0 +1,1830 @@
+{
+ "Camden County": [
+  "1-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Colquitt County": [
+  "1-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Lowndes": [
+  "1-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Richmond Hill": [
+  "1-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Valdosta": [
+  "1-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Carrollton": [
+  "2-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Douglas County": [
+  "2-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "East Coweta": [
+  "2-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Northgate": [
+  "2-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Westlake": [
+  "2-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Campbell": [
+  "3-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Harrison": [
+  "3-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Hillgrove": [
+  "3-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Kennesaw Mountain": [
+  "3-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "McEachern": [
+  "3-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "North Atlanta": [
+  "3-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Pebblebrook": [
+  "3-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Archer": [
+  "4-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Grayson": [
+  "4-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Newton": [
+  "4-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Rockdale County": [
+  "4-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "South Gwinnett": [
+  "4-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Cherokee": [
+  "5-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Etowah": [
+  "5-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Marietta": [
+  "5-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "North Cobb": [
+  "5-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "North Paulding": [
+  "5-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Paulding County": [
+  "5-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Walton": [
+  "5-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Wheeler": [
+  "5-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Alliance Academy": [
+  "6-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Denmark": [
+  "6-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Forsyth Central": [
+  "6-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Innovation Academy": [
+  "6-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Lambert": [
+  "6-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "North Forsyth": [
+  "6-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "South Forsyth": [
+  "6-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "West Forsyth": [
+  "6-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Berkmar": [
+  "7-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Brookwood": [
+  "7-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Duluth": [
+  "7-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Norcross": [
+  "7-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "North Gwinnett": [
+  "7-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Parkview": [
+  "7-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Peachtree Ridge": [
+  "7-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Buford": [
+  "8-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Central Gwinnett": [
+  "8-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Collins Hill": [
+  "8-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Dacula": [
+  "8-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Discovery": [
+  "8-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Mill Creek": [
+  "8-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Seckinger": [
+  "8-AAAAAAA",
+  "AAAAAAA"
+ ],
+ "Bradwell Institute": [
+  "1-AAAAAA",
+  "AAAAAA"
+ ],
+ "Brunswick": [
+  "1-AAAAAA",
+  "AAAAAA"
+ ],
+ "Effingham County": [
+  "1-AAAAAA",
+  "AAAAAA"
+ ],
+ "Glynn Academy": [
+  "1-AAAAAA",
+  "AAAAAA"
+ ],
+ "Greenbrier": [
+  "1-AAAAAA",
+  "AAAAAA"
+ ],
+ "Grovetown": [
+  "1-AAAAAA",
+  "AAAAAA"
+ ],
+ "Lakeside, Evans": [
+  "1-AAAAAA",
+  "AAAAAA"
+ ],
+ "South Effingham": [
+  "1-AAAAAA",
+  "AAAAAA"
+ ],
+ "Coffee": [
+  "2-AAAAAA",
+  "AAAAAA"
+ ],
+ "Houston County": [
+  "2-AAAAAA",
+  "AAAAAA"
+ ],
+ "Lee County": [
+  "2-AAAAAA",
+  "AAAAAA"
+ ],
+ "Northside, Warner Robins": [
+  "2-AAAAAA",
+  "AAAAAA"
+ ],
+ "Thomas County Central": [
+  "2-AAAAAA",
+  "AAAAAA"
+ ],
+ "Tift County": [
+  "2-AAAAAA",
+  "AAAAAA"
+ ],
+ "Veterans": [
+  "2-AAAAAA",
+  "AAAAAA"
+ ],
+ "Creekside": [
+  "3-AAAAAA",
+  "AAAAAA"
+ ],
+ "Hughes": [
+  "3-AAAAAA",
+  "AAAAAA"
+ ],
+ "Lovejoy": [
+  "3-AAAAAA",
+  "AAAAAA"
+ ],
+ "McIntosh": [
+  "3-AAAAAA",
+  "AAAAAA"
+ ],
+ "Morrow": [
+  "3-AAAAAA",
+  "AAAAAA"
+ ],
+ "Newnan": [
+  "3-AAAAAA",
+  "AAAAAA"
+ ],
+ "Northside, Columbus": [
+  "3-AAAAAA",
+  "AAAAAA"
+ ],
+ "Tri-Cities": [
+  "3-AAAAAA",
+  "AAAAAA"
+ ],
+ "Woodward Academy": [
+  "3-AAAAAA",
+  "AAAAAA"
+ ],
+ "Alcovy": [
+  "4-AAAAAA",
+  "AAAAAA"
+ ],
+ "Chamblee": [
+  "4-AAAAAA",
+  "AAAAAA"
+ ],
+ "Decatur": [
+  "4-AAAAAA",
+  "AAAAAA"
+ ],
+ "Dunwoody": [
+  "4-AAAAAA",
+  "AAAAAA"
+ ],
+ "Heritage, Conyers": [
+  "4-AAAAAA",
+  "AAAAAA"
+ ],
+ "Lakeside, DeKalb": [
+  "4-AAAAAA",
+  "AAAAAA"
+ ],
+ "Meadowcreek": [
+  "4-AAAAAA",
+  "AAAAAA"
+ ],
+ "Midtown": [
+  "4-AAAAAA",
+  "AAAAAA"
+ ],
+ "Shiloh": [
+  "4-AAAAAA",
+  "AAAAAA"
+ ],
+ "Alexander": [
+  "5-AAAAAA",
+  "AAAAAA"
+ ],
+ "Chapel Hill": [
+  "5-AAAAAA",
+  "AAAAAA"
+ ],
+ "East Paulding": [
+  "5-AAAAAA",
+  "AAAAAA"
+ ],
+ "Hiram": [
+  "5-AAAAAA",
+  "AAAAAA"
+ ],
+ "New Manchester": [
+  "5-AAAAAA",
+  "AAAAAA"
+ ],
+ "Osborne": [
+  "5-AAAAAA",
+  "AAAAAA"
+ ],
+ "South Cobb": [
+  "5-AAAAAA",
+  "AAAAAA"
+ ],
+ "South Paulding": [
+  "5-AAAAAA",
+  "AAAAAA"
+ ],
+ "Creekview": [
+  "6-AAAAAA",
+  "AAAAAA"
+ ],
+ "Kell": [
+  "6-AAAAAA",
+  "AAAAAA"
+ ],
+ "Lassiter": [
+  "6-AAAAAA",
+  "AAAAAA"
+ ],
+ "Pope": [
+  "6-AAAAAA",
+  "AAAAAA"
+ ],
+ "River Ridge": [
+  "6-AAAAAA",
+  "AAAAAA"
+ ],
+ "Rome": [
+  "6-AAAAAA",
+  "AAAAAA"
+ ],
+ "Sequoyah": [
+  "6-AAAAAA",
+  "AAAAAA"
+ ],
+ "Woodstock": [
+  "6-AAAAAA",
+  "AAAAAA"
+ ],
+ "Alpharetta": [
+  "7-AAAAAA",
+  "AAAAAA"
+ ],
+ "Gainesville": [
+  "7-AAAAAA",
+  "AAAAAA"
+ ],
+ "Johns Creek": [
+  "7-AAAAAA",
+  "AAAAAA"
+ ],
+ "Lanier": [
+  "7-AAAAAA",
+  "AAAAAA"
+ ],
+ "Milton": [
+  "7-AAAAAA",
+  "AAAAAA"
+ ],
+ "Riverwood": [
+  "7-AAAAAA",
+  "AAAAAA"
+ ],
+ "Roswell": [
+  "7-AAAAAA",
+  "AAAAAA"
+ ],
+ "Apalachee": [
+  "8-AAAAAA",
+  "AAAAAA"
+ ],
+ "Cedar Shoals": [
+  "8-AAAAAA",
+  "AAAAAA"
+ ],
+ "Clarke Central": [
+  "8-AAAAAA",
+  "AAAAAA"
+ ],
+ "Habersham Central": [
+  "8-AAAAAA",
+  "AAAAAA"
+ ],
+ "Jackson County": [
+  "8-AAAAAA",
+  "AAAAAA"
+ ],
+ "Loganville": [
+  "8-AAAAAA",
+  "AAAAAA"
+ ],
+ "Mountain View": [
+  "8-AAAAAA",
+  "AAAAAA"
+ ],
+ "Walnut Grove": [
+  "8-AAAAAA",
+  "AAAAAA"
+ ],
+ "Benedictine": [
+  "1-AAAAA",
+  "AAAAA"
+ ],
+ "Evans": [
+  "1-AAAAA",
+  "AAAAA"
+ ],
+ "Groves": [
+  "1-AAAAA",
+  "AAAAA"
+ ],
+ "Jenkins": [
+  "1-AAAAA",
+  "AAAAA"
+ ],
+ "Richmond Academy": [
+  "1-AAAAA",
+  "AAAAA"
+ ],
+ "Statesboro": [
+  "1-AAAAA",
+  "AAAAA"
+ ],
+ "Ware County": [
+  "1-AAAAA",
+  "AAAAA"
+ ],
+ "Wayne County": [
+  "1-AAAAA",
+  "AAAAA"
+ ],
+ "Eagles Landing": [
+  "2-AAAAA",
+  "AAAAA"
+ ],
+ "Jones County": [
+  "2-AAAAA",
+  "AAAAA"
+ ],
+ "Locust Grove": [
+  "2-AAAAA",
+  "AAAAA"
+ ],
+ "Ola": [
+  "2-AAAAA",
+  "AAAAA"
+ ],
+ "Perry": [
+  "2-AAAAA",
+  "AAAAA"
+ ],
+ "Union Grove": [
+  "2-AAAAA",
+  "AAAAA"
+ ],
+ "Warner Robins": [
+  "2-AAAAA",
+  "AAAAA"
+ ],
+ "Central, Carroll": [
+  "3-AAAAA",
+  "AAAAA"
+ ],
+ "Griffin": [
+  "3-AAAAA",
+  "AAAAA"
+ ],
+ "Harris County": [
+  "3-AAAAA",
+  "AAAAA"
+ ],
+ "LaGrange": [
+  "3-AAAAA",
+  "AAAAA"
+ ],
+ "Lithia Springs": [
+  "3-AAAAA",
+  "AAAAA"
+ ],
+ "Starrs Mill": [
+  "3-AAAAA",
+  "AAAAA"
+ ],
+ "Whitewater": [
+  "3-AAAAA",
+  "AAAAA"
+ ],
+ "Arabia Mountain": [
+  "4-AAAAA",
+  "AAAAA"
+ ],
+ "Drew": [
+  "4-AAAAA",
+  "AAAAA"
+ ],
+ "Dutchtown": [
+  "4-AAAAA",
+  "AAAAA"
+ ],
+ "Eastside": [
+  "4-AAAAA",
+  "AAAAA"
+ ],
+ "Forest Park": [
+  "4-AAAAA",
+  "AAAAA"
+ ],
+ "Jonesboro": [
+  "4-AAAAA",
+  "AAAAA"
+ ],
+ "M. L. King": [
+  "4-AAAAA",
+  "AAAAA"
+ ],
+ "Mundys Mill": [
+  "4-AAAAA",
+  "AAAAA"
+ ],
+ "Stockbridge": [
+  "4-AAAAA",
+  "AAAAA"
+ ],
+ "Banneker": [
+  "5-AAAAA",
+  "AAAAA"
+ ],
+ "Cross Keys": [
+  "5-AAAAA",
+  "AAAAA"
+ ],
+ "Druid Hills": [
+  "5-AAAAA",
+  "AAAAA"
+ ],
+ "Jackson, Atlanta": [
+  "5-AAAAA",
+  "AAAAA"
+ ],
+ "Lithonia": [
+  "5-AAAAA",
+  "AAAAA"
+ ],
+ "Mays": [
+  "5-AAAAA",
+  "AAAAA"
+ ],
+ "Southwest DeKalb": [
+  "5-AAAAA",
+  "AAAAA"
+ ],
+ "Tucker": [
+  "5-AAAAA",
+  "AAAAA"
+ ],
+ "Blessed Trinity": [
+  "6-AAAAA",
+  "AAAAA"
+ ],
+ "Cambridge": [
+  "6-AAAAA",
+  "AAAAA"
+ ],
+ "Centennial": [
+  "6-AAAAA",
+  "AAAAA"
+ ],
+ "Chattahoochee": [
+  "6-AAAAA",
+  "AAAAA"
+ ],
+ "Marist": [
+  "6-AAAAA",
+  "AAAAA"
+ ],
+ "Northview": [
+  "6-AAAAA",
+  "AAAAA"
+ ],
+ "Sprayberry": [
+  "6-AAAAA",
+  "AAAAA"
+ ],
+ "St. Pius X": [
+  "6-AAAAA",
+  "AAAAA"
+ ],
+ "Allatoona": [
+  "7-AAAAA",
+  "AAAAA"
+ ],
+ "Cartersville": [
+  "7-AAAAA",
+  "AAAAA"
+ ],
+ "Cass": [
+  "7-AAAAA",
+  "AAAAA"
+ ],
+ "Cedartown": [
+  "7-AAAAA",
+  "AAAAA"
+ ],
+ "Dalton": [
+  "7-AAAAA",
+  "AAAAA"
+ ],
+ "Villa Rica": [
+  "7-AAAAA",
+  "AAAAA"
+ ],
+ "Woodland, Cartersville": [
+  "7-AAAAA",
+  "AAAAA"
+ ],
+ "East Forsyth": [
+  "8-AAAAA",
+  "AAAAA"
+ ],
+ "Flowery Branch": [
+  "8-AAAAA",
+  "AAAAA"
+ ],
+ "Jefferson": [
+  "8-AAAAA",
+  "AAAAA"
+ ],
+ "Johnson, Gainesville": [
+  "8-AAAAA",
+  "AAAAA"
+ ],
+ "Madison County": [
+  "8-AAAAA",
+  "AAAAA"
+ ],
+ "North Oconee": [
+  "8-AAAAA",
+  "AAAAA"
+ ],
+ "Winder-Barrow": [
+  "8-AAAAA",
+  "AAAAA"
+ ],
+ "Bainbridge": [
+  "1-AAAA",
+  "AAAA"
+ ],
+ "Cairo": [
+  "1-AAAA",
+  "AAAA"
+ ],
+ "Columbus": [
+  "1-AAAA",
+  "AAAA"
+ ],
+ "Dougherty": [
+  "1-AAAA",
+  "AAAA"
+ ],
+ "Hardaway": [
+  "1-AAAA",
+  "AAAA"
+ ],
+ "Monroe": [
+  "1-AAAA",
+  "AAAA"
+ ],
+ "Shaw": [
+  "1-AAAA",
+  "AAAA"
+ ],
+ "Spencer": [
+  "1-AAAA",
+  "AAAA"
+ ],
+ "Westover": [
+  "1-AAAA",
+  "AAAA"
+ ],
+ "Baldwin": [
+  "2-AAAA",
+  "AAAA"
+ ],
+ "Howard": [
+  "2-AAAA",
+  "AAAA"
+ ],
+ "Mary Persons": [
+  "2-AAAA",
+  "AAAA"
+ ],
+ "Peach County": [
+  "2-AAAA",
+  "AAAA"
+ ],
+ "Spalding": [
+  "2-AAAA",
+  "AAAA"
+ ],
+ "Troup County": [
+  "2-AAAA",
+  "AAAA"
+ ],
+ "Upson-Lee": [
+  "2-AAAA",
+  "AAAA"
+ ],
+ "Westside, Macon": [
+  "2-AAAA",
+  "AAAA"
+ ],
+ "Harlem": [
+  "3-AAAA",
+  "AAAA"
+ ],
+ "Liberty County": [
+  "3-AAAA",
+  "AAAA"
+ ],
+ "Long County": [
+  "3-AAAA",
+  "AAAA"
+ ],
+ "New Hampstead": [
+  "3-AAAA",
+  "AAAA"
+ ],
+ "Southeast Bulloch": [
+  "3-AAAA",
+  "AAAA"
+ ],
+ "West Laurens": [
+  "3-AAAA",
+  "AAAA"
+ ],
+ "Windsor Forest": [
+  "3-AAAA",
+  "AAAA"
+ ],
+ "Fayette County": [
+  "4-AAAA",
+  "AAAA"
+ ],
+ "Hampton": [
+  "4-AAAA",
+  "AAAA"
+ ],
+ "Luella": [
+  "4-AAAA",
+  "AAAA"
+ ],
+ "McDonough": [
+  "4-AAAA",
+  "AAAA"
+ ],
+ "Mt. Zion, Jonesboro": [
+  "4-AAAA",
+  "AAAA"
+ ],
+ "North Clayton": [
+  "4-AAAA",
+  "AAAA"
+ ],
+ "Riverdale": [
+  "4-AAAA",
+  "AAAA"
+ ],
+ "Sandy Creek": [
+  "4-AAAA",
+  "AAAA"
+ ],
+ "Woodland, Stockbridge": [
+  "4-AAAA",
+  "AAAA"
+ ],
+ "Clarkston": [
+  "5-AAAA",
+  "AAAA"
+ ],
+ "Douglass, Atlanta": [
+  "5-AAAA",
+  "AAAA"
+ ],
+ "Greater Atlanta Christian": [
+  "5-AAAA",
+  "AAAA"
+ ],
+ "North Springs": [
+  "5-AAAA",
+  "AAAA"
+ ],
+ "Pace Academy": [
+  "5-AAAA",
+  "AAAA"
+ ],
+ "Salem": [
+  "5-AAAA",
+  "AAAA"
+ ],
+ "Stephenson": [
+  "5-AAAA",
+  "AAAA"
+ ],
+ "Stone Mountain": [
+  "5-AAAA",
+  "AAAA"
+ ],
+ "Westminster": [
+  "5-AAAA",
+  "AAAA"
+ ],
+ "Chestatee": [
+  "6-AAAA",
+  "AAAA"
+ ],
+ "Dawson County": [
+  "6-AAAA",
+  "AAAA"
+ ],
+ "Gilmer": [
+  "6-AAAA",
+  "AAAA"
+ ],
+ "North Hall": [
+  "6-AAAA",
+  "AAAA"
+ ],
+ "Pickens": [
+  "6-AAAA",
+  "AAAA"
+ ],
+ "White County": [
+  "6-AAAA",
+  "AAAA"
+ ],
+ "Adairsville": [
+  "7-AAAA",
+  "AAAA"
+ ],
+ "Calhoun": [
+  "7-AAAA",
+  "AAAA"
+ ],
+ "Heritage, Catoosa": [
+  "7-AAAA",
+  "AAAA"
+ ],
+ "Northwest Whitfield": [
+  "7-AAAA",
+  "AAAA"
+ ],
+ "Ridgeland": [
+  "7-AAAA",
+  "AAAA"
+ ],
+ "Southeast Whitfield": [
+  "7-AAAA",
+  "AAAA"
+ ],
+ "Cherokee Bluff": [
+  "8-AAAA",
+  "AAAA"
+ ],
+ "East Hall": [
+  "8-AAAA",
+  "AAAA"
+ ],
+ "East Jackson": [
+  "8-AAAA",
+  "AAAA"
+ ],
+ "Hoschton": [
+  "8-AAAA",
+  "AAAA"
+ ],
+ "Monroe Area": [
+  "8-AAAA",
+  "AAAA"
+ ],
+ "Oconee County": [
+  "8-AAAA",
+  "AAAA"
+ ],
+ "West Hall": [
+  "8-AAAA",
+  "AAAA"
+ ],
+ "Carver, Columbus": [
+  "1-AAA",
+  "AAA"
+ ],
+ "Crisp County": [
+  "1-AAA",
+  "AAA"
+ ],
+ "Jordan": [
+  "1-AAA",
+  "AAA"
+ ],
+ "Kendrick": [
+  "1-AAA",
+  "AAA"
+ ],
+ "Sumter County": [
+  "1-AAA",
+  "AAA"
+ ],
+ "Worth County": [
+  "1-AAA",
+  "AAA"
+ ],
+ "Callaway": [
+  "2-AAA",
+  "AAA"
+ ],
+ "Central, Macon": [
+  "2-AAA",
+  "AAA"
+ ],
+ "Jackson": [
+  "2-AAA",
+  "AAA"
+ ],
+ "Lamar County": [
+  "2-AAA",
+  "AAA"
+ ],
+ "Northeast": [
+  "2-AAA",
+  "AAA"
+ ],
+ "Pike County": [
+  "2-AAA",
+  "AAA"
+ ],
+ "Rutland": [
+  "2-AAA",
+  "AAA"
+ ],
+ "Southwest": [
+  "2-AAA",
+  "AAA"
+ ],
+ "Appling County": [
+  "3-AAA",
+  "AAA"
+ ],
+ "Beach": [
+  "3-AAA",
+  "AAA"
+ ],
+ "Brantley County": [
+  "3-AAA",
+  "AAA"
+ ],
+ "Islands": [
+  "3-AAA",
+  "AAA"
+ ],
+ "Johnson, Savannah": [
+  "3-AAA",
+  "AAA"
+ ],
+ "Pierce County": [
+  "3-AAA",
+  "AAA"
+ ],
+ "Tattnall County": [
+  "3-AAA",
+  "AAA"
+ ],
+ "Toombs County": [
+  "3-AAA",
+  "AAA"
+ ],
+ "Burke County": [
+  "4-AAA",
+  "AAA"
+ ],
+ "Butler": [
+  "4-AAA",
+  "AAA"
+ ],
+ "Cross Creek": [
+  "4-AAA",
+  "AAA"
+ ],
+ "Hephzibah": [
+  "4-AAA",
+  "AAA"
+ ],
+ "Thomson": [
+  "4-AAA",
+  "AAA"
+ ],
+ "Washington County": [
+  "4-AAA",
+  "AAA"
+ ],
+ "Westside, Augusta": [
+  "4-AAA",
+  "AAA"
+ ],
+ "Haralson County": [
+  "5-AAA",
+  "AAA"
+ ],
+ "Holy Innocents": [
+  "5-AAA",
+  "AAA"
+ ],
+ "KIPP Atlanta Collegiate": [
+  "5-AAA",
+  "AAA"
+ ],
+ "Lovett": [
+  "5-AAA",
+  "AAA"
+ ],
+ "North Cobb Christian": [
+  "5-AAA",
+  "AAA"
+ ],
+ "Temple": [
+  "5-AAA",
+  "AAA"
+ ],
+ "Therrell": [
+  "5-AAA",
+  "AAA"
+ ],
+ "Wesleyan": [
+  "5-AAA",
+  "AAA"
+ ],
+ "Carver, Atlanta": [
+  "6-AAA",
+  "AAA"
+ ],
+ "Cedar Grove": [
+  "6-AAA",
+  "AAA"
+ ],
+ "Columbia": [
+  "6-AAA",
+  "AAA"
+ ],
+ "Hapeville": [
+  "6-AAA",
+  "AAA"
+ ],
+ "McNair": [
+  "6-AAA",
+  "AAA"
+ ],
+ "Miller Grove": [
+  "6-AAA",
+  "AAA"
+ ],
+ "Redan": [
+  "6-AAA",
+  "AAA"
+ ],
+ "South Atlanta": [
+  "6-AAA",
+  "AAA"
+ ],
+ "Towers": [
+  "6-AAA",
+  "AAA"
+ ],
+ "Coahulla Creek": [
+  "7-AAA",
+  "AAA"
+ ],
+ "LaFayette": [
+  "7-AAA",
+  "AAA"
+ ],
+ "Murray County": [
+  "7-AAA",
+  "AAA"
+ ],
+ "North Murray": [
+  "7-AAA",
+  "AAA"
+ ],
+ "Ringgold": [
+  "7-AAA",
+  "AAA"
+ ],
+ "Rockmart": [
+  "7-AAA",
+  "AAA"
+ ],
+ "Sonoraville": [
+  "7-AAA",
+  "AAA"
+ ],
+ "Union County": [
+  "7-AAA",
+  "AAA"
+ ],
+ "Barrow": [
+  "8-AAA",
+  "AAA"
+ ],
+ "Elbert County": [
+  "8-AAA",
+  "AAA"
+ ],
+ "Franklin County": [
+  "8-AAA",
+  "AAA"
+ ],
+ "Hart County": [
+  "8-AAA",
+  "AAA"
+ ],
+ "Hebron Christian": [
+  "8-AAA",
+  "AAA"
+ ],
+ "Lumpkin County": [
+  "8-AAA",
+  "AAA"
+ ],
+ "Morgan County": [
+  "8-AAA",
+  "AAA"
+ ],
+ "Stephens County": [
+  "8-AAA",
+  "AAA"
+ ],
+ "Bacon County": [
+  "1-AA",
+  "AA"
+ ],
+ "Berrien": [
+  "1-AA",
+  "AA"
+ ],
+ "Brooks County": [
+  "1-AA",
+  "AA"
+ ],
+ "Cook": [
+  "1-AA",
+  "AA"
+ ],
+ "Fitzgerald": [
+  "1-AA",
+  "AA"
+ ],
+ "Jeff Davis": [
+  "1-AA",
+  "AA"
+ ],
+ "Thomasville": [
+  "1-AA",
+  "AA"
+ ],
+ "ACE Charter": [
+  "2-AA",
+  "AA"
+ ],
+ "Bleckley County": [
+  "2-AA",
+  "AA"
+ ],
+ "Dodge County": [
+  "2-AA",
+  "AA"
+ ],
+ "Dublin": [
+  "2-AA",
+  "AA"
+ ],
+ "East Laurens": [
+  "2-AA",
+  "AA"
+ ],
+ "Swainsboro": [
+  "2-AA",
+  "AA"
+ ],
+ "Vidalia": [
+  "2-AA",
+  "AA"
+ ],
+ "Bryan County": [
+  "3-AA",
+  "AA"
+ ],
+ "Calvary Day School": [
+  "3-AA",
+  "AA"
+ ],
+ "Metter": [
+  "3-AA",
+  "AA"
+ ],
+ "Savannah": [
+  "3-AA",
+  "AA"
+ ],
+ "Savannah Arts Academy": [
+  "3-AA",
+  "AA"
+ ],
+ "Savannah Christian": [
+  "3-AA",
+  "AA"
+ ],
+ "Screven County": [
+  "3-AA",
+  "AA"
+ ],
+ "St. Vincents Academy": [
+  "3-AA",
+  "AA"
+ ],
+ "Woodville-Tompkins": [
+  "3-AA",
+  "AA"
+ ],
+ "Aquinas": [
+  "4-AA",
+  "AA"
+ ],
+ "Davidson Fine Arts": [
+  "4-AA",
+  "AA"
+ ],
+ "Glenn Hills": [
+  "4-AA",
+  "AA"
+ ],
+ "Jasper County": [
+  "4-AA",
+  "AA"
+ ],
+ "Jefferson County": [
+  "4-AA",
+  "AA"
+ ],
+ "Johnson, Augusta": [
+  "4-AA",
+  "AA"
+ ],
+ "Josey": [
+  "4-AA",
+  "AA"
+ ],
+ "Laney": [
+  "4-AA",
+  "AA"
+ ],
+ "Putnam County": [
+  "4-AA",
+  "AA"
+ ],
+ "Social Circle": [
+  "4-AA",
+  "AA"
+ ],
+ "Technical Career Magnet": [
+  "4-AA",
+  "AA"
+ ],
+ "Ben Franklin Academy": [
+  "5-AA",
+  "AA"
+ ],
+ "Coretta Scott King Academy": [
+  "5-AA",
+  "AA"
+ ],
+ "Drew Charter School": [
+  "5-AA",
+  "AA"
+ ],
+ "Eagles Landing Christian": [
+  "5-AA",
+  "AA"
+ ],
+ "Greenforest Christian": [
+  "5-AA",
+  "AA"
+ ],
+ "Landmark Christian": [
+  "5-AA",
+  "AA"
+ ],
+ "Paideia": [
+  "5-AA",
+  "AA"
+ ],
+ "Southwest Atlanta Christian": [
+  "5-AA",
+  "AA"
+ ],
+ "Stilwell Arts": [
+  "5-AA",
+  "AA"
+ ],
+ "Trinity Christian": [
+  "5-AA",
+  "AA"
+ ],
+ "Utopian Academy": [
+  "5-AA",
+  "AA"
+ ],
+ "W. D. Mohammed": [
+  "5-AA",
+  "AA"
+ ],
+ "Washington": [
+  "5-AA",
+  "AA"
+ ],
+ "Whitefield Academy": [
+  "5-AA",
+  "AA"
+ ],
+ "Wilson Academy": [
+  "5-AA",
+  "AA"
+ ],
+ "Armuchee": [
+  "6-AA",
+  "AA"
+ ],
+ "Bremen": [
+  "6-AA",
+  "AA"
+ ],
+ "Coosa": [
+  "6-AA",
+  "AA"
+ ],
+ "Darlington": [
+  "6-AA",
+  "AA"
+ ],
+ "Heard County": [
+  "6-AA",
+  "AA"
+ ],
+ "Model": [
+  "6-AA",
+  "AA"
+ ],
+ "Mt. Zion, Carroll": [
+  "6-AA",
+  "AA"
+ ],
+ "Pepperell": [
+  "6-AA",
+  "AA"
+ ],
+ "Chattooga": [
+  "7-AA",
+  "AA"
+ ],
+ "Christian Heritage": [
+  "7-AA",
+  "AA"
+ ],
+ "Dade County": [
+  "7-AA",
+  "AA"
+ ],
+ "Dalton Academy": [
+  "7-AA",
+  "AA"
+ ],
+ "Fannin County": [
+  "7-AA",
+  "AA"
+ ],
+ "Georgia-Cumberland Academy": [
+  "7-AA",
+  "AA"
+ ],
+ "Gordon Central": [
+  "7-AA",
+  "AA"
+ ],
+ "Gordon Lee": [
+  "7-AA",
+  "AA"
+ ],
+ "Lakeview-Ft. Oglethorpe": [
+  "7-AA",
+  "AA"
+ ],
+ "Athens Academy": [
+  "8-AA",
+  "AA"
+ ],
+ "Banks County": [
+  "8-AA",
+  "AA"
+ ],
+ "Commerce": [
+  "8-AA",
+  "AA"
+ ],
+ "Oglethorpe County": [
+  "8-AA",
+  "AA"
+ ],
+ "Prince Avenue Christian": [
+  "8-AA",
+  "AA"
+ ],
+ "Providence Christian": [
+  "8-AA",
+  "AA"
+ ],
+ "Rabun County": [
+  "8-AA",
+  "AA"
+ ],
+ "Atlanta International": [
+  "9-AA",
+  "AA"
+ ],
+ "DeKalb School of the Arts": [
+  "9-AA",
+  "AA"
+ ],
+ "Fellowship Christian": [
+  "9-AA",
+  "AA"
+ ],
+ "Galloway": [
+  "9-AA",
+  "AA"
+ ],
+ "Kings Ridge": [
+  "9-AA",
+  "AA"
+ ],
+ "Mount Vernon": [
+  "9-AA",
+  "AA"
+ ],
+ "Mt. Bethel Christian": [
+  "9-AA",
+  "AA"
+ ],
+ "Mt. Paran Christian": [
+  "9-AA",
+  "AA"
+ ],
+ "Mt. Pisgah Christian": [
+  "9-AA",
+  "AA"
+ ],
+ "St. Francis": [
+  "9-AA",
+  "AA"
+ ],
+ "THRIVE Christian": [
+  "9-AA",
+  "AA"
+ ],
+ "Walker": [
+  "9-AA",
+  "AA"
+ ],
+ "Weber School": [
+  "9-AA",
+  "AA"
+ ],
+ "Baconton": [
+  "1-A",
+  "A"
+ ],
+ "Baker County": [
+  "1-A",
+  "A"
+ ],
+ "Calhoun County": [
+  "1-A",
+  "A"
+ ],
+ "Early County": [
+  "1-A",
+  "A"
+ ],
+ "Miller County": [
+  "1-A",
+  "A"
+ ],
+ "Pataula Charter": [
+  "1-A",
+  "A"
+ ],
+ "Pelham": [
+  "1-A",
+  "A"
+ ],
+ "Quitman County": [
+  "1-A",
+  "A"
+ ],
+ "Randolph-Clay": [
+  "1-A",
+  "A"
+ ],
+ "Scintilla Charter Academy": [
+  "1-A",
+  "A"
+ ],
+ "Seminole County": [
+  "1-A",
+  "A"
+ ],
+ "Southwest Georgia STEM": [
+  "1-A",
+  "A"
+ ],
+ "Spring Creek": [
+  "1-A",
+  "A"
+ ],
+ "Stewart County": [
+  "1-A",
+  "A"
+ ],
+ "Terrell County": [
+  "1-A",
+  "A"
+ ],
+ "Atkinson County": [
+  "2-A",
+  "A"
+ ],
+ "Charlton County": [
+  "2-A",
+  "A"
+ ],
+ "Clinch County": [
+  "2-A",
+  "A"
+ ],
+ "Echols County": [
+  "2-A",
+  "A"
+ ],
+ "Irwin County": [
+  "2-A",
+  "A"
+ ],
+ "Lanier County": [
+  "2-A",
+  "A"
+ ],
+ "Mitchell County": [
+  "2-A",
+  "A"
+ ],
+ "Claxton": [
+  "3-A",
+  "A"
+ ],
+ "Emanuel County Institute": [
+  "3-A",
+  "A"
+ ],
+ "McIntosh County Academy": [
+  "3-A",
+  "A"
+ ],
+ "Montgomery County": [
+  "3-A",
+  "A"
+ ],
+ "Portal": [
+  "3-A",
+  "A"
+ ],
+ "Savannah Classical": [
+  "3-A",
+  "A"
+ ],
+ "Savannah Early College": [
+  "3-A",
+  "A"
+ ],
+ "STEAM Academy": [
+  "3-A",
+  "A"
+ ],
+ "Dooly County": [
+  "4-A",
+  "A"
+ ],
+ "Hawkinsville": [
+  "4-A",
+  "A"
+ ],
+ "Telfair County": [
+  "4-A",
+  "A"
+ ],
+ "Treutlen": [
+  "4-A",
+  "A"
+ ],
+ "Turner County": [
+  "4-A",
+  "A"
+ ],
+ "Wheeler County": [
+  "4-A",
+  "A"
+ ],
+ "Wilcox County": [
+  "4-A",
+  "A"
+ ],
+ "Georgia Military College": [
+  "5-A",
+  "A"
+ ],
+ "Georgia School for Innovation": [
+  "5-A",
+  "A"
+ ],
+ "Glascock County": [
+  "5-A",
+  "A"
+ ],
+ "Hancock Central": [
+  "5-A",
+  "A"
+ ],
+ "Jenkins County": [
+  "5-A",
+  "A"
+ ],
+ "Johnson County": [
+  "5-A",
+  "A"
+ ],
+ "Twiggs County": [
+  "5-A",
+  "A"
+ ],
+ "Wilkinson County": [
+  "5-A",
+  "A"
+ ],
+ "Central, Talbotton": [
+  "6-A",
+  "A"
+ ],
+ "Chattahoochee County": [
+  "6-A",
+  "A"
+ ],
+ "Crawford County": [
+  "6-A",
+  "A"
+ ],
+ "Furlow Charter": [
+  "6-A",
+  "A"
+ ],
+ "Macon County": [
+  "6-A",
+  "A"
+ ],
+ "Marion County": [
+  "6-A",
+  "A"
+ ],
+ "Rainey-McCullers": [
+  "6-A",
+  "A"
+ ],
+ "Schley County": [
+  "6-A",
+  "A"
+ ],
+ "Taylor County": [
+  "6-A",
+  "A"
+ ],
+ "Webster County": [
+  "6-A",
+  "A"
+ ],
+ "Atlanta Classical": [
+  "7-A",
+  "A"
+ ],
+ "B.E.S.T Academy": [
+  "7-A",
+  "A"
+ ],
+ "Bowdon": [
+  "7-A",
+  "A"
+ ],
+ "Elite Scholars Academy": [
+  "7-A",
+  "A"
+ ],
+ "Greenville": [
+  "7-A",
+  "A"
+ ],
+ "Manchester": [
+  "7-A",
+  "A"
+ ],
+ "Northwest Classical Academy": [
+  "7-A",
+  "A"
+ ],
+ "Trion": [
+  "7-A",
+  "A"
+ ],
+ "Greene County": [
+  "8-A",
+  "A"
+ ],
+ "Lake Oconee Academy": [
+  "8-A",
+  "A"
+ ],
+ "Lincoln County": [
+  "8-A",
+  "A"
+ ],
+ "Taliaferro County": [
+  "8-A",
+  "A"
+ ],
+ "Towns County": [
+  "8-A",
+  "A"
+ ],
+ "Warren County": [
+  "8-A",
+  "A"
+ ],
+ "Washington-Wilkes": [
+  "8-A",
+  "A"
+ ],
+ "Woody Gap": [
+  "8-A",
+  "A"
+ ]
+}

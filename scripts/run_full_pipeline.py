@@ -328,7 +328,8 @@ def build_ratings_json(teams_df: pd.DataFrame, games_df: pd.DataFrame,
 def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
                       team_regions: dict[int, str], enrichment_coverage: dict,
                       brackets: list[dict] | None, args,
-                      maxpreps_rankings: dict[int, int] | None = None) -> None:
+                      maxpreps_rankings: dict[int, int] | None = None,
+                      season: str | None = None) -> None:
     """M4–M6: fit models, evaluate, write public/ratings.json and bracket odds."""
     # -----------------------------------------------------------------------
     # M4: Massey warm start
@@ -370,6 +371,9 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     # Build and save ratings.json
     ratings_json = build_ratings_json(teams_df, games_df, dc_result, massey_result,
                                        enrichment_coverage, team_regions=team_regions)
+    # Season label ("2025-26"); the site uses it to tell a new season's ratings
+    # from last season's (e.g. to stop leading with the preseason view).
+    ratings_json = {"season": season or archive_module.season_label(), **ratings_json}
     PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
     (PUBLIC_DIR / "ratings.json").write_text(json.dumps(ratings_json, indent=2, allow_nan=False))
     log.info("saved ratings.json with %d teams", len(ratings_json["teams"]))
@@ -470,7 +474,8 @@ def run_from_season(season_dir: Path, args) -> None:
             seasons_dir=season_dir.parent)
         PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
         (PUBLIC_DIR / "brackets.json").write_text(json.dumps(brackets, indent=2, default=str))
-    model_and_publish(teams_df, games_df, team_regions, coverage, brackets, args)
+    model_and_publish(teams_df, games_df, team_regions, coverage, brackets, args,
+                      season=season_dir.name)
     log.info("=== Re-model of %s complete ===", season_dir)
 
 

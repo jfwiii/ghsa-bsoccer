@@ -1,0 +1,2257 @@
+[
+ {
+  "team_id": 370,
+  "name": "Grayson",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 133,
+  "name": "Dacula",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 109,
+  "name": "Buford",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 116,
+  "name": "Carrollton",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 392,
+  "name": "Mill Creek",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 13,
+  "name": "Valdosta",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 54,
+  "name": "Harrison",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 71,
+  "name": "Cherokee",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 82,
+  "name": "Norcross",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 59,
+  "name": "Campbell",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 403,
+  "name": "Hillgrove",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 68,
+  "name": "Marietta",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 55,
+  "name": "McEachern",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 88,
+  "name": "Rockdale County",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 90,
+  "name": "South Gwinnett",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 574,
+  "name": "Lambert",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 17,
+  "name": "Lowndes",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 85,
+  "name": "Brookwood",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 225,
+  "name": "Richmond Hill",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 83,
+  "name": "Parkview",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 60,
+  "name": "Douglas County",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 1,
+  "name": "North Atlanta",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 77,
+  "name": "Wheeler",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 36,
+  "name": "Camden County",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 76,
+  "name": "Walton",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 72,
+  "name": "Forsyth Central",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 87,
+  "name": "Newton",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 384,
+  "name": "Peachtree Ridge",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 208,
+  "name": "North Gwinnett",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 271,
+  "name": "Westlake",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 57,
+  "name": "Paulding County",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 84,
+  "name": "Berkmar",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 309,
+  "name": "North Forsyth",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 514,
+  "name": "North Paulding",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 56,
+  "name": "North Cobb",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 707,
+  "name": "Seckinger",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 308,
+  "name": "Collins Hill",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 241,
+  "name": "South Forsyth",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 121,
+  "name": "Central Gwinnett",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 577,
+  "name": "Archer",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 48,
+  "name": "East Coweta",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 66,
+  "name": "Etowah",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 682,
+  "name": "Discovery",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 16,
+  "name": "Colquitt County",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 319,
+  "name": "Northgate",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 63,
+  "name": "Pebblebrook",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 506,
+  "name": "West Forsyth",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 694,
+  "name": "Denmark",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 371,
+  "name": "Kennesaw Mountain",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 7,
+  "name": "Duluth",
+  "class": "AAAAAAA"
+ },
+ {
+  "team_id": 15,
+  "name": "Coffee",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 306,
+  "name": "East Paulding",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 360,
+  "name": "Chapel Hill",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 35,
+  "name": "Brunswick",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 361,
+  "name": "Hiram",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 28,
+  "name": "Bradwell Institute",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 314,
+  "name": "Greenbrier",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 74,
+  "name": "Pope",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 73,
+  "name": "Milton",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 320,
+  "name": "Woodstock",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 280,
+  "name": "Woodward Academy",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 404,
+  "name": "South Paulding",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 86,
+  "name": "Clarke Central",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 187,
+  "name": "Loganville",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 67,
+  "name": "Lassiter",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 50,
+  "name": "Newnan",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 58,
+  "name": "Alexander",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 18,
+  "name": "Tift County",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 5,
+  "name": "Tri-Cities",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 75,
+  "name": "Sequoyah",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 291,
+  "name": "Chamblee",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 390,
+  "name": "Alpharetta",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 606,
+  "name": "Lanier",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 229,
+  "name": "Riverwood",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 381,
+  "name": "Kell",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 296,
+  "name": "Lakeside, DeKalb",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 29,
+  "name": "Glynn Academy",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 23,
+  "name": "Northside, Warner Robins",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 8,
+  "name": "Habersham Central",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 576,
+  "name": "Hughes",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 368,
+  "name": "Apalachee",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 69,
+  "name": "Roswell",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 285,
+  "name": "Midtown",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 44,
+  "name": "Morrow",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 184,
+  "name": "Lee County",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 568,
+  "name": "Johns Creek",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 64,
+  "name": "South Cobb",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 62,
+  "name": "Osborne",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 179,
+  "name": "Lakeside, Evans",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 167,
+  "name": "Houston County",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 400,
+  "name": "Creekview",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 318,
+  "name": "Effingham County",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 6,
+  "name": "Cedar Shoals",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 572,
+  "name": "Grovetown",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 578,
+  "name": "Mountain View",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 10,
+  "name": "Meadowcreek",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 43,
+  "name": "Lovejoy",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 9,
+  "name": "Heritage, Conyers",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 150,
+  "name": "Gainesville",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 137,
+  "name": "Decatur",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 79,
+  "name": "Dunwoody",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 570,
+  "name": "River Ridge",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 581,
+  "name": "Walnut Grove",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 169,
+  "name": "Jackson County",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 605,
+  "name": "Veterans",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 624,
+  "name": "New Manchester",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 313,
+  "name": "South Effingham",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 231,
+  "name": "Rome",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 131,
+  "name": "Creekside",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 383,
+  "name": "Northside, Columbus",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 89,
+  "name": "Shiloh",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 253,
+  "name": "Thomas County Central",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 409,
+  "name": "Alcovy",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 49,
+  "name": "McIntosh",
+  "class": "AAAAAA"
+ },
+ {
+  "team_id": 264,
+  "name": "Ware County",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 391,
+  "name": "Dutchtown",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 393,
+  "name": "North Oconee",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 286,
+  "name": "Jackson, Atlanta",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 3,
+  "name": "Southwest DeKalb",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 375,
+  "name": "Union Grove",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 41,
+  "name": "Griffin",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 640,
+  "name": "Cambridge",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 702,
+  "name": "East Forsyth",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 297,
+  "name": "Lithonia",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 279,
+  "name": "Winder-Barrow",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 191,
+  "name": "Madison County",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 389,
+  "name": "Whitewater",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 315,
+  "name": "Eastside",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 232,
+  "name": "St. Pius X",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 42,
+  "name": "Jonesboro",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 379,
+  "name": "Flowery Branch",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 355,
+  "name": "Starrs Mill",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 26,
+  "name": "Warner Robins",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 299,
+  "name": "Tucker",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 171,
+  "name": "Jefferson",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 548,
+  "name": "Allatoona",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 80,
+  "name": "Mays",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 571,
+  "name": "Drew",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 33,
+  "name": "Statesboro",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 65,
+  "name": "Chattahoochee",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 161,
+  "name": "Harris County",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 52,
+  "name": "Cass",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 263,
+  "name": "Villa Rica",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 30,
+  "name": "Groves",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 134,
+  "name": "Dalton",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 117,
+  "name": "Cartersville",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 31,
+  "name": "Jenkins",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 27,
+  "name": "Benedictine",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 332,
+  "name": "Woodland, Cartersville",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 40,
+  "name": "Forest Park",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 21,
+  "name": "Evans",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 405,
+  "name": "Ola",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 377,
+  "name": "M. L. King",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 573,
+  "name": "Arabia Mountain",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 70,
+  "name": "Sprayberry",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 174,
+  "name": "Jones County",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 369,
+  "name": "Blessed Trinity",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 268,
+  "name": "Wayne County",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 118,
+  "name": "Cedartown",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 217,
+  "name": "Perry",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 224,
+  "name": "Richmond Academy",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 193,
+  "name": "Marist",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 579,
+  "name": "Locust Grove",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 321,
+  "name": "Centennial",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 142,
+  "name": "Eagles Landing",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 246,
+  "name": "Stockbridge",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 61,
+  "name": "Lithia Springs",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 119,
+  "name": "Central, Carroll",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 380,
+  "name": "Mundys Mill",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 12,
+  "name": "LaGrange",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 295,
+  "name": "Druid Hills",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 382,
+  "name": "Northview",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 100,
+  "name": "Banneker",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 173,
+  "name": "Johnson, Gainesville",
+  "class": "AAAAA"
+ },
+ {
+  "team_id": 14,
+  "name": "Bainbridge",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 234,
+  "name": "Sandy Creek",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 156,
+  "name": "Greater Atlanta Christian (Private)",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 374,
+  "name": "Spalding",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 140,
+  "name": "Dougherty",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 329,
+  "name": "Pace Academy (Private)",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 214,
+  "name": "Peach County",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 244,
+  "name": "Spencer",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 674,
+  "name": "Hampton",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 239,
+  "name": "Shaw",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 194,
+  "name": "Mary Persons",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 233,
+  "name": "Salem",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 165,
+  "name": "McDonough",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 160,
+  "name": "Harlem",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 185,
+  "name": "Liberty County",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 330,
+  "name": "Pickens",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 78,
+  "name": "Douglass, Atlanta",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 144,
+  "name": "East Hall",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 549,
+  "name": "Heritage, Catoosa",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 113,
+  "name": "Calhoun",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 19,
+  "name": "Baldwin",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 207,
+  "name": "North Clayton",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 323,
+  "name": "Adairsville",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 695,
+  "name": "Cherokee Bluff",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 200,
+  "name": "Monroe",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 152,
+  "name": "Gilmer",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 272,
+  "name": "Westminster (Private)",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 4,
+  "name": "Stone Mountain",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 336,
+  "name": "Long County",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 136,
+  "name": "Dawson County",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 212,
+  "name": "Oconee County",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 11,
+  "name": "Upson-Lee",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 211,
+  "name": "Northwest Whitfield",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 386,
+  "name": "Luella",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 273,
+  "name": "Westover",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 515,
+  "name": "Woodland, Stockbridge",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 226,
+  "name": "Ridgeland",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 201,
+  "name": "Monroe Area",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 45,
+  "name": "Mt. Zion, Jonesboro",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 550,
+  "name": "Howard",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 312,
+  "name": "Stephenson",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 378,
+  "name": "Chestatee",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 46,
+  "name": "Riverdale",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 209,
+  "name": "North Hall",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 242,
+  "name": "Southeast Bulloch",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 210,
+  "name": "North Springs",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 269,
+  "name": "West Hall",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 513,
+  "name": "East Jackson",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 51,
+  "name": "Troup County",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 270,
+  "name": "West Laurens",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 39,
+  "name": "Fayette County",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 126,
+  "name": "Columbus",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 653,
+  "name": "New Hampstead",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 276,
+  "name": "White County",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 292,
+  "name": "Clarkston",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 38,
+  "name": "Windsor Forest",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 112,
+  "name": "Cairo",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 322,
+  "name": "Westside, Macon",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 243,
+  "name": "Southeast Whitfield",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 159,
+  "name": "Hardaway",
+  "class": "AAAA"
+ },
+ {
+  "team_id": 397,
+  "name": "Hebron Christian (Private)",
+  "class": "AAA"
+ },
+ {
+  "team_id": 110,
+  "name": "Burke County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 149,
+  "name": "Franklin County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 261,
+  "name": "Union County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 206,
+  "name": "Murray County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 542,
+  "name": "North Cobb Christian (Private)",
+  "class": "AAA"
+ },
+ {
+  "team_id": 580,
+  "name": "North Murray",
+  "class": "AAA"
+ },
+ {
+  "team_id": 266,
+  "name": "Washington County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 204,
+  "name": "Morgan County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 287,
+  "name": "Therrell",
+  "class": "AAA"
+ },
+ {
+  "team_id": 111,
+  "name": "Butler",
+  "class": "AAA"
+ },
+ {
+  "team_id": 625,
+  "name": "Coahulla Creek",
+  "class": "AAA"
+ },
+ {
+  "team_id": 25,
+  "name": "Southwest",
+  "class": "AAA"
+ },
+ {
+  "team_id": 20,
+  "name": "Central, Macon",
+  "class": "AAA"
+ },
+ {
+  "team_id": 281,
+  "name": "Worth County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 177,
+  "name": "Kendrick",
+  "class": "AAA"
+ },
+ {
+  "team_id": 255,
+  "name": "Thomson",
+  "class": "AAA"
+ },
+ {
+  "team_id": 104,
+  "name": "Brantley County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 245,
+  "name": "Stephens County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 307,
+  "name": "Haralson County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 399,
+  "name": "Sonoraville",
+  "class": "AAA"
+ },
+ {
+  "team_id": 359,
+  "name": "Cross Creek",
+  "class": "AAA"
+ },
+ {
+  "team_id": 162,
+  "name": "Hart County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 251,
+  "name": "Temple",
+  "class": "AAA"
+ },
+ {
+  "team_id": 34,
+  "name": "Beach",
+  "class": "AAA"
+ },
+ {
+  "team_id": 92,
+  "name": "Sumter County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 635,
+  "name": "KIPP Atlanta Collegiate",
+  "class": "AAA"
+ },
+ {
+  "team_id": 188,
+  "name": "Lovett (Private)",
+  "class": "AAA"
+ },
+ {
+  "team_id": 290,
+  "name": "Cedar Grove",
+  "class": "AAA"
+ },
+ {
+  "team_id": 93,
+  "name": "Appling County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 189,
+  "name": "Lumpkin County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 248,
+  "name": "Tattnall County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 2,
+  "name": "Redan",
+  "class": "AAA"
+ },
+ {
+  "team_id": 284,
+  "name": "South Atlanta",
+  "class": "AAA"
+ },
+ {
+  "team_id": 345,
+  "name": "Holy Innocents (Private)",
+  "class": "AAA"
+ },
+ {
+  "team_id": 317,
+  "name": "Callaway",
+  "class": "AAA"
+ },
+ {
+  "team_id": 230,
+  "name": "Rockmart",
+  "class": "AAA"
+ },
+ {
+  "team_id": 282,
+  "name": "Carver, Atlanta",
+  "class": "AAA"
+ },
+ {
+  "team_id": 132,
+  "name": "Crisp County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 609,
+  "name": "Hapeville",
+  "class": "AAA"
+ },
+ {
+  "team_id": 218,
+  "name": "Pierce County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 146,
+  "name": "Elbert County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 398,
+  "name": "Miller Grove",
+  "class": "AAA"
+ },
+ {
+  "team_id": 388,
+  "name": "Rutland",
+  "class": "AAA"
+ },
+ {
+  "team_id": 37,
+  "name": "Johnson, Savannah",
+  "class": "AAA"
+ },
+ {
+  "team_id": 354,
+  "name": "Wesleyan (Private)",
+  "class": "AAA"
+ },
+ {
+  "team_id": 175,
+  "name": "Jordan",
+  "class": "AAA"
+ },
+ {
+  "team_id": 227,
+  "name": "Ringgold",
+  "class": "AAA"
+ },
+ {
+  "team_id": 166,
+  "name": "Hephzibah",
+  "class": "AAA"
+ },
+ {
+  "team_id": 168,
+  "name": "Jackson",
+  "class": "AAA"
+ },
+ {
+  "team_id": 611,
+  "name": "Islands",
+  "class": "AAA"
+ },
+ {
+  "team_id": 178,
+  "name": "LaFayette",
+  "class": "AAA"
+ },
+ {
+  "team_id": 256,
+  "name": "Toombs County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 274,
+  "name": "Westside, Augusta",
+  "class": "AAA"
+ },
+ {
+  "team_id": 293,
+  "name": "Columbia",
+  "class": "AAA"
+ },
+ {
+  "team_id": 81,
+  "name": "McNair",
+  "class": "AAA"
+ },
+ {
+  "team_id": 47,
+  "name": "Carver, Columbus",
+  "class": "AAA"
+ },
+ {
+  "team_id": 219,
+  "name": "Pike County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 298,
+  "name": "Towers",
+  "class": "AAA"
+ },
+ {
+  "team_id": 181,
+  "name": "Lamar County",
+  "class": "AAA"
+ },
+ {
+  "team_id": 254,
+  "name": "Thomasville",
+  "class": "AA"
+ },
+ {
+  "team_id": 138,
+  "name": "Dodge County",
+  "class": "AA"
+ },
+ {
+  "team_id": 646,
+  "name": "Mount Vernon (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 395,
+  "name": "Eagles Landing Christian (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 135,
+  "name": "Darlington (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 647,
+  "name": "Christian Heritage (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 127,
+  "name": "Commerce",
+  "class": "AA"
+ },
+ {
+  "team_id": 235,
+  "name": "Savannah Christian (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 222,
+  "name": "Rabun County",
+  "class": "AA"
+ },
+ {
+  "team_id": 240,
+  "name": "Social Circle",
+  "class": "AA"
+ },
+ {
+  "team_id": 310,
+  "name": "Dade County",
+  "class": "AA"
+ },
+ {
+  "team_id": 337,
+  "name": "Walker (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 199,
+  "name": "Model",
+  "class": "AA"
+ },
+ {
+  "team_id": 145,
+  "name": "East Laurens",
+  "class": "AA"
+ },
+ {
+  "team_id": 180,
+  "name": "Lakeview-Ft. Oglethorpe",
+  "class": "AA"
+ },
+ {
+  "team_id": 324,
+  "name": "Providence Christian (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 300,
+  "name": "Fannin County",
+  "class": "AA"
+ },
+ {
+  "team_id": 182,
+  "name": "Landmark Christian (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 176,
+  "name": "Josey",
+  "class": "AA"
+ },
+ {
+  "team_id": 32,
+  "name": "Savannah",
+  "class": "AA"
+ },
+ {
+  "team_id": 262,
+  "name": "Vidalia",
+  "class": "AA"
+ },
+ {
+  "team_id": 123,
+  "name": "Chattooga",
+  "class": "AA"
+ },
+ {
+  "team_id": 692,
+  "name": "Mt. Bethel Christian (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 334,
+  "name": "Mt. Paran Christian (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 363,
+  "name": "Prince Avenue Christian (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 170,
+  "name": "Jeff Davis",
+  "class": "AA"
+ },
+ {
+  "team_id": 105,
+  "name": "Bremen",
+  "class": "AA"
+ },
+ {
+  "team_id": 357,
+  "name": "St. Francis (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 247,
+  "name": "Swainsboro",
+  "class": "AA"
+ },
+ {
+  "team_id": 604,
+  "name": "Kings Ridge (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 155,
+  "name": "Gordon Lee",
+  "class": "AA"
+ },
+ {
+  "team_id": 221,
+  "name": "Putnam County",
+  "class": "AA"
+ },
+ {
+  "team_id": 237,
+  "name": "Screven County",
+  "class": "AA"
+ },
+ {
+  "team_id": 709,
+  "name": "Utopian Academy",
+  "class": "AA"
+ },
+ {
+  "team_id": 115,
+  "name": "Calvary Day School (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 141,
+  "name": "Dublin",
+  "class": "AA"
+ },
+ {
+  "team_id": 693,
+  "name": "Trinity Christian (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 328,
+  "name": "Atlanta International (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 716,
+  "name": "Georgia-Cumberland Academy (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 654,
+  "name": "Woodville-Tompkins",
+  "class": "AA"
+ },
+ {
+  "team_id": 98,
+  "name": "Bacon County",
+  "class": "AA"
+ },
+ {
+  "team_id": 96,
+  "name": "Athens Academy (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 406,
+  "name": "Fellowship Christian (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 342,
+  "name": "Whitefield Academy (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 154,
+  "name": "Glenn Hills",
+  "class": "AA"
+ },
+ {
+  "team_id": 685,
+  "name": "Weber School (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 99,
+  "name": "Banks County",
+  "class": "AA"
+ },
+ {
+  "team_id": 129,
+  "name": "Coosa",
+  "class": "AA"
+ },
+ {
+  "team_id": 333,
+  "name": "Paideia (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 669,
+  "name": "Drew Charter School",
+  "class": "AA"
+ },
+ {
+  "team_id": 95,
+  "name": "Armuchee",
+  "class": "AA"
+ },
+ {
+  "team_id": 203,
+  "name": "Jasper County",
+  "class": "AA"
+ },
+ {
+  "team_id": 101,
+  "name": "Berrien",
+  "class": "AA"
+ },
+ {
+  "team_id": 216,
+  "name": "Pepperell",
+  "class": "AA"
+ },
+ {
+  "team_id": 106,
+  "name": "Brooks County",
+  "class": "AA"
+ },
+ {
+  "team_id": 311,
+  "name": "Jefferson County",
+  "class": "AA"
+ },
+ {
+  "team_id": 107,
+  "name": "Bryan County",
+  "class": "AA"
+ },
+ {
+  "team_id": 53,
+  "name": "Gordon Central",
+  "class": "AA"
+ },
+ {
+  "team_id": 288,
+  "name": "Washington",
+  "class": "AA"
+ },
+ {
+  "team_id": 407,
+  "name": "Mt. Pisgah Christian (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 196,
+  "name": "Metter",
+  "class": "AA"
+ },
+ {
+  "team_id": 344,
+  "name": "Galloway (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 183,
+  "name": "Laney",
+  "class": "AA"
+ },
+ {
+  "team_id": 680,
+  "name": "ACE Charter",
+  "class": "AA"
+ },
+ {
+  "team_id": 94,
+  "name": "Aquinas (Private)",
+  "class": "AA"
+ },
+ {
+  "team_id": 128,
+  "name": "Cook",
+  "class": "AA"
+ },
+ {
+  "team_id": 213,
+  "name": "Oglethorpe County",
+  "class": "AA"
+ },
+ {
+  "team_id": 205,
+  "name": "Mt. Zion, Carroll",
+  "class": "AA"
+ },
+ {
+  "team_id": 220,
+  "name": "Portal",
+  "class": "A"
+ },
+ {
+  "team_id": 114,
+  "name": "Calhoun County",
+  "class": "A"
+ },
+ {
+  "team_id": 190,
+  "name": "Macon County",
+  "class": "A"
+ },
+ {
+  "team_id": 258,
+  "name": "Treutlen",
+  "class": "A"
+ },
+ {
+  "team_id": 267,
+  "name": "Washington-Wilkes",
+  "class": "A"
+ },
+ {
+  "team_id": 396,
+  "name": "Chattahoochee County",
+  "class": "A"
+ },
+ {
+  "team_id": 265,
+  "name": "Warren County",
+  "class": "A"
+ },
+ {
+  "team_id": 157,
+  "name": "Greene County",
+  "class": "A"
+ },
+ {
+  "team_id": 143,
+  "name": "Early County",
+  "class": "A"
+ },
+ {
+  "team_id": 124,
+  "name": "Claxton",
+  "class": "A"
+ },
+ {
+  "team_id": 260,
+  "name": "Turner County",
+  "class": "A"
+ },
+ {
+  "team_id": 125,
+  "name": "Clinch County",
+  "class": "A"
+ },
+ {
+  "team_id": 249,
+  "name": "Taylor County",
+  "class": "A"
+ },
+ {
+  "team_id": 252,
+  "name": "Terrell County",
+  "class": "A"
+ },
+ {
+  "team_id": 589,
+  "name": "Quitman County",
+  "class": "A"
+ },
+ {
+  "team_id": 616,
+  "name": "B.E.S.T Academy",
+  "class": "A"
+ },
+ {
+  "team_id": 238,
+  "name": "Seminole County",
+  "class": "A"
+ },
+ {
+  "team_id": 250,
+  "name": "Telfair County",
+  "class": "A"
+ },
+ {
+  "team_id": 710,
+  "name": "Northwest Classical Academy",
+  "class": "A"
+ },
+ {
+  "team_id": 275,
+  "name": "Wheeler County",
+  "class": "A"
+ },
+ {
+  "team_id": 303,
+  "name": "Stewart County",
+  "class": "A"
+ },
+ {
+  "team_id": 215,
+  "name": "Pelham",
+  "class": "A"
+ },
+ {
+  "team_id": 103,
+  "name": "Bowdon",
+  "class": "A"
+ },
+ {
+  "team_id": 259,
+  "name": "Trion",
+  "class": "A"
+ },
+ {
+  "team_id": 278,
+  "name": "Wilkinson County",
+  "class": "A"
+ },
+ {
+  "team_id": 223,
+  "name": "Randolph-Clay",
+  "class": "A"
+ },
+ {
+  "team_id": 364,
+  "name": "Marion County",
+  "class": "A"
+ },
+ {
+  "team_id": 198,
+  "name": "Mitchell County",
+  "class": "A"
+ },
+ {
+  "team_id": 277,
+  "name": "Wilcox County",
+  "class": "A"
+ },
+ {
+  "team_id": 686,
+  "name": "STEAM Academy",
+  "class": "A"
+ },
+ {
+  "team_id": 172,
+  "name": "Jenkins County",
+  "class": "A"
+ },
+ {
+  "team_id": 343,
+  "name": "Lanier County",
+  "class": "A"
+ },
+ {
+  "team_id": 667,
+  "name": "Pataula Charter",
+  "class": "A"
+ },
+ {
+  "team_id": 678,
+  "name": "Lake Oconee Academy",
+  "class": "A"
+ },
+ {
+  "team_id": 158,
+  "name": "Hancock Central",
+  "class": "A"
+ },
+ {
+  "team_id": 373,
+  "name": "Schley County",
+  "class": "A"
+ },
+ {
+  "team_id": 257,
+  "name": "Towns County",
+  "class": "A"
+ },
+ {
+  "team_id": 627,
+  "name": "Elite Scholars Academy",
+  "class": "A"
+ },
+ {
+  "team_id": 195,
+  "name": "McIntosh County Academy",
+  "class": "A"
+ },
+ {
+  "team_id": 153,
+  "name": "Glascock County",
+  "class": "A"
+ },
+ {
+  "team_id": 681,
+  "name": "Atlanta Classical",
+  "class": "A"
+ },
+ {
+  "team_id": 197,
+  "name": "Miller County",
+  "class": "A"
+ },
+ {
+  "team_id": 202,
+  "name": "Montgomery County",
+  "class": "A"
+ },
+ {
+  "team_id": 717,
+  "name": "Scintilla Charter Academy",
+  "class": "A"
+ },
+ {
+  "team_id": 97,
+  "name": "Atkinson County",
+  "class": "A"
+ },
+ {
+  "team_id": 139,
+  "name": "Dooly County",
+  "class": "A"
+ },
+ {
+  "team_id": 130,
+  "name": "Crawford County",
+  "class": "A"
+ },
+ {
+  "team_id": 302,
+  "name": "Irwin County",
+  "class": "A"
+ },
+ {
+  "team_id": 163,
+  "name": "Hawkinsville",
+  "class": "A"
+ },
+ {
+  "team_id": 120,
+  "name": "Central, Talbotton",
+  "class": "A"
+ },
+ {
+  "team_id": 151,
+  "name": "Georgia Military College",
+  "class": "A"
+ },
+ {
+  "team_id": 122,
+  "name": "Charlton County",
+  "class": "A"
+ },
+ {
+  "team_id": 301,
+  "name": "Greenville",
+  "class": "A"
+ },
+ {
+  "team_id": 347,
+  "name": "Echols County",
+  "class": "A"
+ },
+ {
+  "team_id": 516,
+  "name": "Webster County",
+  "class": "A"
+ },
+ {
+  "team_id": 316,
+  "name": "Twiggs County",
+  "class": "A"
+ },
+ {
+  "team_id": 397,
+  "name": "Hebron Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 646,
+  "name": "Mount Vernon",
+  "class": "Private"
+ },
+ {
+  "team_id": 395,
+  "name": "Eagles Landing Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 135,
+  "name": "Darlington",
+  "class": "Private"
+ },
+ {
+  "team_id": 647,
+  "name": "Christian Heritage",
+  "class": "Private"
+ },
+ {
+  "team_id": 156,
+  "name": "Greater Atlanta Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 542,
+  "name": "North Cobb Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 329,
+  "name": "Pace Academy",
+  "class": "Private"
+ },
+ {
+  "team_id": 235,
+  "name": "Savannah Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 337,
+  "name": "Walker",
+  "class": "Private"
+ },
+ {
+  "team_id": 324,
+  "name": "Providence Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 182,
+  "name": "Landmark Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 692,
+  "name": "Mt. Bethel Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 334,
+  "name": "Mt. Paran Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 363,
+  "name": "Prince Avenue Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 357,
+  "name": "St. Francis",
+  "class": "Private"
+ },
+ {
+  "team_id": 188,
+  "name": "Lovett",
+  "class": "Private"
+ },
+ {
+  "team_id": 604,
+  "name": "Kings Ridge",
+  "class": "Private"
+ },
+ {
+  "team_id": 115,
+  "name": "Calvary Day School",
+  "class": "Private"
+ },
+ {
+  "team_id": 272,
+  "name": "Westminster",
+  "class": "Private"
+ },
+ {
+  "team_id": 693,
+  "name": "Trinity Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 328,
+  "name": "Atlanta International",
+  "class": "Private"
+ },
+ {
+  "team_id": 716,
+  "name": "Georgia-Cumberland Academy",
+  "class": "Private"
+ },
+ {
+  "team_id": 345,
+  "name": "Holy Innocents",
+  "class": "Private"
+ },
+ {
+  "team_id": 96,
+  "name": "Athens Academy",
+  "class": "Private"
+ },
+ {
+  "team_id": 406,
+  "name": "Fellowship Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 342,
+  "name": "Whitefield Academy",
+  "class": "Private"
+ },
+ {
+  "team_id": 685,
+  "name": "Weber School",
+  "class": "Private"
+ },
+ {
+  "team_id": 354,
+  "name": "Wesleyan",
+  "class": "Private"
+ },
+ {
+  "team_id": 333,
+  "name": "Paideia",
+  "class": "Private"
+ },
+ {
+  "team_id": 407,
+  "name": "Mt. Pisgah Christian",
+  "class": "Private"
+ },
+ {
+  "team_id": 344,
+  "name": "Galloway",
+  "class": "Private"
+ },
+ {
+  "team_id": 94,
+  "name": "Aquinas",
+  "class": "Private"
+ }
+]

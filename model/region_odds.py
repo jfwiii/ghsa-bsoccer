@@ -27,9 +27,14 @@ from pipeline import tiebreak
 DOUBLE_ROUND_ROBIN_MAX = 6
 
 
-def assumed_fixtures(teams: list[int]) -> list[tuple[int, int]]:
+def games_per_opponent(n_teams: int) -> int:
+    """Assumed meetings per pair before schedules are known."""
+    return 2 if n_teams <= DOUBLE_ROUND_ROBIN_MAX else 1
+
+
+def assumed_fixtures(teams: list[int], per_pair: Optional[int] = None) -> list[tuple[int, int]]:
     pairs = list(itertools.combinations(sorted(teams), 2))
-    if len(teams) <= DOUBLE_ROUND_ROBIN_MAX:
+    if (per_pair or games_per_opponent(len(teams))) >= 2:
         pairs += [(b, a) for a, b in pairs]
     return pairs
 
@@ -63,16 +68,18 @@ def _sample_games(h: int, a: int, model: dict, n: int, rng) -> tuple[np.ndarray,
 def simulate_region(teams: list[int], model: dict, n_sims: int = 5000,
                     fixtures: Optional[Iterable[tuple[int, int]]] = None,
                     played: Optional[list[tuple[int, int, int, int]]] = None,
-                    seed: int = 0) -> dict[int, dict]:
+                    seed: int = 0, per_pair: Optional[int] = None) -> dict[int, dict]:
     """
     {team_id: {"p_place": [P(1st), P(2nd), ...], "p_champion": P(1st),
                "exp_wins": E[region wins], "exp_losses": ...}}.
     `fixtures` are the games still to play (default: assumed_fixtures);
     `played` are finished region games (home, away, home_goals, away_goals).
+    `per_pair` overrides the assumed meetings per pair (e.g. from a known
+    schedule).
     """
     rng = np.random.default_rng(seed)
     teams = sorted(teams)
-    fixtures = list(fixtures) if fixtures is not None else assumed_fixtures(teams)
+    fixtures = list(fixtures) if fixtures is not None else assumed_fixtures(teams, per_pair)
     played = list(played or [])
     sims = [(h, a, *_sample_games(h, a, model, n_sims, rng)) for h, a in fixtures]
     rating = model.get("rating", {})
@@ -104,6 +111,8 @@ def simulate_region(teams: list[int], model: dict, n_sims: int = 5000,
 
 
 def simulate_all(regions: dict[str, list[int]], model: dict, n_sims: int = 5000,
-                 seed: int = 0) -> dict[str, dict[int, dict]]:
-    return {reg: simulate_region(ts, model, n_sims, seed=seed + i)
+                 seed: int = 0, per_pair: Optional[dict[str, int]] = None
+                 ) -> dict[str, dict[int, dict]]:
+    per_pair = per_pair or {}
+    return {reg: simulate_region(ts, model, n_sims, seed=seed + i, per_pair=per_pair.get(reg))
             for i, (reg, ts) in enumerate(sorted(regions.items())) if len(ts) >= 2}

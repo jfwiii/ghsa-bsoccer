@@ -150,6 +150,25 @@
 .bk-round-count{font-size:11px;color:var(--muted);font-weight:normal}
 .bk-round-games{padding:8px;display:flex;flex-direction:column;gap:6px}
 .bk-mobile .bk-game{margin:0}
+/* ── Preseason ── */
+.ps-head h2{font-size:17px;margin-bottom:4px}
+.ps-notes{color:var(--muted);font-size:12px;margin-bottom:12px;line-height:1.6;max-width:900px}
+.ps-toggle{display:flex;gap:6px}
+.ps-move{font-size:10px;font-weight:700;margin-left:4px}
+.ps-up{color:var(--accent2)}.ps-down{color:var(--warn)}
+.ps-prev{color:var(--muted);font-size:12px}
+.ps-pct{font-variant-numeric:tabular-nums;font-weight:600}
+.ps-bar{display:inline-block;width:70px;height:6px;background:var(--border);border-radius:3px;vertical-align:middle;margin-left:6px;overflow:hidden}
+.ps-bar>span{display:block;height:100%;background:var(--accent2)}
+.ps-regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:12px}
+.ps-region{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface)}
+.ps-region h4{font-size:13px;padding:8px 12px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+.ps-region h4 small{color:var(--muted);font-weight:400;font-size:11px;margin-left:auto;white-space:normal;text-align:right}
+@media(max-width:700px){.ps-regions{grid-template-columns:1fr}}
+.ps-region td{padding:5px 10px;font-size:12px}
+.ps-places{display:inline-flex;height:10px;width:80px;border-radius:2px;overflow:hidden;vertical-align:middle;background:var(--border)}
+.ps-places>span{display:block;height:100%}
+.ps-tag{font-size:10px;color:var(--warn);margin-left:4px}
 </style>
 </head>
 <body>
@@ -163,12 +182,30 @@
 </header>
 
 <nav>
-  <button class="active" onclick="showTab('rankings')">Rankings</button>
-  <button onclick="showTab('regions')">Regions</button>
-  <button onclick="showTab('brackets')">Brackets</button>
-  <button onclick="showTab('odds')">Odds</button>
-  <button onclick="showTab('methodology')">Methodology</button>
+  <button data-tab="preseason" id="nav-preseason" style="display:none" onclick="showTab('preseason')">Preseason</button>
+  <button data-tab="rankings" class="active" onclick="showTab('rankings')">Rankings</button>
+  <button data-tab="regions" onclick="showTab('regions')">Regions</button>
+  <button data-tab="brackets" onclick="showTab('brackets')">Brackets</button>
+  <button data-tab="odds" onclick="showTab('odds')">Odds</button>
+  <button data-tab="methodology" onclick="showTab('methodology')">Methodology</button>
 </nav>
+
+<!-- ===================== PRESEASON ===================== -->
+<div id="tab-preseason" class="tab">
+  <div class="ps-head">
+    <h2 id="ps-title">Preseason</h2>
+    <div class="ps-notes" id="ps-notes"></div>
+  </div>
+  <div class="controls">
+    <div class="bracket-tabs" id="ps-class-nav" style="margin:0"></div>
+    <div class="ps-toggle">
+      <button id="ps-view-rank" class="bracket-tab-btn active" onclick="setPsView('rank')">Rankings</button>
+      <button id="ps-view-region" class="bracket-tab-btn" onclick="setPsView('region')">Region odds</button>
+    </div>
+    <input type="search" id="ps-search" placeholder="Search teams…" oninput="renderPreseason()">
+  </div>
+  <div id="ps-body"><div class="loading">Loading…</div></div>
+</div>
 
 <!-- ===================== RANKINGS ===================== -->
 <div id="tab-rankings" class="tab active">
@@ -392,6 +429,7 @@ async function loadAll() {
 
     renderBrackets();
     renderOdds();
+    await loadPreseason();
   } catch (e) {
     console.error(e);
     showError('tab-rankings', 'Error loading data: ' + e.message);
@@ -408,11 +446,9 @@ function showError(tabId, msg) {
 // ============================================================
 function showTab(name) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b =>
+    b.classList.toggle('active', b.dataset.tab === name));
   document.getElementById('tab-' + name).classList.add('active');
-  const btns = document.querySelectorAll('nav button');
-  const tabMap = { rankings: 0, regions: 1, brackets: 2, odds: 3, methodology: 4 };
-  if (tabMap[name] !== undefined) btns[tabMap[name]].classList.add('active');
 }
 
 // ============================================================
@@ -928,6 +964,165 @@ function closePanel() {
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+// ============================================================
+// Preseason tab
+// ============================================================
+let preseasonData = null;
+let psClass = '';
+let psView = 'rank';
+
+async function loadPreseason() {
+  const res = await fetch('preseason.json').catch(() => null);
+  if (!res || !res.ok) return;
+  preseasonData = await res.json();
+  const label = preseasonData.season.replace('-', '–');
+  const btn = document.getElementById('nav-preseason');
+  btn.textContent = label + ' Preseason';
+  btn.style.display = '';
+  document.getElementById('ps-title').textContent = `${label} Preseason Ratings & Region Odds`;
+  const k = preseasonData.carryover;
+  const cal = (preseasonData.calibration || []).find(c => c.lag_seasons === 1);
+  document.getElementById('ps-notes').innerHTML = [
+    `Each team starts from its ${esc(preseasonData.previous_season)} final rating, pulled ${Math.round((1 - k) * 100)}% of the way toward the average of its new class` +
+      (cal ? ` (the share that best predicted the ${esc(cal.season)} state playoffs from a year away).` : '.'),
+    `Region odds simulate each new region ${Number(preseasonData.n_sims).toLocaleString()} times with GHSA's tiebreakers. Until schedules are posted, region opponents are assumed to meet twice in regions of six or fewer teams and once otherwise.`,
+    `Regions are GHSA's 2026–28 alignment; Class A soccer is an area sport, so its areas may differ. Private-class schools play region games but enter the Private bracket. New programs appear once GHSA's ${label} boys-soccer page goes live.`,
+  ].map(x => `<div>${x}</div>`).join('');
+  const classes = ['', ...['AAAAAAA','AAAAAA','AAAAA','AAAA','AAA','AA','A','Private']
+    .filter(c => preseasonData.teams.some(t => t.class === c))];
+  const nav = document.getElementById('ps-class-nav');
+  nav.innerHTML = '';
+  classes.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'bracket-tab-btn' + (c === psClass ? ' active' : '');
+    b.textContent = c ? classLabel(c) : 'All';
+    b.onclick = () => { psClass = c; nav.querySelectorAll('button').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderPreseason(); };
+    nav.appendChild(b);
+  });
+  renderPreseason();
+  // Before the season's own ratings exist, the preseason is the front page.
+  if (!ratingsData || ratingsData.season !== preseasonData.season) showTab('preseason');
+}
+
+function classLabel(c) {
+  const m = /^A+$/.exec(c);
+  return m && c.length > 1 ? `${c.length}A` : c;
+}
+
+function setPsView(v) {
+  psView = v;
+  document.getElementById('ps-view-rank').classList.toggle('active', v === 'rank');
+  document.getElementById('ps-view-region').classList.toggle('active', v === 'region');
+  renderPreseason();
+}
+
+function pct(p, digits = 0) {
+  if (p == null) return '—';
+  if (p > 0 && p < 0.005 && digits === 0) return '<1%';
+  if (p < 1 && p > 0.995 && digits === 0) return '>99%';
+  return (p * 100).toFixed(digits) + '%';
+}
+
+function moveBadge(m, prevClass) {
+  if (m == null || m === 0) return '';
+  const up = m > 0;
+  return `<span class="ps-move ${up ? 'ps-up' : 'ps-down'}" title="${up ? 'Moved up' : 'Moved down'} from ${esc(classLabel(prevClass))}">${up ? '▲' : '▼'}</span>`;
+}
+
+function renderPreseason() {
+  if (!preseasonData) return;
+  const q = (document.getElementById('ps-search').value || '').toLowerCase();
+  const teams = preseasonData.teams.filter(t =>
+    (!psClass || t.class === psClass) && (!q || t.name.toLowerCase().includes(q)));
+  const body = document.getElementById('ps-body');
+  if (!teams.length) { body.innerHTML = '<div class="loading">No teams match.</div>'; return; }
+  const maxR = Math.max(...preseasonData.teams.map(t => t.rating));
+  if (psView === 'rank') {
+    const rows = teams.map(t => {
+      const o = t.region_odds;
+      const p = t.prev || {};
+      return `<tr onclick="openPreseasonPanel(${t.team_id})" style="cursor:pointer">
+        <td class="rank">${psClass ? t.rank_class : t.rank_overall}</td>
+        <td><strong>${esc(t.name)}</strong>${t.fixtures && t.fixtures.length ? `<span class="ps-tag" title="Games known so far">● ${t.fixtures.length} game${t.fixtures.length > 1 ? 's' : ''}</span>` : ''}</td>
+        <td><span class="badge ${t.class === 'Private' ? 'badge-private' : 'badge-class'}">${esc(classLabel(t.class))}</span>${moveBadge(t.class_move, p.class)}</td>
+        <td style="color:var(--muted)">${esc(t.region || '—')}</td>
+        <td style="font-variant-numeric:tabular-nums">${t.rating.toFixed(3)}<span class="rating-bar"><span class="rating-bar-fill" style="display:block;width:${(100 * t.rating / maxR).toFixed(0)}%"></span></span></td>
+        <td class="ps-prev">#${p.rank_overall ?? '—'} · ${esc(p.record || '—')} · ${esc(classLabel(p.class || ''))}</td>
+        <td><span class="ps-pct">${o ? pct(o.p_champion) : '—'}</span>${o ? `<span class="ps-bar"><span style="width:${(100 * o.p_champion).toFixed(0)}%"></span></span>` : ''}</td>
+      </tr>`;
+    }).join('');
+    body.innerHTML = `<div class="tbl-wrap"><table><thead><tr>
+      <th>${psClass ? 'Class rank' : 'Rank'}</th><th>Team</th><th>Class</th><th>Region</th><th>Preseason rating</th>
+      <th>${esc(preseasonData.previous_season)} (rank · record · class)</th><th>Region title</th>
+      </tr></thead><tbody>${rows}</tbody></table></div>`;
+    return;
+  }
+  // Region view
+  const byReg = {};
+  teams.forEach(t => { if (t.region) (byReg[t.region] = byReg[t.region] || []).push(t); });
+  const order = ['AAAAAAA','AAAAAA','AAAAA','AAAA','AAA','AA','A'];
+  const regs = Object.keys(byReg).sort((a, b) => {
+    const [na, ca] = a.split('-'), [nb, cb] = b.split('-');
+    return order.indexOf(ca) - order.indexOf(cb) || (+na) - (+nb);
+  });
+  const colors = ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#64748b', '#475569', '#334155', '#1e293b', '#0f172a', '#020617'];
+  body.innerHTML = '<div class="ps-regions">' + regs.map(reg => {
+    const info = preseasonData.regions[reg] || {};
+    const rows = byReg[reg].slice().sort((a, b) => b.region_odds.p_champion - a.region_odds.p_champion).map(t => {
+      const o = t.region_odds;
+      const places = o.p_place.map((p, i) =>
+        `<span style="width:${(100 * p).toFixed(1)}%;background:${colors[Math.min(i, colors.length - 1)]}" title="${ordinal(i + 1)}: ${pct(p, 1)}"></span>`).join('');
+      return `<tr onclick="openPreseasonPanel(${t.team_id})" style="cursor:pointer">
+        <td>${esc(t.name)}${t.class === 'Private' ? ' <span class="badge badge-private">Pvt</span>' : ''}</td>
+        <td class="ps-pct">${pct(o.p_champion)}</td>
+        <td><span class="ps-places">${places}</span></td>
+        <td class="ps-prev" title="Expected region record">${o.exp_wins.toFixed(1)}–${o.exp_losses.toFixed(1)}</td>
+      </tr>`;
+    }).join('');
+    const fmt = info.games_per_opponent === 2 ? 'plays each region opponent twice' : 'plays each region opponent once';
+    return `<div class="ps-region"><h4>${esc(reg)}<small title="${info.format_from === 'schedule' ? 'From a posted schedule' : 'Assumed until schedules are posted'}">${info.n_teams} teams · ${fmt}${info.format_from === 'schedule' ? '' : ' (assumed)'}</small></h4>
+      <table><thead><tr><th>Team</th><th>Title</th><th title="Chance of each finishing place, 1st on the left">Finish</th><th>Exp. rec.</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }).join('') + '</div>';
+}
+
+function openPreseasonPanel(teamId) {
+  const t = preseasonData.teams.find(x => x.team_id === teamId);
+  if (!t) return;
+  const p = t.prev || {};
+  const o = t.region_odds;
+  const placeRows = o ? o.p_place.map((x, i) =>
+    `<div class="stat-row"><span class="stat-label">${ordinal(i + 1)} in ${esc(t.region)}</span><span class="stat-value">${pct(x, 1)}</span></div>`).join('') : '';
+  let fx = '';
+  if (t.fixtures && t.fixtures.length) {
+    const rows = t.fixtures.map(f => {
+      const d = new Date(f.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const opp = f.opponent_id && preseasonData.teams.some(x => x.team_id === f.opponent_id)
+        ? `<span onclick="openPreseasonPanel(${f.opponent_id});event.stopPropagation()" style="cursor:pointer;text-decoration:underline dotted">${esc(f.opponent_name)}</span>`
+        : esc(f.opponent_name);
+      const note = f.kind === 'scrimmage' ? 'scrimmage' : f.kind === 'non-ghsa' ? 'non-GHSA' : (f.same_region ? 'region' : '');
+      return `<tr><td style="color:var(--muted);font-size:12px">${d}</td>
+        <td style="font-size:11px;font-weight:600;color:${f.home_away === 'H' ? 'var(--accent)' : 'var(--muted)'}">${f.home_away}</td>
+        <td>${opp} <span style="color:var(--muted);font-size:11px">${note}</span></td>
+        <td class="ps-pct">${f.p_win == null ? '—' : pct(f.p_win)}</td></tr>`;
+    }).join('');
+    const exp = t.fixtures.filter(f => f.p_win != null).reduce((s, f) => s + f.p_win, 0);
+    const n = t.fixtures.filter(f => f.p_win != null).length;
+    fx = `<h4>Schedule (${n} rated games · expected ${exp.toFixed(1)}–${(n - exp).toFixed(1)})</h4>
+      <div class="tbl-wrap" style="border:none;border-radius:0"><table><thead><tr><th>Date</th><th></th><th>Opponent</th><th>Win %</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  document.getElementById('team-panel-content').innerHTML = `
+    <h3>${esc(t.name)}</h3>
+    <div class="meta">${esc(preseasonData.season)} · ${esc(classLabel(t.class))}${t.region ? ' · ' + esc(t.region) : ''}${t.class_move ? ` · moved ${t.class_move > 0 ? 'up' : 'down'} from ${esc(classLabel(p.class))}` : ''}</div>
+    <div class="stat-row"><span class="stat-label">Preseason rating</span><span class="stat-value">${t.rating.toFixed(3)} (#${t.rank_overall} overall, #${t.rank_class ?? '—'} in class)</span></div>
+    <div class="stat-row"><span class="stat-label">${esc(preseasonData.previous_season)} final rating</span><span class="stat-value">${p.rating != null ? p.rating.toFixed(3) : '—'} (#${p.rank_overall ?? '—'})</span></div>
+    <div class="stat-row"><span class="stat-label">${esc(preseasonData.previous_season)} record</span><span class="stat-value">${esc(p.record || '—')}${p.region_record ? ` (region ${esc(p.region_record)})` : ''}</span></div>
+    ${o ? `<h4>Region odds</h4>
+      <div class="stat-row"><span class="stat-label">Expected region record</span><span class="stat-value">${o.exp_wins.toFixed(1)}–${o.exp_losses.toFixed(1)}</span></div>
+      ${placeRows}` : ''}
+    ${fx}`;
+  document.getElementById('team-panel').classList.add('open');
+}
 
 // ============================================================
 // Utility

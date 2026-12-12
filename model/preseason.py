@@ -75,7 +75,7 @@ def regress(model: dict, team_class: dict[int, str], k: float,
         # a newcomer: low attack, leaky defence (rating at the class's low quantile)
         r = a - b
         cut = np.quantile(r, newcomer_quantile)
-        near = np.argsort(np.abs(r - cut))[:max(3, len(r) // 10)]
+        near = np.argsort(np.abs(r - cut))[:max(1, len(r) // 10)]
         low[c] = (float(a[near].mean()), float(b[near].mean()))
 
     alpha, beta, carried = {}, {}, {}
