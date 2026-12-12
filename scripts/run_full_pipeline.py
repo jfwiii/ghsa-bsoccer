@@ -35,6 +35,7 @@ from pipeline.scrape_ghsa import scrape_all_teams, scrape_region_alignments
 from pipeline.scrape_maxpreps import MaxPrepsAbort, MaxPrepsClient, discover_slugs, enrich_games
 from pipeline.brackets import ingest_all_brackets, save_brackets, load_brackets
 from pipeline import archive as archive_module
+from pipeline import playoff_history
 from model import massey as massey_module
 from model import dixon_coles
 from model import simulate as sim_module
@@ -507,9 +508,13 @@ def run_from_season(season_dir: Path, args) -> None:
     brackets = None
     bpath = season_dir / "brackets.json"
     if bpath.exists():
-        brackets = json.loads(bpath.read_text())
+        # Rebuild each bracket from its saved GHSA export (byes, true draw
+        # order, scores); fall back to annotating the scraped bracket.
+        brackets = playoff_history.brackets_with_results(
+            season_dir.name, teams_df, scraped=json.loads(bpath.read_text()),
+            seasons_dir=season_dir.parent)
         PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
-        (PUBLIC_DIR / "brackets.json").write_text(bpath.read_text())
+        (PUBLIC_DIR / "brackets.json").write_text(json.dumps(brackets, indent=2, default=str))
     model_and_publish(teams_df, games_df, team_regions, coverage, brackets, args)
     log.info("=== Re-model of %s complete ===", season_dir)
 
@@ -654,6 +659,12 @@ def main():
         log.info("=== M6a: Bracket ingest ===")
         try:
             brackets = ingest_all_brackets(teams_df)
+            # Rebuild from GHSA's bracket exports where they fit (keeps byes
+            # and draw order, attaches scores, fixes ids the scrape guessed);
+            # otherwise annotate the scraped bracket with parsed results.
+            label = archive_module.season_label()
+            playoff_history.fetch_exports(label, refresh=True)
+            brackets = playoff_history.brackets_with_results(label, teams_df, scraped=brackets)
             save_brackets(brackets)
         except Exception as e:
             log.error("Bracket ingest failed: %s", e)

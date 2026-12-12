@@ -84,3 +84,30 @@ def test_build_and_merge(tmp_path):
     # Dacula–Campbell 2-1 is outside the window, so the final is kept.
     assert len(merged) == 2 + 5 - 1
     assert merged["date"].is_monotonic_increasing
+
+
+def test_bracket_from_export_keeps_byes_and_results():
+    br = ph.bracket_from_export(EXPORT, "AAAAAA", ph.NameResolver(_teams()))
+    assert br is not None
+    assert [len(r["matchups"]) for r in br["rounds"]] == [4, 2, 1]
+    assert [r["round_name"] for r in br["rounds"]] == ["Quarterfinals", "Semifinals", "Final"]
+    r1 = br["rounds"][0]["matchups"]
+    # slot order follows the export; the bye stays in its slot
+    assert r1[3]["bot_name_raw"] == "BYE" and r1[3]["bottom_team_id"] is None
+    assert not r1[3]["played"]
+    so = r1[1]
+    assert so["played"] and so["top_pk"] == 4 and so["winner_team_id"] == so["top_team_id"] == 3
+    assert r1[2]["bot_name_raw"] == "Heritage,Con" and r1[2]["bottom_goals"] == 2
+    # tree links: slot i of round r feeds game i // 2 of round r + 1
+    sf = br["rounds"][1]["matchups"]
+    assert r1[0]["feeds_into"] == r1[1]["feeds_into"] == sf[0]["game"]
+    assert (sf[1]["top_from_game"], sf[1]["bottom_from_game"]) == (r1[2]["game"], r1[3]["game"])
+    assert not sf[1]["played"]                   # "Campbell, Fugees Academy": no score
+    final = br["rounds"][2]["matchups"][0]
+    assert final["winner_team_id"] == 1          # Dacula
+
+
+def test_bracket_from_export_rejects_odd_shape():
+    odd = "Title\n\nRound 1\nA: 1, B: 0\nC: 1, D: 0\nE: 1, F: 0\n"
+    assert ph.bracket_from_export(odd, "X", ph.NameResolver(_teams())) is None
+    assert ph.bracket_from_export("", "X", ph.NameResolver(_teams())) is None

@@ -124,12 +124,14 @@ def fetch_exports(label: str, seasons_dir: Path = Path("seasons"),
 # Parse
 # ---------------------------------------------------------------------------
 
-def parse_results(text: str) -> list[dict]:
+def parse_rounds(text: str) -> list[list[dict]]:
     """
-    Parse one export into played games, in bracket order.
+    Parse one export into rounds of bracket slots, in bracket order.
 
-    Returns dicts with round_index (0 = first round), rounds_total, and for
-    sides a/b: name, goals, pk (shootout goals or None).
+    Every line in a round is a slot: a played game ("A: 2, B: 1"), a game not
+    yet played or not reported ("A, B"), or a bye ("A, "). Each slot is a dict
+    with a_name, a_goals, a_pk, b_name, b_goals, b_pk (goals None when
+    unplayed; b_name "" for a bye).
     """
     rounds: list[list[dict]] = []
     for raw in text.splitlines():
@@ -149,15 +151,33 @@ def parse_results(text: str) -> list[dict]:
             continue
         if len(parts) != 2:
             continue
-        a, b = _SIDE_RE.match(parts[0].strip()), _SIDE_RE.match(parts[1].strip())
-        if not (a and b):
-            continue  # unplayed / forfeit / unparseable
-        rounds[-1].append({
-            "a_name": a["name"].strip(), "a_goals": int(a["goals"]),
-            "a_pk": int(a["pk"]) if a["pk"] else None,
-            "b_name": b["name"].strip(), "b_goals": int(b["goals"]),
-            "b_pk": int(b["pk"]) if b["pk"] else None,
-        })
+        sides = []
+        for part in parts:
+            part = html.unescape(part).strip()
+            hit = _SIDE_RE.match(part)
+            if hit:
+                sides.append((hit["name"].strip(), int(hit["goals"]),
+                              int(hit["pk"]) if hit["pk"] else None))
+            else:
+                sides.append((part, None, None))
+        (an, ag, ap), (bn, bg, bp) = sides
+        if not an:
+            continue
+        rounds[-1].append({"a_name": an, "a_goals": ag, "a_pk": ap,
+                           "b_name": bn, "b_goals": bg, "b_pk": bp})
+    while rounds and not rounds[-1]:
+        rounds.pop()
+    return rounds
+
+
+def parse_results(text: str) -> list[dict]:
+    """
+    Played games of one export, in bracket order (byes and unplayed slots
+    dropped). Dicts carry round_index (0 = first round), rounds_total, and
+    a/b name, goals, pk.
+    """
+    rounds = [[g for g in rnd if g["a_goals"] is not None and g["b_goals"] is not None]
+              for rnd in parse_rounds(text)]
     rounds = [r for r in rounds if r]
     games = []
     for i, rnd in enumerate(rounds):
@@ -356,3 +376,188 @@ def merge_with_regular_season(regular: pd.DataFrame, playoffs: pd.DataFrame,
         log.info("playoffs: %d game(s) already in regular-season schedules, skipped", dropped)
     out = pd.concat([regular.assign(is_playoff=False), playoffs[keep]], ignore_index=True)
     return out.sort_values("date", kind="stable").reset_index(drop=True)
+
+
+# ---------------------------------------------------------------------------
+# Live / archived brackets.json: attach results
+# ---------------------------------------------------------------------------
+
+def annotate_bracket_results(brackets: list[dict], teams_df: pd.DataFrame,
+                             playoff_games: Optional[pd.DataFrame] = None) -> list[dict]:
+    """
+    Attach played results to brackets.json matchups, in place.
+
+    Once games are played, GHSA's export lists each result as
+    "Team: goals(pk)" with the winner first, and the bracket ingest stores
+    that whole string as the raw name. Two things go wrong there: the score is
+    never surfaced, and a quoted second team ("Meadowcreek: 4,
+    "Heritage,Con: 1"") is cut to '"Heritage', so its id is missing or
+    guessed. This
+      1. matches each matchup to a parsed result (build_playoff_games) in the
+         same bracket and round — by identical raw name first, team id second
+         (a team plays once per round) — and takes both teams and the score
+         from it;
+      2. otherwise splits the score off the raw strings and resolves a
+         missing id.
+    Sets *_goals / *_pk (regulation + OT goals, shootout goals), cleans
+    *_name_raw, and adds played / winner_team_id.
+    """
+    resolver = NameResolver(teams_df)
+    parsed: dict[tuple[str, int], list[dict]] = {}
+    if playoff_games is not None and not playoff_games.empty:
+        for r in playoff_games.to_dict("records"):
+            parsed.setdefault((r["bracket"], int(r["round_index"])), []).append(r)
+
+    def _int(v):
+        return None if v is None or (isinstance(v, float) and v != v) else int(v)
+
+    for br in brackets:
+        for rnd in br.get("rounds", []):
+            pool = parsed.get((br.get("bracket"), int(rnd.get("round", 0)) - 1), [])
+            for m in rnd.get("matchups", []):
+                m["top_goals"] = m["top_pk"] = m["bottom_goals"] = m["bottom_pk"] = None
+                # Raw strings first: clean names, scores, missing ids.
+                for side, raw_key, id_key in (("top", "top_name_raw", "top_team_id"),
+                                              ("bottom", "bot_name_raw", "bottom_team_id")):
+                    raw = m.get(raw_key)
+                    if not raw or raw.strip().upper() == "BYE":
+                        continue
+                    hit = _SIDE_RE.match(raw.strip())
+                    if hit:
+                        m[raw_key] = hit["name"].strip()
+                        m[f"{side}_goals"] = int(hit["goals"])
+                        m[f"{side}_pk"] = int(hit["pk"]) if hit["pk"] else None
+                    else:
+                        m[raw_key] = html.unescape(raw).strip().strip('"')
+                    if m.get(id_key) is None:
+                        tid, _, _ = resolver.resolve(m[raw_key])
+                        m[id_key] = tid
+                # Parsed result for this game, if any, wins. Both come from the
+                # same export text, so raw names agree exactly (the ingest's
+                # ids may be wrong guesses); ids only break ties.
+                ids = {m.get("top_team_id"), m.get("bottom_team_id")} - {None}
+                names = {m.get("top_name_raw"), m.get("bot_name_raw")} - {None}
+                match, best = None, 0
+                for r in pool:
+                    pair = {_int(r["home_team_id"]), _int(r["away_team_id"])} - {None}
+                    score = 2 * len({r["home_name_raw"], r["away_name_raw"]} & names) + len(pair & ids)
+                    if score > best:
+                        match, best = r, score
+                if match is not None:
+                    m["top_team_id"], m["bottom_team_id"] = _int(match["home_team_id"]), _int(match["away_team_id"])
+                    m["top_name_raw"], m["bot_name_raw"] = match["home_name_raw"], match["away_name_raw"]
+                    m["top_goals"], m["bottom_goals"] = (int(match["home_goals_regulation"]),
+                                                         int(match["away_goals_regulation"]))
+                    m["top_pk"], m["bottom_pk"] = _int(match.get("home_pk")), _int(match.get("away_pk"))
+        _set_winners(br.get("rounds", []))
+    return brackets
+
+
+# ---------------------------------------------------------------------------
+# brackets.json built from the export
+# ---------------------------------------------------------------------------
+
+_ROUND_NAMES = {64: "Round of 64", 32: "Round of 32", 16: "Round of 16",
+                8: "Quarterfinals", 4: "Semifinals", 2: "Final"}
+
+
+def bracket_from_export(text: str, key: str, resolver: NameResolver) -> Optional[dict]:
+    """
+    Build one brackets.json entry straight from a GHSA export.
+
+    The export lists every slot in bracket order — byes included — so slot i
+    of round r feeds game i // 2 of round r + 1. Returns None when the export
+    doesn't fit a clean single-elimination shape (first round not a power of
+    two, or a later round with an unexpected number of slots), so the caller
+    can fall back to the scraped bracket.
+    """
+    rounds = parse_rounds(text)
+    if not rounds:
+        return None
+    n_r1 = len(rounds[0])
+    if n_r1 < 1 or n_r1 & (n_r1 - 1):
+        return None
+    n_rounds = n_r1.bit_length()          # 16 → 5 rounds (R32 … Final)
+    for i, rnd in enumerate(rounds[1:], start=1):
+        if len(rnd) not in (0, n_r1 >> i):
+            return None
+    if len(rounds) > n_rounds:
+        return None
+
+    out_rounds, game_no = [], 0
+    first_game_of_round = []
+    for i in range(n_rounds):
+        n_slots = n_r1 >> i
+        first_game_of_round.append(game_no + 1)
+        src = rounds[i] if i < len(rounds) else []
+        matchups = []
+        for j in range(n_slots):
+            game_no += 1
+            m = {"game": game_no, "position": j + 1,
+                 "top_team_id": None, "bottom_team_id": None,
+                 "top_seed": None, "bottom_seed": None, "host_team_id": None,
+                 "top_name_raw": None, "bot_name_raw": None,
+                 "top_goals": None, "top_pk": None, "bottom_goals": None, "bottom_pk": None}
+            if i > 0:
+                m["top_from_game"] = first_game_of_round[i - 1] + 2 * j
+                m["bottom_from_game"] = first_game_of_round[i - 1] + 2 * j + 1
+            if j < len(src):
+                g = src[j]
+                m["top_name_raw"], m["top_goals"], m["top_pk"] = g["a_name"], g["a_goals"], g["a_pk"]
+                m["top_team_id"] = resolver.resolve(g["a_name"])[0]
+                if g["b_name"]:
+                    m["bot_name_raw"], m["bottom_goals"], m["bottom_pk"] = g["b_name"], g["b_goals"], g["b_pk"]
+                    m["bottom_team_id"] = resolver.resolve(g["b_name"])[0]
+                elif i == 0:
+                    m["bot_name_raw"] = "BYE"
+            if i < n_rounds - 1:
+                m["feeds_into"] = None  # filled below
+            matchups.append(m)
+        out_rounds.append({"round": i + 1, "round_name": _ROUND_NAMES.get(2 * n_slots, f"Round {i + 1}"),
+                           "matchups": matchups})
+    for i, rnd in enumerate(out_rounds[:-1]):
+        for j, m in enumerate(rnd["matchups"]):
+            m["feeds_into"] = out_rounds[i + 1]["matchups"][j // 2]["game"]
+    _set_winners(out_rounds)
+    return {"bracket": key, "rounds": out_rounds, "source": "ghsa-export"}
+
+
+def _set_winners(rounds: list[dict]) -> None:
+    for rnd in rounds:
+        for m in rnd["matchups"]:
+            tg, bg, tp, bp = m.get("top_goals"), m.get("bottom_goals"), m.get("top_pk"), m.get("bottom_pk")
+            m["played"] = tg is not None and bg is not None
+            m["winner_team_id"] = None
+            if m["played"]:
+                shootout = tg == bg and tp is not None and bp is not None
+                if tg > bg or (shootout and tp > bp):
+                    m["winner_team_id"] = m.get("top_team_id")
+                elif bg > tg or (shootout and bp > tp):
+                    m["winner_team_id"] = m.get("bottom_team_id")
+
+
+def brackets_with_results(label: str, teams_df: pd.DataFrame,
+                          scraped: Optional[list[dict]] = None,
+                          seasons_dir: Path = Path("seasons")) -> list[dict]:
+    """
+    brackets.json for a season with played results attached.
+
+    Each bracket is built from its saved export when that fits a clean
+    bracket shape; otherwise the scraped bracket (pipeline.brackets) is
+    annotated with the parsed results instead. Order follows `scraped` when
+    given, else CLASS_SLUGS.
+    """
+    resolver = NameResolver(teams_df)
+    games = load_playoff_games(seasons_dir / label)
+    by_key = {b["bracket"]: b for b in (scraped or [])}
+    keys = list(by_key) or list(CLASS_SLUGS)
+    out = []
+    for key in keys:
+        path = seasons_dir / label / "playoff_brackets" / f"{key.replace(' ', '_')}.txt"
+        built = bracket_from_export(path.read_text(), key, resolver) if path.exists() else None
+        if built is not None:
+            out.append(built)
+        elif key in by_key:
+            log.info("bracket %s: export doesn't fit a clean bracket; annotating scraped bracket", key)
+            out.extend(annotate_bracket_results([by_key[key]], teams_df, games))
+    return out

@@ -133,6 +133,16 @@
 .bk-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bk-pct{font-size:11px;font-weight:600;color:var(--accent2);flex-shrink:0;margin-left:3px}
 .bk-placeholder{color:var(--muted);font-style:italic;font-size:11px}
+.bk-seed{min-width:24px}
+.bk-score{min-width:18px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;flex-shrink:0;margin-left:4px}
+.bk-pk{font-size:10px;font-weight:500;color:var(--muted)}
+.bk-win .bk-name{font-weight:700}
+.bk-lose .bk-name,.bk-lose .bk-score{color:var(--muted)}
+.bk-lose .bk-name{text-decoration:none;opacity:.8}
+.bk-pct-pre{color:var(--muted);font-weight:500;font-size:10px}
+.bk-tag{float:right;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.bk-played .bk-gnum{color:var(--text)}
+.bk-champ{font-size:14px;margin-bottom:6px}
 .bk-mobile{display:flex;flex-direction:column;gap:8px}
 .bk-round-details{border:1px solid var(--border);border-radius:6px;overflow:hidden}
 .bk-round-summary{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface2);cursor:pointer;font-weight:600;list-style:none;user-select:none}
@@ -668,17 +678,37 @@ function renderBrackets() {
     return esc(rt ? rt.name : (raw || String(id)));
   }
 
+  // GHSA seeds by region finish (region champ, runner-up, ...), so the card
+  // shows "region·place" from the ratings, e.g. 7·1 = Region 7 champion.
+  // Only places 1–4 qualify, and a region far larger than GHSA's (a
+  // catch-all from the region scrape) isn't trusted, so those get no label.
+  const regionSize = {};
+  Object.values(ratingTeam).forEach(t => { if (t.region_or_area) regionSize[t.region_or_area] = (regionSize[t.region_or_area] || 0) + 1; });
+  function seedLabel(id) {
+    const rt = id ? ratingTeam[id] : null;
+    if (!rt || !rt.region_or_area || !rt.region_seed) return null;
+    if (rt.region_seed > 4 || regionSize[rt.region_or_area] > 12) return null;
+    const reg = String(rt.region_or_area).split('-')[0];
+    return { text: `${reg}·${rt.region_seed}`,
+             title: `Region ${reg} · ${ordinal(rt.region_seed)} place` };
+  }
+
   function gameCard(m, roundIdx) {
     const topId = m.top_team_id, botId = m.bottom_team_id;
     const topProbs = bracketOdds[topId] || {}, botProbs = bracketOdds[botId] || {};
     const aKey = advanceKey(roundIdx);
     const topPct = topId ? (topProbs[aKey] ?? null) : null;
     const botPct = botId ? (botProbs[aKey] ?? null) : null;
+    const played = !!m.played;
+    const isBye = m.bot_name_raw === 'BYE';
 
-    function teamRow(id, seed, nameRaw, fromGame, pct) {
+    function teamRow(id, nameRaw, fromGame, pct, goals, pk) {
       let label;
-      if (id || nameRaw) {
-        const seedHtml = seed != null ? `<span class="bk-seed">${seed}</span>` : '';
+      if (nameRaw === 'BYE') {
+        label = `<span class="bk-placeholder">bye</span>`;
+      } else if (id || nameRaw) {
+        const sl = seedLabel(id);
+        const seedHtml = sl ? `<span class="bk-seed" title="${esc(sl.title)}">${esc(sl.text)}</span>` : '';
         const click = id ? ` onclick="openTeamPanel(${id})" style="cursor:pointer"` : '';
         label = `${seedHtml}<span class="bk-name"${click}>${tName(id, nameRaw)}</span>`;
       } else if (fromGame != null) {
@@ -686,19 +716,39 @@ function renderBrackets() {
       } else {
         label = `<span class="bk-placeholder">TBD</span>`;
       }
-      const pctHtml = pct != null ? `<span class="bk-pct">${(pct*100).toFixed(0)}%</span>` : '';
-      return `<div class="bk-team">${label}${pctHtml}</div>`;
+      const pctTitle = played ? 'pre-tournament chance of getting past this round' : 'chance of advancing';
+      const pctHtml = pct != null && nameRaw !== 'BYE'
+        ? `<span class="bk-pct${played ? ' bk-pct-pre' : ''}" title="${pctTitle}">${(pct*100).toFixed(0)}%</span>` : '';
+      const scoreHtml = played
+        ? `<span class="bk-score">${goals}${pk != null ? `<span class="bk-pk"> (${pk})</span>` : ''}</span>` : '';
+      let cls = 'bk-team';
+      if (played && id && m.winner_team_id) cls += id === m.winner_team_id ? ' bk-win' : ' bk-lose';
+      else if (isBye && nameRaw !== 'BYE' && id) cls += ' bk-win';
+      return `<div class="${cls}">${label}${pctHtml}${scoreHtml}</div>`;
     }
 
-    return `<div class="bk-game" data-game="${m.game}">
-      <div class="bk-gnum">Game ${m.game}</div>
-      <div class="bk-top">${teamRow(topId, m.top_seed, m.top_name_raw, m.top_from_game, topPct)}</div>
-      ${teamRow(botId, m.bottom_seed, m.bot_name_raw, m.bottom_from_game, botPct)}
+    const tag = played ? (m.top_pk != null ? 'Final · PKs' : 'Final') : (isBye ? 'Bye' : '');
+    return `<div class="bk-game${played ? ' bk-played' : ''}" data-game="${m.game}">
+      <div class="bk-gnum">Game ${m.game}${tag ? `<span class="bk-tag">${tag}</span>` : ''}</div>
+      <div class="bk-top">${teamRow(topId, m.top_name_raw, m.top_from_game, topPct, m.top_goals, m.top_pk)}</div>
+      ${teamRow(botId, m.bot_name_raw, m.bottom_from_game, botPct, m.bottom_goals, m.bottom_pk)}
     </div>`;
   }
 
+  // Champion, once the final is in.
+  const finalM = (rounds[rounds.length - 1].matchups || [])[0];
+  const champId = finalM && finalM.played ? finalM.winner_team_id : null;
+  const nPlayed = rounds.reduce((n, rd) => n + rd.matchups.filter(m => m.played).length, 0);
+
   const isMobile = window.innerWidth < 700;
-  let html = `<div class="bk-meta">${nSims ? nSims.toLocaleString() + ' simulations · ' : ''}${esc(braw.bracket)} · win% = probability of advancing</div>`;
+  let html = '';
+  if (champId) {
+    html += `<div class="bk-champ">🏆 <b onclick="openTeamPanel(${champId})" style="cursor:pointer">${tName(champId)}</b> — ${esc(braw.bracket)} state champion</div>`;
+  }
+  const pctNote = nPlayed
+    ? 'scores are final results (shootout score in parentheses); % = pre-tournament chance of advancing'
+    : '% = probability of advancing';
+  html += `<div class="bk-meta">${nSims ? nSims.toLocaleString() + ' simulations · ' : ''}${esc(braw.bracket)} · ${pctNote} · seed = region·place</div>`;
 
   if (isMobile) {
     html += '<div class="bk-mobile">';

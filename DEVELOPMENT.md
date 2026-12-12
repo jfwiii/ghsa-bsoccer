@@ -4,6 +4,7 @@
 
 | Item | Description |
 |------|-------------|
+| Brackets tab shows playoff results | Each bracket is now rebuilt from GHSA's own bracket export (`playoff_history.brackets_with_results`): true draw order, byes kept in their slots, scores and shootouts attached, ids resolved by whole-name matching. If an export doesn't fit a clean bracket shape, the scraped bracket is annotated with parsed results instead. Cards show the score (winner bold, loser muted, PKs in parentheses), a champion line, and region·place seeds (e.g. 7·1) in place of the meaningless 1–32 numbers. This fixed scrape bugs: names with scores ("Mill Creek: 4") and quoted names ("Heritage,Con") had left 23 playoff teams without ids — including AA champion Savannah Arts and A DII champion GA Military — so the simulator treated them as byes; and A DII's first-round byes had been dropped, shifting every later round (the scraped "Final" was really a semifinal). Bracket odds remain a pre-tournament forecast. The live pipeline re-downloads the exports each run. |
 | 2025-26 ratings include state playoffs | `--from-season` now loads the season's playoff games too. Ratings and overall records include them; region records/seeds don't. Schedule rows for playoff games carry `playoff_round` (shown instead of the nominal date; host unknown, so H/A is blank). Bracket odds stay a pre-tournament forecast: they're simulated from a fit without playoff games. |
 | Playoff history ingest | `scripts/ingest_playoff_history.py` downloads GHSA's boys state-playoff bracket exports (2022-23 → 2025-26; Private bracket from 2024-25) into `seasons/<label>/playoff_brackets/` and resolves names to team ids (`seasons/<label>/playoff_games.csv`, 868 of 877 games; Tallulah Falls, Fugees Academy and Manchester aren't in the 2025-26 team list). Exports carry no dates or hosts: rounds get nominal dates, games are neutral. 2023-24 and 2024-25 record shootouts as `3(4), 3(3)`; 2022-23 and 2025-26 as 1-goal wins. `archive.load_season_games()` merges a season's playoffs with its regular season, skipping one duplicate already in the schedules. |
 | Season archive | Every scraping run copies `public/{ratings,bracket_odds,brackets}.json` to `seasons/<label>/` (e.g. `seasons/2025-26/`); CI commits `seasons/`. `seasons/2025-26/` holds the files exactly as published before the 2026-12 re-model. `--from-season seasons/<label>` re-models an archived season without scraping. The scraper's `SEASON_YEAR` is now set from today's date at pipeline start (it was hard-coded 2026). |
@@ -55,9 +56,12 @@ Steps 2–7 require comparing subsets of tied teams iteratively, which is a non-
 **Note:** PK wins count as a one-goal win for the winner; loser receives no additional goal.  
 **Files:** `scripts/run_full_pipeline.py` — `_region_sort()` and surrounding region seeding logic.
 
-### 2. Brackets tab: visual bracket tree
-**Detail:** The brackets tab currently shows R1 matchup cards (pairs), but not the connected bracket structure showing which winners would meet in R2, QF, SF, and F. Need to render a proper bracket tree: left column = R1 matchups, right columns = winner slots advancing toward the championship. Win probabilities per round already exist in `bracket_odds.json`.  
-**Files:** `public/index.html` — `renderBrackets()`; `public/brackets.json` already has full round structure.
+### 2. Region 8-AA is a catch-all (bug)
+**Detail:** `ratings.json` puts 17 teams in 8-AA, including private schools and teams such as Savannah Arts Academy (seeded "11th"). The region scrape seems to drop unassigned AA teams there. The Brackets tab hides seed labels for places above 4 and regions with more than 12 teams until this is fixed.
+**Files:** region scrape / `team_regions` in `scripts/run_full_pipeline.py`.
+
+### 3. Bracket ingest hard-codes the 2025-2026 bracket paths
+**Detail:** `BRACKET_PATHS` in the bracket ingest module needs the season derived from `archive.season_label()` before next spring.
 
 ---
 
