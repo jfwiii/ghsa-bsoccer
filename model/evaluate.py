@@ -36,6 +36,30 @@ def _brier_score(y_true: np.ndarray, p_pred: np.ndarray) -> float:
     return float(np.mean((y_true - p_pred) ** 2))
 
 
+def ranked_probability_score(probs: np.ndarray, outcome_idx: np.ndarray) -> np.ndarray:
+    """
+    Per-game RPS for ordered outcomes (e.g. columns [home win, draw, away win]).
+
+    probs: (n, k) predicted probabilities; outcome_idx: (n,) observed column.
+    RPS = sum_{i<k} (CDF_pred_i - CDF_obs_i)^2 / (k - 1). Lower is better.
+    """
+    probs = np.asarray(probs, dtype=float)
+    n, k = probs.shape
+    obs = np.zeros_like(probs)
+    obs[np.arange(n), np.asarray(outcome_idx, dtype=int)] = 1.0
+    cdf_p = np.cumsum(probs, axis=1)[:, :-1]
+    cdf_o = np.cumsum(obs, axis=1)[:, :-1]
+    return ((cdf_p - cdf_o) ** 2).sum(axis=1) / (k - 1)
+
+
+def log_loss_categorical(probs: np.ndarray, outcome_idx: np.ndarray,
+                         eps: float = 1e-7) -> np.ndarray:
+    """Per-game negative log probability of the observed outcome."""
+    probs = np.asarray(probs, dtype=float)
+    p = probs[np.arange(len(probs)), np.asarray(outcome_idx, dtype=int)]
+    return -np.log(np.clip(p, eps, 1.0))
+
+
 def split_holdout(games_df: pd.DataFrame, holdout_frac: float = 0.15):
     """Time-ordered split: last holdout_frac of games held out."""
     df_sorted = games_df.sort_values("date").reset_index(drop=True)
@@ -145,6 +169,7 @@ def evaluate(dc_result: dict, test_df: pd.DataFrame,
 
 
 def save_eval_report(report: dict) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     path = DATA_DIR / "eval_report.json"
     path.write_text(json.dumps(report, indent=2))
     log.info("saved eval_report.json")

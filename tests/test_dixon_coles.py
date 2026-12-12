@@ -121,3 +121,62 @@ def test_predict_matchup_duration_offset():
     short = predict_matchup(1, 2, False, dc, duration_min=40)
     # Shorter game → higher draw probability
     assert short["p_draw"] > full["p_draw"]
+
+
+# ---------------------------------------------------------------------------
+# Fit: analytic gradient + strength prior
+# ---------------------------------------------------------------------------
+
+def _synthetic_games(seed=0, n_teams=12, n_games=150):
+    import pandas as pd
+    rng = np.random.default_rng(seed)
+    strength = rng.normal(0, 0.5, n_teams)
+    rows = []
+    for i in range(n_games):
+        h, a = rng.choice(n_teams, 2, replace=False)
+        hg = rng.poisson(np.exp(0.4 + strength[h] - strength[a]))
+        ag = rng.poisson(np.exp(0.3 + strength[a] - strength[h]))
+        rows.append(dict(date=pd.Timestamp("2026-02-01") + pd.Timedelta(days=i // 6),
+                         home_team_id=int(h) + 1, away_team_id=int(a) + 1,
+                         home_goals_regulation=int(hg), away_goals_regulation=int(ag),
+                         neutral_site=bool(i % 7 == 0), is_non_ghsa=False,
+                         duration_used_min=80.0 if abs(hg - ag) < 7 else 60.0))
+    return pd.DataFrame(rows)
+
+
+def test_fit_gradient_matches_finite_differences(monkeypatch):
+    from scipy.optimize import check_grad, minimize as real_minimize
+    from model import dixon_coles
+
+    errors = []
+
+    def wrapped(fun, x0, **kw):
+        f = lambda x: fun(x)[0]
+        g = lambda x: fun(x)[1]
+        x = x0 + np.random.default_rng(1).normal(0, 0.1, len(x0))
+        x[-1] = 0.05  # rho inside bounds, non-zero so tau terms matter
+        errors.append(check_grad(f, g, x, epsilon=1e-6) / max(1.0, np.linalg.norm(g(x))))
+        return real_minimize(fun, x0, **kw)
+
+    monkeypatch.setattr(dixon_coles, "minimize", wrapped)
+    dixon_coles.fit(_synthetic_games(), {"ratings": {}})
+    assert errors and errors[0] < 1e-4
+
+
+def test_fit_stays_finite_for_unbeaten_shutout_team():
+    import pandas as pd
+    from model import dixon_coles
+
+    games = _synthetic_games(seed=2)
+    # Team 99 wins every game without conceding — unpenalised MLE diverges.
+    extra = [dict(date=pd.Timestamp("2026-02-01") + pd.Timedelta(days=d),
+                  home_team_id=99, away_team_id=(d % 12) + 1,
+                  home_goals_regulation=4, away_goals_regulation=0,
+                  neutral_site=False, is_non_ghsa=False, duration_used_min=80.0)
+             for d in range(6)]
+    games = pd.concat([games, pd.DataFrame(extra)], ignore_index=True)
+    res = dixon_coles.fit(games, {"ratings": {}})
+    assert np.isfinite(res["alpha"][99]) and res["alpha"][99] < 20
+    assert res["beta"][99] > 0.01
+    pm = predict_matchup(99, 1, False, res)
+    assert 0.5 < pm["p_home_win"] < 0.999
