@@ -225,10 +225,11 @@ def main() -> None:
 
     # --- playoff odds (2026-27 format) ---------------------------------------
     season_teams = {t: {"bracket": new_class[t], "region": team_region.get(t)} for t in teams}
-    known = [(f["home_id"], f["away_id"]) for f in fixtures
-             if f.get("kind") != "scrimmage" and f["home_id"] in season_teams and f["away_id"] in season_teams
-             and not (team_region.get(f["home_id"]) and team_region.get(f["home_id"]) == team_region.get(f["away_id"]))]
-    season_fixtures = playoff_odds.remaining_region_fixtures(groups, [], per_pair) + known
+    # Region games only, for every team: a team whose non-region schedule we
+    # happen to know (Heritage, from its calendar) would otherwise carry extra,
+    # mostly winnable games into PSR that no other team has. Known fixtures
+    # still show in the team panel with win chances.
+    season_fixtures = playoff_odds.remaining_region_fixtures(groups, [], per_pair)
     log.info("simulating the season and playoffs: %d games to play, %d sims",
              len(season_fixtures), args.n_playoff_sims)
     po = playoff_odds.simulate_season(pre, season_teams, groups, [], season_fixtures,
@@ -283,7 +284,7 @@ def main() -> None:
             f"Preseason rating = last season's final rating, regressed {round((1 - k) * 100)}% toward the average of the team's {label} class.",
             "Region odds assume every pair of region teams meets twice in regions of six or fewer and once otherwise, until schedules are posted.",
             "Regions are GHSA's 2026-28 alignment (football regions). Class A soccer is an area sport; its areas may be grouped differently.",
-            "Playoff odds follow GHSA's 2026-27 format: region champions get home seeds (1-16), everyone else is seeded by PSR into 32-team brackets. Until schedules are posted, PSR is projected from region games and the few known fixtures, so it leans on region strength.",
+            "Playoff odds follow GHSA's 2026-27 format: region champions get home seeds (1-16), everyone else is seeded by PSR into 32-team brackets. Until schedules are posted, PSR is projected from region games only, for every team (known non-region fixtures are left out so no team gets games the others don't). Within a region every opponent plays the same pool, so opponents' and opponents' opponents' win % sit near .500 and projected PSR is essentially region win %: good teams in weaker regions rise, teams in strong regions sink.",
             f"Teams are {prev} boys-soccer teams; new programs appear once GHSA's {label} boys-soccer page is live.",
         ],
         "regions": region_info,
