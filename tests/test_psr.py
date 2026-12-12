@@ -75,7 +75,11 @@ def test_simulate_season_fills_brackets():
     pub = [t for t in teams if teams[t]["bracket"] == "AAA"]
     assert sum(tt[t]["p_playoffs"] for t in pub) == pytest.approx(32)
     assert sum(tt[t]["round_probabilities"]["Champ"] for t in pub) == pytest.approx(1)
-    assert sum(tt[t]["p_region_champion"] for t in pub) == pytest.approx(6)
+    assert sum(tt[t]["p_region_champion"] for t in teams) == pytest.approx(6)
+    # when the private school wins region 1, no public school there is promoted
+    assert 0 < tt[3]["p_region_champion"] < 1
+    reg1_pub = sum(tt[t]["p_region_champion"] for t in regions["1-AAA"] if t != 3)
+    assert reg1_pub == pytest.approx(1 - tt[3]["p_region_champion"])
     for t in pub:                                       # champions always host
         assert tt[t]["p_home"] >= tt[t]["p_region_champion"] - 1e-9
     assert tt[3]["round_probabilities"]["Champ"] == pytest.approx(1)   # alone in Private

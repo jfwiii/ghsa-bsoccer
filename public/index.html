@@ -377,8 +377,10 @@
     </ul>
     <p style="margin-top:6px"><strong>Seeding:</strong> seeds 1–16 (home games) go to the region champions plus the best
     other teams by PSR, in PSR order; seeds 17–32 are the next teams by PSR. First-round pairings: 1–32, 16–17, 9–24,
-    8–25, 5–28, 12–21, 13–20, 4–29, 3–30, 14–19, 11–22, 6–27, 7–26, 10–23, 15–18, 2–31. Before the final, the higher
-    PSR-ranked team hosts.</p>
+    8–25, 5–28, 12–21, 13–20, 4–29, 3–30, 14–19, 11–22, 6–27, 7–26, 10–23, 15–18, 2–31; a short bracket gives byes
+    to its top seeds. Before the final, the higher PSR-ranked team hosts. Private schools play in public regions but
+    enter the Private bracket; when one wins its region, the class bracket gets no champion from that region (the
+    best public school there is not promoted), as GHSA did in its 2026 football brackets.</p>
     <p style="margin-top:6px"><strong>Playoff odds</strong> simulate the rest of the season: unplayed region games
     (assumed once or twice per pair until schedules are posted), region standings with the GHSA tiebreakers,
     PSR, seeding and the bracket. Until GHSA posts the bracket, the Brackets tab shows the field <em>if the season
@@ -1134,7 +1136,7 @@ async function loadPreseason() {
     `Region odds simulate each new region ${Number(preseasonData.n_sims).toLocaleString()} times with GHSA's tiebreakers. Until schedules are posted, region opponents are assumed to meet twice in regions of six or fewer teams and once otherwise.`,
     ...(preseasonData.playoffs ? [`Playoff odds simulate the whole season ${Number(preseasonData.playoffs.n_sims).toLocaleString()} times under GHSA's new format: each region champion qualifies and hosts a first-round game, the rest of each 32-team bracket is filled by PSR. ${preseasonData.playoffs.schedule_basis === 'full schedule'
       ? `PSR is projected from every team's full posted GHSA schedule (non-region and out-of-state games included), and teams need 14 games to qualify.`
-      : `Until most teams' schedules are posted on GHSA, PSR is projected from region games only, for every team (even where a schedule is known, so no team gets games the others don't). That makes it mostly region win %: good teams in weaker regions rise and teams in strong regions sink. Treat these as rough until real schedules come in — this page rebuilds itself once they do.`} A private school that wins a region takes its automatic bid to the Private bracket; the top public school is counted as that region's champion for its class (GHSA hasn't spelled this out).`] : []),
+      : `Until most teams' schedules are posted on GHSA, PSR is projected from region games only, for every team (even where a schedule is known, so no team gets games the others don't). That makes it mostly region win %: good teams in weaker regions rise and teams in strong regions sink. Treat these as rough until real schedules come in — this page rebuilds itself once they do.`} A private school that wins a region takes its automatic bid to the Private bracket, and that region then has no champion in its class bracket (as in GHSA's 2026 football brackets).`] : []),
     `Regions are GHSA's 2026–28 alignment; Class A plays in GHSA's 2026–28 soccer areas. Private-class schools play region games but enter the Private bracket. New programs appear once GHSA's ${label} boys-soccer page goes live.`,
   ].map(x => `<div>${x}</div>`).join('');
   const classes = ['', ...seasonClasses(preseasonData.teams)];

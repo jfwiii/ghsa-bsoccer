@@ -3,9 +3,12 @@ Season playoff odds under GHSA's 2026-27 format.
 
 Each simulation plays out the games still to come (assumed or posted region
 games, plus any posted non-region fixtures), then:
-  1. ranks each region with GHSA's tiebreakers (pipeline.tiebreak) — the top
-     public school is the region's champion for its class bracket; a private
-     school that wins a region is a champion for the Private bracket;
+  1. ranks each region with GHSA's tiebreakers (pipeline.tiebreak); the
+     winner is a champion in its own bracket. When a private school wins a
+     public region, that class bracket gets no champion from the region (the
+     runner-up public school isn't promoted): this reproduces all 16 of the
+     2026 Class AA football first-round pairings, where private schools won
+     five regions, and the alternative matches 5;
   2. computes PSR for every team (model.psr) and ranks each bracket's teams;
   3. seeds each 32-team bracket (champions take home seeds) and plays it out:
      the home seed hosts the first round, then the higher PSR-ranked team
@@ -209,11 +212,7 @@ def simulate_season(model: dict,
                 continue
             coin = {t: rng.random() for t in ts}
             order = tiebreak.rank_region(ts, reg_games.get(reg, []), lambda t: coin[t])
-            public = [t for t in order if teams[t]["bracket"] != PRIVATE]
-            if public:
-                champions.add(public[0])
-            if teams[order[0]]["bracket"] == PRIVATE:
-                champions.add(order[0])
+            champions.add(order[0])     # a private winner's bid goes to the Private bracket
         for t in champions:
             n_champ_region[t] += 1
 
@@ -294,11 +293,7 @@ def current_field(teams: dict[int, dict], regions: dict[str, list[int]],
         if len(ts) < 2 or not rg:
             continue
         order = tiebreak.rank_region(ts, rg, fallback or (lambda t: -vals["psr"][table.index[t]]))
-        public = [t for t in order if teams[t]["bracket"] != PRIVATE]
-        if public:
-            champions.add(public[0])
-        if teams[order[0]]["bracket"] == PRIVATE:
-            champions.add(order[0])
+        champions.add(order[0])
     out: dict[str, dict[int, int]] = {}
     by_bracket: dict[str, list[int]] = defaultdict(list)
     for t, v in teams.items():
