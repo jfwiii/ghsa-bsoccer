@@ -62,3 +62,28 @@ def test_simulated_region_games_have_no_ties():
     rng = np.random.default_rng(0)
     hg, ag = region_odds._sample_games(2, 4, _model(), 5000, rng)
     assert (hg != ag).all()
+
+
+def test_prior_from_published_preseason():
+    pre = {"season": "2026-27", "home_advantage_log": 0.1, "rho": 0.15,
+           "teams": [{"team_id": 5, "attack": 1.4, "defense": 1.1},
+                     {"team_id": 9, "attack": None, "defense": None}]}
+    c = ps.prior_from_json(pre)
+    assert c["alpha"] == {5: 1.4} and c["beta"] == {5: 1.1}
+    assert abs(c["gamma"] - math.exp(0.1)) < 1e-12 and c["rho"] == 0.15
+    assert ps.prior_from_json({"teams": []}) is None
+
+
+def test_pipeline_uses_prior_only_for_its_season(tmp_path, monkeypatch):
+    import json
+    import scripts.run_full_pipeline as rfp
+    monkeypatch.setattr(rfp.archive_module, "SEASONS_DIR", tmp_path / "seasons")
+    monkeypatch.setattr(rfp, "PUBLIC_DIR", tmp_path / "public")
+    (tmp_path / "public").mkdir()
+    (tmp_path / "public" / "preseason.json").write_text(json.dumps(
+        {"season": "2026-27", "teams": [{"team_id": 1, "attack": 1.2, "defense": 1.0}]}))
+    got = rfp.load_season_prior("2026-27")
+    assert got["prior_center"]["alpha"] == {1: 1.2}
+    assert got["prior_center_sigma"] == ps.PRIOR_SIGMA
+    assert got["prior_gamma_sigma"] == ps.PRIOR_GAMMA_SIGMA
+    assert rfp.load_season_prior("2027-28") is None

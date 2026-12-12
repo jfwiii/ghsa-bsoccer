@@ -45,6 +45,7 @@ from model import simulate as sim_module
 from model import playoff_odds as playoff_odds_module
 from model import psr as psr_module
 from model import evaluate as eval_module
+from model import preseason as preseason_module
 
 import pandas as pd
 
@@ -328,6 +329,29 @@ def build_ratings_json(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     }
 
 
+def load_season_prior(label: str) -> dict | None:
+    """
+    The season's preseason as dixon_coles.fit keyword arguments, or None when
+    there is no preseason for `label` (archived copy first, then public/).
+    """
+    for path in (archive_module.SEASONS_DIR / label / "preseason.json",
+                 PUBLIC_DIR / "preseason.json"):
+        try:
+            pre = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        if pre.get("season") != label:
+            continue
+        center = preseason_module.prior_from_json(pre)
+        if center:
+            log.info("fits lean on the %s preseason (%s, %d teams)", label, path,
+                     len(center["alpha"]))
+            return {"prior_center": center,
+                    "prior_center_sigma": preseason_module.PRIOR_SIGMA,
+                    "prior_gamma_sigma": preseason_module.PRIOR_GAMMA_SIGMA}
+    return None
+
+
 def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
                       team_regions: dict[int, str], enrichment_coverage: dict,
                       brackets: list[dict] | None, args,
@@ -346,17 +370,18 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     # M5: Dixon-Coles fit
     # -----------------------------------------------------------------------
     log.info("=== M5: Dixon-Coles fit ===")
+    prior = load_season_prior(season or archive_module.season_label()) or {}
     # Held-out evaluation: fit on the oldest 85%, score the newest 15%.
     train_df, test_df = eval_module.split_holdout(games_df)
     train_massey = massey_module.fit(train_df, teams_df,
                                      maxpreps_rankings=maxpreps_rankings or None)
-    eval_fit = dixon_coles.fit(train_df, train_massey)
+    eval_fit = dixon_coles.fit(train_df, train_massey, **prior)
     eval_report = eval_module.evaluate(eval_fit, test_df, train_massey, teams_df)
     eval_module.save_eval_report(eval_report)
 
     # Published ratings use every game, including the newest (and any state
     # playoff games already played).
-    dc_result = dixon_coles.fit(games_df, massey_result)
+    dc_result = dixon_coles.fit(games_df, massey_result, **prior)
 
     # Bracket odds are a pre-tournament forecast: when playoff results are in
     # the data, simulate from a fit that excludes them so the odds don't see
@@ -366,7 +391,8 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     if playoff_mask.any():
         pre = games_df[~playoff_mask]
         sim_fit = dixon_coles.fit(pre, massey_module.fit(pre, teams_df,
-                                                        maxpreps_rankings=maxpreps_rankings or None))
+                                                        maxpreps_rankings=maxpreps_rankings or None),
+                                  **prior)
         log.info("ratings include %d playoff games; bracket odds use the pre-playoff fit",
                  int(playoff_mask.sum()))
     else:
@@ -378,6 +404,10 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     # Season label ("2025-26"); the site uses it to tell a new season's ratings
     # from last season's (e.g. to stop leading with the preseason view).
     ratings_json = {"season": season or archive_module.season_label(), **ratings_json}
+    if prior:
+        ratings_json["hyperparams"].update({
+            "preseason_prior_sigma": prior["prior_center_sigma"],
+            "preseason_prior_gamma_sigma": prior["prior_gamma_sigma"]})
     PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
     # A new season replacing the old one: keep the old one viewable first.
     if roll:

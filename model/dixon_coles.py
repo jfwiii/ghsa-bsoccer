@@ -94,7 +94,8 @@ def fit(games_df,
         rho_prior_sigma: float = 0.03,
         strength_prior_sigma: Optional[float] = STRENGTH_PRIOR_SIGMA,
         prior_center: Optional[dict] = None,
-        prior_center_sigma: Optional[float] = None) -> dict:
+        prior_center_sigma: Optional[float] = None,
+        prior_gamma_sigma: Optional[float] = None) -> dict:
     """
     Fit Dixon-Coles model via L-BFGS-B.
 
@@ -116,6 +117,11 @@ def fit(games_df,
             fixed, so its pull fades naturally as a team's games accumulate.
         prior_center_sigma: prior sd for those teams (default
             strength_prior_sigma).
+        prior_gamma_sigma: with a prior_center that carries "gamma", a
+            Gaussian prior of this sd on log(gamma) centred on it, and the rho
+            prior centred on its "rho". Early fits otherwise misjudge home
+            advantage badly (week 1 of 2025-26: 0.58 against ~0.99). None
+            leaves gamma free and rho centred on 0.
 
     Returns dict with:
         alpha: {team_id: attack_rate}
@@ -208,6 +214,13 @@ def fit(games_df,
             log_alpha_init[known] = center_a[known]
             log_beta_init[known] = center_b[known]
             x0 = np.concatenate([log_alpha_init, log_beta_init, [log_gamma_init, rho_init]])
+    gamma_center, gamma_prec, rho_center = 0.0, 0.0, 0.0
+    if prior_center and prior_gamma_sigma and "gamma" in prior_center:
+        gamma_center = float(np.log(prior_center["gamma"]))
+        gamma_prec = 1.0 / prior_gamma_sigma ** 2
+        rho_center = float(prior_center.get("rho", 0.0))
+        x0[2*n] = gamma_center
+        x0[2*n + 1] = min(max(rho_center, -0.3), 0.35)
     log_scale = np.log(np.maximum(scale, 1e-10))
 
     def neg_log_likelihood(x: np.ndarray) -> tuple[float, np.ndarray]:
@@ -260,8 +273,12 @@ def fit(games_df,
         grad[2*n + 1] = -float(np.dot(weights, g_rho))
 
         # Gaussian prior on rho
-        nll += 0.5 * (rho / rho_prior_sigma) ** 2
-        grad[2*n + 1] += rho / rho_prior_sigma ** 2
+        nll += 0.5 * ((rho - rho_center) / rho_prior_sigma) ** 2
+        grad[2*n + 1] += (rho - rho_center) / rho_prior_sigma ** 2
+        if gamma_prec:
+            dg = log_gamma - gamma_center
+            nll += 0.5 * gamma_prec * dg * dg
+            grad[2*n] += gamma_prec * dg
 
         # Gaussian prior on team strengths around the league level
         if prec.any():

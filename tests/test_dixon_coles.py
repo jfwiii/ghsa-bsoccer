@@ -198,3 +198,22 @@ def test_prior_center_pulls_early_fit_toward_preseason():
     # with no centre for these teams the fit is unchanged
     same = dixon_coles.fit(games, {"ratings": {}}, prior_center={"alpha": {}, "beta": {}})
     assert abs(gap(same) - gap(flat)) < 1e-9
+
+
+def test_gamma_prior_anchors_home_advantage_and_rho():
+    from model import dixon_coles
+    games = _synthetic_games(seed=5, n_teams=10, n_games=40)
+    ids = sorted(set(games.home_team_id) | set(games.away_team_id))
+    pre = {"alpha": {t: 1.3 for t in ids}, "beta": {t: 1.3 for t in ids},
+           "gamma": 1.6, "rho": 0.12}
+    free = dixon_coles.fit(games, {"ratings": {}}, prior_center=pre, prior_center_sigma=0.4)
+    tied = dixon_coles.fit(games, {"ratings": {}}, prior_center=pre, prior_center_sigma=0.4,
+                           prior_gamma_sigma=0.01)
+    assert abs(tied["gamma"] - 1.6) < 0.05
+    assert abs(tied["gamma"] - 1.6) < abs(free["gamma"] - 1.6)
+    assert abs(tied["rho"] - 0.12) < abs(free["rho"] - 0.12)
+    # without "gamma" in the centre the sigma is ignored
+    pre.pop("gamma")
+    same = dixon_coles.fit(games, {"ratings": {}}, prior_center=pre, prior_center_sigma=0.4,
+                           prior_gamma_sigma=0.01)
+    assert abs(same["gamma"] - free["gamma"]) < 1e-9

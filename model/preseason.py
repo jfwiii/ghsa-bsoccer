@@ -30,6 +30,10 @@ import pandas as pd
 
 DEFAULT_CARRYOVER = 0.65
 NEWCOMER_QUANTILE = 0.25        # new programs start at this percentile of their class
+# In-season fits lean on the preseason through dixon_coles.fit's prior_center.
+# Tuned by scripts/backtest_prior.py (2025-26 walk-forward, data/prior_backtest.json).
+PRIOR_SIGMA = 0.4               # sd of each team's log attack/defence around its preseason value
+PRIOR_GAMMA_SIGMA = 0.02        # sd of log home advantage around the preseason's
 
 
 @dataclass
@@ -49,6 +53,23 @@ def model_from_ratings(prev: dict) -> dict:
             "gamma": math.exp(hp.get("home_advantage_log", 0.0)),
             "rho": hp.get("rho", 0.0),
             "rating": {t: math.sqrt(alpha[t] / beta[t]) for t in alpha}}
+
+
+def prior_from_json(pre: dict) -> Optional[dict]:
+    """
+    The prior_center for dixon_coles.fit from a published preseason.json
+    (None when it has no team strengths).
+    """
+    teams = [t for t in pre.get("teams", []) if t.get("attack") and t.get("defense")]
+    if not teams:
+        return None
+    out = {"alpha": {int(t["team_id"]): float(t["attack"]) for t in teams},
+           "beta": {int(t["team_id"]): float(t["defense"]) for t in teams}}
+    if pre.get("home_advantage_log") is not None:
+        out["gamma"] = math.exp(float(pre["home_advantage_log"]))
+    if pre.get("rho") is not None:
+        out["rho"] = float(pre["rho"])
+    return out
 
 
 def regress(model: dict, team_class: dict[int, str], k: float,
