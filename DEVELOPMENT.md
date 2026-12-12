@@ -4,6 +4,7 @@
 
 | Item | Description |
 |------|-------------|
+| Region tiebreakers follow GHSA's restart rule | `pipeline/tiebreak.py` applies the constitution's steps (region record; h2h result; h2h goals allowed; h2h capped GD; region goals allowed; region capped GD) one at a time. As soon as a step splits a tied group, any smaller group still tied starts over at head-to-head among its own members ("revert back to head-to-head record"). The old code sorted on all steps at once with the whole group's numbers. 2025-26: 6 seeds change in 3 regions (e.g. 8-AAA: Jefferson, Oconee County and East Hall all 4-1; Jefferson now 1st over Oconee, whom it beat). Ties no step breaks (a coin toss at GHSA) fall back to PSR rank, then rating, and are logged. |
 | Region alignments fixed (8-AA catch-all, Class A regions) | The alignment scraper didn't recognise the Class A headings ("1-A Division I (7)" …), so all A DI/A DII schools and the page footer came back as 8-AA, and the loose WRatio ≥ 80 match then pinned some of them onto AA teams ("Savannah" → Savannah Arts Academy): 8-AA had 17 teams, 11 of them wrong. `pipeline/regions.py` re-labels entries in page order (`N-A DI` / `N-A DII`), drops headings and footers, and resolves names with the playoff ingest's whole-name resolver. 8-AA is back to its 6 teams; the 95 A DI/A DII teams get regions, seeds and region records for the first time. The scraped page is saved as `seasons/<season>/region_alignments.json`, and `--from-season` re-resolves from it. |
 | Brackets tab shows playoff results | Each bracket is now rebuilt from GHSA's own bracket export (`playoff_history.brackets_with_results`): true draw order, byes kept in their slots, scores and shootouts attached, ids resolved by whole-name matching. If an export doesn't fit a clean bracket shape, the scraped bracket is annotated with parsed results instead. Cards show the score (winner bold, loser muted, PKs in parentheses), a champion line, and region·place seeds (e.g. 7·1; places past 4th — teams that got in because private schools above them play in the Private bracket — show none) in place of the meaningless 1–32 numbers. This fixed scrape bugs: names with scores ("Mill Creek: 4") and quoted names ("Heritage,Con") had left 23 playoff teams without ids — including AA champion Savannah Arts and A DII champion GA Military — so the simulator treated them as byes; and A DII's first-round byes had been dropped, shifting every later round (the scraped "Final" was really a semifinal). Bracket odds remain a pre-tournament forecast. The live pipeline re-downloads the exports each run. |
 | 2025-26 ratings include state playoffs | `--from-season` now loads the season's playoff games too. Ratings and overall records include them; region records/seeds don't. Schedule rows for playoff games carry `playoff_round` (shown instead of the nominal date; host unknown, so H/A is blank). Bracket odds stay a pre-tournament forecast: they're simulated from a fit without playoff games. |
@@ -42,20 +43,6 @@
 **Design:** home/away ratings per team; neutral games use the average of the two. Raw goal difference goes into Pi's own `psi(e) = 3·log10(1+|e|)` weighting (no log-MOV on top). Mercy-rule games keep the NFHS duration offset by scaling the margin to 80 minutes. Between seasons, ratings regress toward the pool mean. For the Monte Carlo (`model.simulate` accepts `pi_ratings.to_model(...)`), Poisson rates satisfy `lam − mu =` Pi's predicted GD and `lam + mu =` league/class average total goals.
 **Backtest:** `python scripts/backtest_pi.py [--history <older seasons, oldest first>]` → `reports/pi_backtest.md`. Walk-forward on last season vs weekly-refit Dixon-Coles; grid-searches λ/γ (and regression when ≥2 prior seasons are given).
 **Status of evidence:** with 3 playoff-only prior seasons (631 games) as warm-up, Pi still trails Dixon-Coles by 0.174 ± 0.021 winner log loss on 2025-26 (playoffs included); warm-up improves Pi only slightly (0.615 → 0.608). Playoff games are all within one class, so the warm-up says little about cross-class strength. ghsa.net keeps no boys-soccer archive: out of season every boys-soccer URL, including team pages, redirects to the hub. MaxPreps returns 403 to automated requests (team schedule pages, robots.txt) and the Wayback Machine is unreachable through the sandbox proxy. Full prior regular seasons will accumulate in `seasons/` from 2026-27 on.
-
-### 1. Region tiebreaker rules (bug)
-**Detail:** Current seeding uses win%, then win-loss diff, then PSR rank, then DC rating. GHSA's actual tiebreaker order ([source](https://www.ghsa.net/constitution-section-2025-2026-soccer)) is:
-1. Region W-L record
-2. Head-to-head record between tied teams
-3. Goals allowed in head-to-head games (tied teams only)
-4. Goal differential in head-to-head games, capped at 3 goals per game
-5. Goals allowed in all region games
-6. Goal differential in all region games, capped at 3 goals per game
-7. If still tied, revert to step 2 (head-to-head) and continue
-
-Steps 2–7 require comparing subsets of tied teams iteratively, which is a non-trivial sort. The current fallback to PSR rank / DC rating is a reasonable approximation but does not match official GHSA seeding.  
-**Note:** PK wins count as a one-goal win for the winner; loser receives no additional goal.  
-**Files:** `scripts/run_full_pipeline.py` — `_region_sort()` and surrounding region seeding logic.
 
 ### 2. Bracket ingest hard-codes the 2025-2026 bracket paths
 **Detail:** `BRACKET_PATHS` in the bracket ingest module needs the season derived from `archive.season_label()` before next spring.
