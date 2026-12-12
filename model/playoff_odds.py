@@ -60,6 +60,75 @@ def remaining_region_fixtures(regions: dict[str, list[int]],
     return out
 
 
+PSR_MIN_CONTESTS = 14
+
+
+def season_fixtures(regions: dict[str, list[int]],
+                    played: list[tuple[int, int, int, int]],
+                    schedule=None, today=None,
+                    team_ids: Optional[Iterable[int]] = None,
+                    per_pair: Optional[dict[str, int]] = None) -> tuple[list[tuple[int, int]], dict]:
+    """
+    The games still to simulate, and how they were chosen.
+
+    With GHSA's schedule posted widely enough (pipeline.ghsa_schedule:
+    FULL_SCHEDULE_SHARE of teams with FULL_SCHEDULE_GAMES or more), every
+    scheduled game counts — non-region and non-GHSA opponents included — and
+    PSR's 14-game minimum applies. Until then only region games count, for
+    every team alike, so a team whose schedule happens to be posted carries no
+    extra games. Region meetings missing from the schedule are filled in as
+    assumed games (how often a region's pairs meet comes from the schedule
+    once every pair has a posted game, else region_odds.games_per_opponent);
+    with full schedules, only for regions with nothing posted.
+
+    Returns (fixtures, info) with info = {basis, coverage, scheduled,
+    assumed_region, min_contests, per_pair}.
+    """
+    from pipeline import ghsa_schedule  # local: keep model importable alone
+
+    region_of = {t: r for r, ts in regions.items() for t in ts}
+    same_region = lambda h, a: region_of.get(h) is not None and region_of.get(h) == region_of.get(a)
+    per_pair = dict(per_pair or {})
+    remaining, coverage = [], 0.0
+    if schedule is not None:
+        today = today or __import__("datetime").date.today()
+        remaining = schedule.remaining(played, today)
+        ids = list(team_ids) if team_ids is not None else list(region_of)
+        coverage = schedule.coverage(ids, played, today)
+        meets: dict[str, Counter] = defaultdict(Counter)
+        for g in schedule.games:
+            if same_region(g["home_id"], g["away_id"]):
+                meets[region_of[g["home_id"]]][frozenset((g["home_id"], g["away_id"]))] += 1
+        for reg, c in meets.items():
+            # only once every pair has a posted meeting (a half-entered
+            # schedule would otherwise read as "once each"); the usual count,
+            # not the most, since a pair may also meet outside region play
+            n = len(regions.get(reg, []))
+            if len(c) >= n * (n - 1) // 2:
+                counts = Counter(c.values())
+                per_pair.setdefault(reg, max(counts, key=lambda k: (counts[k], -k)))
+    full = schedule is not None and coverage >= ghsa_schedule.FULL_SCHEDULE_SHARE
+    scheduled = [(g["home_id"], g["away_id"]) for g in remaining
+                 if full or same_region(g["home_id"], g["away_id"])]
+    region_sched = [(h, a, 0, 0) for h, a in scheduled if same_region(h, a)]
+    region_played = [g for g in played if same_region(g[0], g[1])]
+    fill = regions
+    if full:
+        # With schedules posted, a pair with no posted meeting doesn't play
+        # (large regions don't play full round robins); only regions with no
+        # posted region games at all get assumed ones.
+        posted = {region_of[g["home_id"]] for g in schedule.games
+                  if same_region(g["home_id"], g["away_id"])}
+        fill = {r: ts for r, ts in regions.items() if r not in posted}
+    assumed = remaining_region_fixtures(fill, region_played + region_sched, per_pair)
+    info = {"basis": "full schedule" if full else "region games only",
+            "coverage": round(coverage, 3), "scheduled": len(scheduled),
+            "assumed_region": len(assumed),
+            "min_contests": PSR_MIN_CONTESTS if full else 0,
+            "per_pair": per_pair}
+    return scheduled + assumed, info
+
+
 def bracket_of(team_class: str, is_private: bool) -> str:
     return PRIVATE if is_private else team_class
 

@@ -1,7 +1,7 @@
 {
  "season": "2026-27",
  "previous_season": "2025-26",
- "built_at": "2026-12-12T23:15:40+00:00",
+ "built_at": "2026-12-12T23:25:29+00:00",
  "carryover": 0.6,
  "calibration": [
   {
@@ -324,9 +324,9 @@
  "rho": 0.1592,
  "notes": [
   "Preseason rating = last season's final rating, regressed 40% toward the average of the team's 2026-27 class.",
-  "Region odds assume every pair of region teams meets twice in regions of six or fewer and once otherwise, until schedules are posted.",
+  "Region odds: how often region opponents meet comes from GHSA's posted schedule where it shows; otherwise twice in regions of six or fewer and once in larger ones.",
   "Regions are GHSA's 2026-28 alignment (football regions). Class A soccer is an area sport; its areas may be grouped differently.",
-  "Playoff odds follow GHSA's 2026-27 format: region champions get home seeds (1-16), everyone else is seeded by PSR into 32-team brackets. Until schedules are posted, PSR is projected from region games only, for every team (known non-region fixtures are left out so no team gets games the others don't). Within a region every opponent plays the same pool, so opponents' and opponents' opponents' win % sit near .500 and projected PSR is essentially region win %: good teams in weaker regions rise, teams in strong regions sink.",
+  "Playoff odds follow GHSA's 2026-27 format: region champions get home seeds (1-16), everyone else is seeded by PSR into 32-team brackets. Until most teams' schedules are posted, PSR is projected from region games only, for every team (known non-region fixtures are left out so no team gets games the others don't). Within a region every opponent plays the same pool, so opponents' and opponents' opponents' win % sit near .500 and projected PSR is essentially region win %: good teams in weaker regions rise, teams in strong regions sink.",
   "Teams are 2025-26 boys-soccer teams; new programs appear once GHSA's 2026-27 boys-soccer page is live."
  ],
  "regions": {
@@ -671,6 +671,11 @@
   "n_sims": 5000,
   "field_size": 32,
   "home_seeds": 16,
+  "schedule_basis": "region games only",
+  "schedule_coverage": 0.0,
+  "scheduled_games": 0,
+  "assumed_region_games": 1412,
+  "min_contests": 0,
   "brackets": {
    "AAAAAA": {
     "n_teams": 64,
@@ -706,6 +711,7 @@
    }
   }
  },
+ "schedule": null,
  "teams": [
   {
    "team_id": 568,

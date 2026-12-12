@@ -37,6 +37,7 @@ from pipeline.brackets import ingest_all_brackets, save_brackets, load_brackets
 from pipeline import archive as archive_module
 from pipeline import playoff_history
 from pipeline import regions as regions_module
+from pipeline import ghsa_schedule
 from pipeline import tiebreak
 from model import massey as massey_module
 from model import dixon_coles
@@ -331,7 +332,8 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
                       team_regions: dict[int, str], enrichment_coverage: dict,
                       brackets: list[dict] | None, args,
                       maxpreps_rankings: dict[int, int] | None = None,
-                      season: str | None = None, roll: bool = True) -> None:
+                      season: str | None = None, roll: bool = True,
+                      schedule: "ghsa_schedule.Schedule | None" = None) -> None:
     """M4–M6: fit models, evaluate, write public/ratings.json and bracket odds."""
     # -----------------------------------------------------------------------
     # M4: Massey warm start
@@ -390,7 +392,8 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     if not args.skip_sim and playoff_odds_module.uses_psr_format(ratings_json["season"]):
         try:
             projected = publish_playoff_odds(ratings_json, games_df[~playoff_mask], sim_fit,
-                                             n_sims=getattr(args, "n_playoff_sims", 2000))
+                                             n_sims=getattr(args, "n_playoff_sims", 2000),
+                                             schedule=schedule)
             if not brackets and projected:
                 brackets = projected
                 (PUBLIC_DIR / "brackets.json").write_text(json.dumps(brackets, indent=2, default=str))
@@ -417,7 +420,8 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
 
 
 def publish_playoff_odds(ratings_json: dict, games_df: pd.DataFrame, model: dict,
-                         n_sims: int = 2000) -> list[dict] | None:
+                         n_sims: int = 2000,
+                         schedule: "ghsa_schedule.Schedule | None" = None) -> list[dict] | None:
     """
     Write public/playoff_odds.json — P(region title), P(make the field), P(home
     game), P(each round) from simulating the rest of the season under GHSA's
@@ -435,13 +439,17 @@ def publish_playoff_odds(ratings_json: dict, games_df: pd.DataFrame, model: dict
             regions.setdefault(v["region"], []).append(t)
     played = [(int(g.home_team_id), int(g.away_team_id), int(g.home_goals), int(g.away_goals))
               for g in games_df.itertuples() if pd.notna(g.home_goals) and pd.notna(g.away_goals)]
-    region_of = {t: v["region"] for t, v in teams.items()}
-    played_region = [g for g in played if region_of.get(g[0]) and region_of.get(g[0]) == region_of.get(g[1])]
-    fixtures = playoff_odds_module.remaining_region_fixtures(regions, played_region)
-    log.info("=== M6p: season playoff odds (%d games played, %d region games to play, %d sims) ===",
-             len(played), len(fixtures), n_sims)
+    # Games still to play: GHSA's posted schedule (all of it once most teams'
+    # schedules are in, else region games only) plus assumed region games.
+    fixtures, basis = playoff_odds_module.season_fixtures(
+        regions, played, schedule=schedule, today=datetime.date.today(), team_ids=list(teams))
+    log.info("=== M6p: season playoff odds (%d games played; %d to play: %d scheduled, %d assumed "
+             "region games; %s, schedule coverage %.0f%%; %d sims) ===",
+             len(played), len(fixtures), basis["scheduled"], basis["assumed_region"],
+             basis["basis"], 100 * basis["coverage"], n_sims)
     out = playoff_odds_module.simulate_season(model, teams, regions, played, fixtures,
-                                              n_sims=n_sims, seed=11)
+                                              n_sims=n_sims, seed=11,
+                                              min_contests=basis["min_contests"])
     now = psr_module.psr_table(sorted(teams), played)
     rows = []
     for t, o in out["teams"].items():
@@ -454,7 +462,12 @@ def publish_playoff_odds(ratings_json: dict, games_df: pd.DataFrame, model: dict
                "built_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                "n_simulations": n_sims, "field_size": psr_module.FIELD_SIZE,
                "home_seeds": psr_module.HOME_SEEDS, "games_played": len(played),
-               "region_games_to_play": len(fixtures),
+               "games_to_play": len(fixtures),
+               "region_games_to_play": sum(1 for h, a in fixtures
+                                           if teams.get(h, {}).get("region")
+                                           and teams[h]["region"] == teams.get(a, {}).get("region")),
+               "schedule_basis": basis["basis"], "schedule_coverage": basis["coverage"],
+               "min_contests": basis["min_contests"],
                "brackets": out["brackets"], "teams": rows}
     (PUBLIC_DIR / "playoff_odds.json").write_text(json.dumps(payload, indent=1, allow_nan=False))
     log.info("saved playoff_odds.json (%d teams)", len(rows))
@@ -465,6 +478,37 @@ def publish_playoff_odds(ratings_json: dict, games_df: pd.DataFrame, model: dict
     names = {t: m.get("name") for t, m in meta.items()}
     order = list(playoff_history.class_slugs(label))
     return [psr_module.projected_bracket(k, field[k], names) for k in order if field.get(k)]
+
+
+def refresh_preseason(label: str) -> None:
+    """
+    Before the season's first games: rebuild public/preseason.json when GHSA's
+    posted schedule has changed since the last build (the preseason then
+    projects from full schedules once most teams' are in). Does nothing once
+    the season's own ratings are published, or before any schedule is posted.
+    """
+    pre_path, ratings_path = PUBLIC_DIR / "preseason.json", PUBLIC_DIR / "ratings.json"
+    try:
+        pre = json.loads(pre_path.read_text()) if pre_path.exists() else None
+        current = json.loads(ratings_path.read_text()).get("season") if ratings_path.exists() else None
+    except (OSError, ValueError) as e:
+        log.warning("preseason refresh: can't read the published files (%s)", e)
+        return
+    if not pre or pre.get("season") != label or current == label:
+        return
+    season_dir = archive_module.SEASONS_DIR / label
+    if ghsa_schedule.fetch_schedule_csv(label, season_dir) is None:
+        log.info("preseason refresh: GHSA hasn't posted the %s schedule yet", label)
+        return
+    import scripts.build_preseason as build_preseason
+    if (pre.get("schedule") or {}).get("sha1") == build_preseason.schedule_hash(season_dir):
+        log.info("preseason refresh: GHSA's %s schedule is unchanged", label)
+        return
+    log.info("=== Preseason refresh: GHSA's %s schedule changed ===", label)
+    try:
+        build_preseason.main([])
+    except Exception as e:  # noqa: BLE001 — never fail the daily run over this
+        log.error("preseason refresh failed: %s", e)
 
 
 def soccer_index_status(label: str, page_text: str | None = None) -> tuple[bool, str]:
@@ -588,6 +632,7 @@ def main():
             log.warning("GHSA's boys-soccer rankings page isn't showing %s boys soccer yet "
                         "(it shows: %s). Nothing scraped; the site is left as it is.",
                         archive_module.season_label(), seen)
+            refresh_preseason(archive_module.season_label())
             return
 
     # -----------------------------------------------------------------------
@@ -678,6 +723,13 @@ def main():
 
     # Validation checks
     log.info("games.parquet: %d rows", len(games_df))
+    if games_df.empty and not mini:
+        # The season's page is up but nothing has been played: keep last
+        # season (and the preseason) on the site; refresh the preseason from
+        # GHSA's schedule.
+        log.warning("no %s games played yet; the site is left as it is", archive_module.season_label())
+        refresh_preseason(archive_module.season_label())
+        return
     assert len(games_df) > 0, "No games produced — check scraper"
     assert games_df["duration_used_min"].notna().all(), "duration_used_min has nulls"
 
@@ -707,13 +759,29 @@ def main():
 
     save_parquets(teams_df, games_df)
 
+    # GHSA's posted schedule: upcoming games for the playoff projection, and
+    # each school's soccer region/area (Class A areas differ from the
+    # football regions on the alignment page).
+    schedule = None
+    try:
+        schedule = ghsa_schedule.load(archive_module.season_label(),
+                                      archive_module.SEASONS_DIR / archive_module.season_label(),
+                                      playoff_history.NameResolver(teams_df), offline=mini)
+    except Exception as e:  # noqa: BLE001
+        log.warning("GHSA schedule unavailable: %s", e)
+    if schedule is not None:
+        moved = {t: r for t, r in schedule.school_region.items() if team_regions.get(t) != r}
+        team_regions = {**team_regions, **schedule.school_region}
+        log.info("GHSA schedule: %d games; regions/areas from it for %d teams (%d changed)",
+                 len(schedule.games), len(schedule.school_region), len(moved))
+
     brackets = None
     if not args.skip_sim:
         log.info("=== M6a: Bracket ingest ===")
         brackets = ingest_season_brackets(teams_df)
 
     model_and_publish(teams_df, games_df, team_regions, enrichment_coverage,
-                      brackets, args, maxpreps_rankings=maxpreps_rankings)
+                      brackets, args, maxpreps_rankings=maxpreps_rankings, schedule=schedule)
 
     archive_module.write_season_index(PUBLIC_DIR)
     if mini:

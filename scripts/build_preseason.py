@@ -14,7 +14,16 @@ Inputs
   GHSA rankings index                  every school's new classification
                                        (school-wide, whatever sport is showing;
                                        saved to seasons/<season>/school_classes.json)
-  seasons/<season>/schedules_manual.csv  fixtures known so far (optional)
+  GHSA season schedule (CSV)           every school's posted games, and its
+                                       soccer region/area (saved to
+                                       seasons/<season>/ghsa_schedule.csv)
+  seasons/<season>/schedules_manual.csv  fixtures known from elsewhere (optional)
+
+Schedules: once GHSA's schedule is posted widely (see
+pipeline/ghsa_schedule.FULL_SCHEDULE_SHARE), the playoff projection uses every
+team's full schedule and PSR's 14-game minimum; before that it uses region
+games only, for every team. The live pipeline re-runs this build each day
+until the season's first games, whenever GHSA's schedule changes.
 
 Output: public/preseason.json (and a copy in seasons/<season>/).
 
@@ -38,7 +47,7 @@ import pandas as pd  # noqa: E402
 
 from model import playoff_odds, preseason as ps, region_odds  # noqa: E402
 from model.simulate import _win_prob  # noqa: E402
-from pipeline import archive, playoff_history as ph, regions  # noqa: E402
+from pipeline import archive, ghsa_schedule, playoff_history as ph, regions  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s",
                     datefmt="%H:%M:%S")
@@ -103,7 +112,7 @@ def load_fixtures(season_dir: Path, resolver: ph.NameResolver) -> list[dict]:
     return out
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> Path:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--season", default=None, help="e.g. 2026-27 (default: the coming season)")
     ap.add_argument("--carryover", type=float, default=None,
@@ -112,7 +121,7 @@ def main() -> None:
     ap.add_argument("--n-playoff-sims", type=int, default=5000)
     ap.add_argument("--offline", action="store_true", help="use saved GHSA pages")
     ap.add_argument("--out", type=Path, default=Path("public/preseason.json"))
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     label = args.season or archive.season_label()
     prev = prev_label(label)
@@ -184,8 +193,30 @@ def main() -> None:
 
     pre = ps.regress(model, new_class, k, teams)
 
+    # --- GHSA's posted schedule: soccer regions/areas and fixtures -----------
+    schedule = ghsa_schedule.load(label, season_dir, resolver, offline=args.offline)
+    if schedule is not None:
+        moved = 0
+        for t in teams:
+            reg = schedule.school_region.get(t)
+            if reg and reg != team_region.get(t):
+                team_region[t] = reg
+                moved += 1
+        log.info("GHSA schedule: %d games; %d teams' regions/areas taken from it", len(schedule.games), moved)
+
     # --- fixtures known so far ------------------------------------------------
     fixtures = load_fixtures(season_dir, resolver)
+    if schedule is not None:
+        # GHSA's schedule replaces a team's manual rows once that team's
+        # schedule is posted there (dates rarely match exactly, so matching
+        # game by game would double-count).
+        posted = set(schedule.school_class)
+        fixtures = [f for f in fixtures if f["home_id"] not in posted and f["away_id"] not in posted]
+        fixtures += [{"date": str(g["date"]), "home": g["home"], "away": g["away"],
+                      "home_id": g["home_id"] if g["home_id"] > 0 else None,
+                      "away_id": g["away_id"] if g["away_id"] > 0 else None,
+                      "neutral": False, "kind": "regular" if min(g["home_id"], g["away_id"]) > 0 else "non-ghsa",
+                      "source": "GHSA schedule"} for g in schedule.games if g["date"]]
     by_team: dict[int, list] = {}
     cache: dict = {}
     for f in fixtures:
@@ -219,21 +250,26 @@ def main() -> None:
                 counts[key] = counts.get(key, 0) + 1
         if counts:
             per_pair[reg] = max(counts.values())
+    season_teams = {t: {"bracket": new_class[t], "region": team_region.get(t)} for t in teams}
+    season_fx, basis = playoff_odds.season_fixtures(
+        groups, [], schedule=schedule, today=datetime.date.today(),
+        team_ids=list(season_teams), per_pair=per_pair)
+    per_pair = basis["per_pair"]
     log.info("simulating %d regions (%d sims each); meetings per pair from schedules: %s",
              len(groups), args.n_sims, per_pair or "none")
     odds = region_odds.simulate_all(groups, pre, n_sims=args.n_sims, per_pair=per_pair)
 
     # --- playoff odds (2026-27 format) ---------------------------------------
-    season_teams = {t: {"bracket": new_class[t], "region": team_region.get(t)} for t in teams}
-    # Region games only, for every team: a team whose non-region schedule we
-    # happen to know (Heritage, from its calendar) would otherwise carry extra,
-    # mostly winnable games into PSR that no other team has. Known fixtures
-    # still show in the team panel with win chances.
-    season_fixtures = playoff_odds.remaining_region_fixtures(groups, [], per_pair)
-    log.info("simulating the season and playoffs: %d games to play, %d sims",
-             len(season_fixtures), args.n_playoff_sims)
-    po = playoff_odds.simulate_season(pre, season_teams, groups, [], season_fixtures,
-                                      n_sims=args.n_playoff_sims, seed=7)
+    # playoff_odds.season_fixtures chose the games: every posted game once
+    # GHSA's schedule covers most teams, else region games only for everyone
+    # (so a team whose schedule we happen to know, like Heritage's from its
+    # calendar, carries no extra games). Known fixtures show in the team panel
+    # with win chances either way.
+    log.info("simulating the season and playoffs (%s, coverage %.0f%%): %d games to play, %d sims",
+             basis["basis"], 100 * basis["coverage"], len(season_fx), args.n_playoff_sims)
+    po = playoff_odds.simulate_season(pre, season_teams, groups, [], season_fx,
+                                      n_sims=args.n_playoff_sims, seed=7,
+                                      min_contests=basis["min_contests"])
 
     # --- assemble -------------------------------------------------------------
     rating = pre["rating"]
@@ -282,14 +318,23 @@ def main() -> None:
         "rho": pre.get("rho"),
         "notes": [
             f"Preseason rating = last season's final rating, regressed {round((1 - k) * 100)}% toward the average of the team's {label} class.",
-            "Region odds assume every pair of region teams meets twice in regions of six or fewer and once otherwise, until schedules are posted.",
-            "Regions are GHSA's 2026-28 alignment (football regions). Class A soccer is an area sport; its areas may be grouped differently.",
-            "Playoff odds follow GHSA's 2026-27 format: region champions get home seeds (1-16), everyone else is seeded by PSR into 32-team brackets. Until schedules are posted, PSR is projected from region games only, for every team (known non-region fixtures are left out so no team gets games the others don't). Within a region every opponent plays the same pool, so opponents' and opponents' opponents' win % sit near .500 and projected PSR is essentially region win %: good teams in weaker regions rise, teams in strong regions sink.",
+            "Region odds: how often region opponents meet comes from GHSA's posted schedule where it shows; otherwise twice in regions of six or fewer and once in larger ones.",
+            ("Regions and Class A areas are from GHSA's posted soccer schedule." if schedule is not None else
+             "Regions are GHSA's 2026-28 alignment (football regions). Class A soccer is an area sport; its areas may be grouped differently."),
+            ("Playoff odds follow GHSA's 2026-27 format: region champions get home seeds (1-16), everyone else is seeded by PSR into 32-team brackets. " +
+             ("PSR is projected from every team's full posted schedule (non-region and non-GHSA games included), with the 14-game minimum."
+              if basis["basis"] == "full schedule" else
+              "Until most teams' schedules are posted, PSR is projected from region games only, for every team (known non-region fixtures are left out so no team gets games the others don't). Within a region every opponent plays the same pool, so opponents' and opponents' opponents' win % sit near .500 and projected PSR is essentially region win %: good teams in weaker regions rise, teams in strong regions sink.")),
             f"Teams are {prev} boys-soccer teams; new programs appear once GHSA's {label} boys-soccer page is live.",
         ],
         "regions": region_info,
         "playoffs": {"n_sims": args.n_playoff_sims, "field_size": 32, "home_seeds": 16,
+                     "schedule_basis": basis["basis"], "schedule_coverage": basis["coverage"],
+                     "scheduled_games": basis["scheduled"], "assumed_region_games": basis["assumed_region"],
+                     "min_contests": basis["min_contests"],
                      "brackets": po["brackets"]},
+        "schedule": ({"source": "GHSA", "games": len(schedule.games),
+                      "sha1": schedule_hash(season_dir)} if schedule is not None else None),
         "teams": out_teams,
     }
     text = json.dumps(payload, indent=1, allow_nan=False)
@@ -297,6 +342,14 @@ def main() -> None:
     args.out.write_text(text)
     (season_dir / "preseason.json").write_text(text)
     log.info("wrote %s (%d teams, %d regions)", args.out, len(out_teams), len(region_info))
+    return args.out
+
+
+def schedule_hash(season_dir: Path) -> str | None:
+    """Fingerprint of the saved GHSA schedule, to skip rebuilding when it hasn't changed."""
+    import hashlib
+    path = season_dir / ghsa_schedule.FILE_NAME
+    return hashlib.sha1(path.read_bytes()).hexdigest() if path.exists() else None
 
 
 if __name__ == "__main__":
