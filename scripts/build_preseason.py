@@ -70,6 +70,54 @@ def class_move(old: str, new: str) -> int | None:
     return (b > a) - (b < a)
 
 
+def soccer_schools(season_dir: Path) -> set[str]:
+    """School names in a saved GHSA boys-soccer schedule CSV (empty if none)."""
+    path = season_dir / ghsa_schedule.FILE_NAME
+    if not path.exists():
+        return set()
+    with open(path, newline="") as f:
+        return {r["School"].strip() for r in csv.DictReader(f, skipinitialspace=True) if r.get("School")}
+
+
+def find_new_programs(label: str, align: dict, areas: dict, resolver: "ph.NameResolver",
+                      schools: dict[int, dict], known: set[int]) -> list[dict]:
+    """
+    Schools in the season's regions/areas with no rating last season, where
+    something says they play boys soccer: a Class A soccer area (soccer's own
+    list), or a GHSA boys-soccer schedule this season or either of the last
+    two. (The region alignment covers every sport, so a school in it may have
+    no soccer team.) The id is GHSA's school id from the rankings index when
+    the name is there, else a provisional id that the live pipeline maps back
+    to GHSA's id by name (`provisional_id`).
+    """
+    evidence = set(areas)
+    lab = label
+    for _ in range(3):
+        evidence |= soccer_schools(archive.SEASONS_DIR / lab)
+        lab = prev_label(lab)
+    by_name = {r["name"]: (t, r) for t, r in schools.items()}
+    out = []
+    for school, (reg, cls) in sorted(align.items()):
+        if school not in evidence or resolver.resolve(school)[0] is not None:
+            continue
+        tid, row = by_name.get(school, (None, None))
+        if tid is not None and tid in known:
+            continue
+        out.append({"team_id": tid if tid is not None else provisional_id(school), "name": school,
+                    "class": (row or {}).get("class") or cls, "region": reg,
+                    "provisional_id": tid is None})
+    return out
+
+
+PROVISIONAL_BASE = 9_000_000
+
+
+def provisional_id(name: str) -> int:
+    """A stable stand-in id (above GHSA's range) for a school GHSA hasn't listed yet."""
+    import hashlib
+    return PROVISIONAL_BASE + int(hashlib.md5(name.encode()).hexdigest()[:8], 16) % 1_000_000
+
+
 def load_alignment(label: str, season_dir: Path, offline: bool) -> dict:
     path = season_dir / "region_alignments.json"
     if not offline:
@@ -163,6 +211,9 @@ def main(argv: list[str] | None = None) -> Path:
     log.info("Class A: %s", f"{len(areas)} schools in {len(set(v[0] for v in areas.values()))} soccer areas"
              if areas else "no soccer areas posted; using the football regions")
     schools = load_school_classes(label, season_dir, args.offline)
+    for t, r in prev_teams.items():        # placeholder rows (name = the id): GHSA's name
+        if (not r.get("name") or str(r["name"]).isdigit()) and t in schools:
+            r["name"] = schools[t]["name"]
     names = pd.DataFrame([{"team_id": t, "name": r["name"], "class": r["class"]}
                           for t, r in prev_teams.items()])
     resolver = ph.NameResolver(names)                      # whole names only
@@ -195,6 +246,23 @@ def main(argv: list[str] | None = None) -> Path:
              len(teams), len(prev_teams), prev, label, label, ", ".join(sorted(dropped)) or "none")
     log.info("%d teams placed in regions; class/region disagreements left unplaced: %s",
              len(team_region), "; ".join(mismatch) or "none")
+
+    # New programs: start low in their class (preseason.regress's newcomer rule).
+    new_programs = find_new_programs(label, align, areas, resolver, schools, set(prev_teams))
+    for n in new_programs:
+        t = n["team_id"]
+        prev_teams[t] = {"name": n["name"], "class": None, "new_program": True}
+        new_class[t] = n["class"]
+        teams.append(t)
+        if n["class"] == "Private" or n["region"].split("-", 1)[1] == n["class"]:
+            team_region[t] = n["region"]
+    log.info("%d new programs: %s", len(new_programs),
+             ", ".join(f"{n['name']} ({n['region']}{', provisional id' if n['provisional_id'] else ''})"
+                       for n in new_programs) or "none")
+    if new_programs:
+        names = pd.concat([names, pd.DataFrame([{"team_id": n["team_id"], "name": n["name"], "class": n["class"]}
+                                                for n in new_programs])], ignore_index=True)
+        resolver = ph.NameResolver(names)
 
     pre = ps.regress(model, new_class, k, teams)
 
@@ -301,6 +369,7 @@ def main(argv: list[str] | None = None) -> Path:
             "defense": round(pre["beta"][t], 4),
             "rank_overall": rank_all[t], "rank_class": rank_cls.get(t), "rank_region": rank_reg.get(t),
             "carried": bool(pre["carried"][t]),
+            "new_program": bool(r.get("new_program")),
             "class_move": class_move(r["class"], new_class[t]),
             "prev": {"class": r["class"], "region": r.get("region_or_area"), "record": r.get("record"),
                      "region_record": r.get("region_record"), "region_seed": r.get("region_seed"),
@@ -331,7 +400,8 @@ def main(argv: list[str] | None = None) -> Path:
              ("PSR is projected from every team's full posted schedule (non-region and non-GHSA games included), with the 14-game minimum."
               if basis["basis"] == "full schedule" else
               "Until most teams' schedules are posted, PSR is projected from region games only, for every team (known non-region fixtures are left out so no team gets games the others don't). Within a region every opponent plays the same pool, so opponents' and opponents' opponents' win % sit near .500 and projected PSR is essentially region win %: good teams in weaker regions rise, teams in strong regions sink.")),
-            f"Teams are {prev} boys-soccer teams; new programs appear once GHSA's {label} boys-soccer page is live.",
+            f"Teams are {prev} boys-soccer teams, plus {len(new_programs)} schools new to our ratings that GHSA places in a {label} region or soccer area and that have played GHSA soccer recently or are in a Class A soccer area; they start in the lower part of their class."
+            if new_programs else f"Teams are {prev} boys-soccer teams; new programs appear once GHSA's {label} boys-soccer page is live.",
         ],
         "regions": region_info,
         "playoffs": {"n_sims": args.n_playoff_sims, "field_size": 32, "home_seeds": 16,

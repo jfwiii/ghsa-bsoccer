@@ -329,10 +329,30 @@ def build_ratings_json(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     }
 
 
-def load_season_prior(label: str) -> dict | None:
+PROVISIONAL_BASE = 9_000_000     # scripts/build_preseason.provisional_id
+
+
+def remap_provisional(pre_teams: list[dict], teams_df: pd.DataFrame) -> list[dict]:
+    """Give preseason rows with provisional ids the live team id of the same name."""
+    by_name = {str(n).strip().lower(): int(t) for t, n in zip(teams_df["team_id"], teams_df["name"])}
+    out = []
+    for t in pre_teams:
+        tid = int(t["team_id"])
+        if tid >= PROVISIONAL_BASE:
+            live = by_name.get(str(t.get("name", "")).strip().lower())
+            if live is None:
+                continue
+            t = {**t, "team_id": live}
+        out.append(t)
+    return out
+
+
+def load_season_prior(label: str, teams_df: pd.DataFrame | None = None) -> dict | None:
     """
     The season's preseason as dixon_coles.fit keyword arguments, or None when
     there is no preseason for `label` (archived copy first, then public/).
+    New programs the preseason rated under a provisional id (GHSA hadn't
+    listed them yet) are matched to `teams_df` by name.
     """
     for path in (archive_module.SEASONS_DIR / label / "preseason.json",
                  PUBLIC_DIR / "preseason.json"):
@@ -342,6 +362,8 @@ def load_season_prior(label: str) -> dict | None:
             continue
         if pre.get("season") != label:
             continue
+        if teams_df is not None and len(teams_df):
+            pre = {**pre, "teams": remap_provisional(pre.get("teams", []), teams_df)}
         center = preseason_module.prior_from_json(pre)
         if center:
             log.info("fits lean on the %s preseason (%s, %d teams)", label, path,
@@ -404,7 +426,7 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
     # M5: Dixon-Coles fit
     # -----------------------------------------------------------------------
     log.info("=== M5: Dixon-Coles fit ===")
-    prior = load_season_prior(season or archive_module.season_label()) or {}
+    prior = load_season_prior(season or archive_module.season_label(), teams_df) or {}
     # Held-out evaluation: fit on the oldest 85%, score the newest 15%.
     train_df, test_df = eval_module.split_holdout(games_df)
     train_massey = massey_module.fit(train_df, teams_df,

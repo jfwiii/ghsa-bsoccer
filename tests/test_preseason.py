@@ -87,3 +87,34 @@ def test_pipeline_uses_prior_only_for_its_season(tmp_path, monkeypatch):
     assert got["prior_center_sigma"] == ps.PRIOR_SIGMA
     assert got["prior_gamma_sigma"] == ps.PRIOR_GAMMA_SIGMA
     assert rfp.load_season_prior("2027-28") is None
+
+
+def test_provisional_ids_map_to_live_ids_by_name():
+    import scripts.run_full_pipeline as rfp
+    import scripts.build_preseason as bp
+    pid = bp.provisional_id("Baconton")
+    assert pid >= rfp.PROVISIONAL_BASE and pid == bp.provisional_id("Baconton")
+    pre = [{"team_id": 5, "name": "Alpha", "attack": 1.0, "defense": 1.0},
+           {"team_id": pid, "name": "Baconton", "attack": 0.5, "defense": 2.0},
+           {"team_id": bp.provisional_id("Nowhere"), "name": "Nowhere", "attack": 0.5, "defense": 2.0}]
+    live = pd.DataFrame({"team_id": [5, 777], "name": ["Alpha", "Baconton"]})
+    assert [t["team_id"] for t in rfp.remap_provisional(pre, live)] == [5, 777]
+
+
+def test_new_programs_need_soccer_evidence(monkeypatch, tmp_path):
+    import scripts.build_preseason as bp
+    from pipeline import playoff_history as ph
+    monkeypatch.setattr(bp.archive, "SEASONS_DIR", tmp_path)
+    (tmp_path / "2025-26").mkdir()
+    (tmp_path / "2025-26" / "ghsa_schedule.csv").write_text(
+        "Class, Region, Area, School, Home, Visitor, Date/Time, Location, Home Score, Vistor Score, Final\n"
+        "AAA,4,,Cross Creek,Cross Creek,Other,02/01/2026 7:00pm,,1,0,Y\n")
+    align = {"Old School": ("1-AAA", "AAA"), "Cross Creek": ("4-AAA", "AAA"),
+             "No Soccer High": ("4-AAA", "AAA"), "Area School": ("2-A", "A")}
+    areas = {"Area School": ("2-A", "A")}
+    resolver = ph.NameResolver(pd.DataFrame({"team_id": [1], "name": ["Old School"], "class": ["AAA"]}))
+    schools = {359: {"name": "Cross Creek", "class": "AAA"}}
+    got = {n["name"]: n for n in bp.find_new_programs("2026-27", align, areas, resolver, schools, {1})}
+    assert set(got) == {"Cross Creek", "Area School"}
+    assert got["Cross Creek"]["team_id"] == 359 and not got["Cross Creek"]["provisional_id"]
+    assert got["Area School"]["provisional_id"]

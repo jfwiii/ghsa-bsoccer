@@ -1175,7 +1175,7 @@ async function loadPreseason() {
     ...(preseasonData.playoffs ? [`Playoff odds simulate the whole season ${Number(preseasonData.playoffs.n_sims).toLocaleString()} times under GHSA's new format: each region champion qualifies and hosts a first-round game, the rest of each 32-team bracket is filled by PSR. ${preseasonData.playoffs.schedule_basis === 'full schedule'
       ? `PSR is projected from every team's full posted GHSA schedule (non-region and out-of-state games included), and teams need 14 games to qualify.`
       : `Until most teams' schedules are posted on GHSA, PSR is projected from region games only, for every team (even where a schedule is known, so no team gets games the others don't). That makes it mostly region win %: good teams in weaker regions rise and teams in strong regions sink. Treat these as rough until real schedules come in — this page rebuilds itself once they do.`} A private school that wins a region takes its automatic bid to the Private bracket, and that region then has no champion in its class bracket (as in GHSA's 2026 football brackets).`] : []),
-    `Regions are GHSA's 2026–28 alignment; Class A plays in GHSA's 2026–28 soccer areas. Private-class schools play region games but enter the Private bracket. New programs appear once GHSA's ${label} boys-soccer page goes live.`,
+    `Regions are GHSA's 2026–28 alignment; Class A plays in GHSA's 2026–28 soccer areas. Private-class schools play region games but enter the Private bracket. ${preseasonData.teams.some(t => t.new_program) ? `Schools new to our ratings (no ${esc(preseasonData.previous_season)} rating) that GHSA places in a ${label} region or Class A soccer area, and that have recently played GHSA soccer or are in a soccer area, start in the lower part of their class; other new programs appear once GHSA's ${label} boys-soccer page goes live.` : `New programs appear once GHSA's ${label} boys-soccer page goes live.`}`,
   ].map(x => `<div>${x}</div>`).join('');
   const classes = ['', ...seasonClasses(preseasonData.teams)];
   const nav = document.getElementById('ps-class-nav');
@@ -1307,7 +1307,7 @@ function renderPreseason() {
         <td><span class="badge ${t.class === 'Private' ? 'badge-private' : 'badge-class'}">${esc(classLabel(t.class))}</span>${moveBadge(t.class_move, p.class)}</td>
         <td style="color:var(--muted)">${esc(t.region || '—')}</td>
         <td style="font-variant-numeric:tabular-nums">${t.rating.toFixed(3)}<span class="rating-bar"><span class="rating-bar-fill" style="display:block;width:${(100 * t.rating / maxR).toFixed(0)}%"></span></span></td>
-        <td class="ps-prev">#${p.rank_overall ?? '—'} · ${esc(p.record || '—')} · ${esc(classLabel(p.class || ''))}</td>
+        <td class="ps-prev">${t.new_program ? '<span title="No rating last season: starts in the lower part of its class">New to the ratings</span>' : `#${p.rank_overall ?? '—'} · ${esc(p.record || '—')} · ${esc(classLabel(p.class || ''))}`}</td>
         <td><span class="ps-pct">${o ? pct(o.p_champion) : '—'}</span>${o ? `<span class="ps-bar"><span style="width:${(100 * o.p_champion).toFixed(0)}%"></span></span>` : ''}</td>
         ${hasPo ? `<td class="ps-pct">${po ? pct(po.p_playoffs) : '—'}</td><td class="ps-pct">${po ? pct(po.round_probabilities.Champ) : '—'}</td>` : ''}
       </tr>`;
@@ -1375,8 +1375,9 @@ function openPreseasonPanel(teamId) {
     <h3>${esc(t.name)}</h3>
     <div class="meta">${esc(preseasonData.season)} · ${esc(classLabel(t.class))}${t.region ? ' · ' + esc(t.region) : ''}${t.class_move ? ` · moved ${t.class_move > 0 ? 'up' : 'down'} from ${esc(classLabel(p.class))}` : ''}</div>
     <div class="stat-row"><span class="stat-label">Preseason rating</span><span class="stat-value">${t.rating.toFixed(3)} (#${t.rank_overall} overall, #${t.rank_class ?? '—'} in class)</span></div>
+    ${t.new_program ? `<div class="stat-row"><span class="stat-label">${esc(preseasonData.previous_season)}</span><span class="stat-value">Not rated (new program or no GHSA results): starts in the lower part of its class</span></div>` : `
     <div class="stat-row"><span class="stat-label">${esc(preseasonData.previous_season)} final rating</span><span class="stat-value">${p.rating != null ? p.rating.toFixed(3) : '—'} (#${p.rank_overall ?? '—'})</span></div>
-    <div class="stat-row"><span class="stat-label">${esc(preseasonData.previous_season)} record</span><span class="stat-value">${esc(p.record || '—')}${p.region_record ? ` (region ${esc(p.region_record)})` : ''}</span></div>
+    <div class="stat-row"><span class="stat-label">${esc(preseasonData.previous_season)} record</span><span class="stat-value">${esc(p.record || '—')}${p.region_record ? ` (region ${esc(p.region_record)})` : ''}</span></div>`}
     ${o ? `<h4>Region odds</h4>
       <div class="stat-row"><span class="stat-label">Expected region record</span><span class="stat-value">${o.exp_wins.toFixed(1)}–${o.exp_losses.toFixed(1)}</span></div>
       ${placeRows}` : ''}
