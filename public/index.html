@@ -174,6 +174,14 @@
 .ps-places{display:inline-flex;height:10px;width:80px;border-radius:2px;overflow:hidden;vertical-align:middle;background:var(--border)}
 .ps-places>span{display:block;height:100%}
 .ps-tag{font-size:10px;color:var(--warn);margin-left:4px}
+/* ── PSR bubble ── */
+.bub-cut td{padding:3px 10px!important;font-size:10px!important;color:var(--warn);border-top:1px dashed var(--warn);border-bottom:1px dashed var(--warn);text-transform:uppercase;letter-spacing:.04em}
+.bub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:12px}
+@media(max-width:700px){.bub-grid{grid-template-columns:1fr}}
+.bub-grid table{width:100%}
+.bub-grid .ps-region{overflow-x:auto}
+.bub-foot{padding:6px 12px;color:var(--muted);font-size:11px;border-top:1px solid var(--border)}
+.bub-up{color:var(--accent2)}.bub-dn{color:var(--warn)}
 </style>
 </head>
 <body>
@@ -209,6 +217,7 @@
     <div class="ps-toggle">
       <button id="ps-view-rank" class="bracket-tab-btn active" onclick="setPsView('rank')">Rankings</button>
       <button id="ps-view-region" class="bracket-tab-btn" onclick="setPsView('region')">Region odds</button>
+      <button id="ps-view-bubble" class="bracket-tab-btn" onclick="setPsView('bubble')" style="display:none">PSR bubble</button>
     </div>
     <input type="search" id="ps-search" placeholder="Search teams…" oninput="renderPreseason()">
   </div>
@@ -265,9 +274,16 @@
 
 <!-- ===================== ODDS ===================== -->
 <div id="tab-odds" class="tab">
-  <div class="bracket-tabs" id="odds-nav"></div>
+  <div class="controls" style="margin-bottom:0">
+    <div class="bracket-tabs" id="odds-nav" style="margin:0"></div>
+    <div class="ps-toggle" id="odds-view" style="display:none">
+      <button id="odds-view-table" class="bracket-tab-btn active" onclick="setOddsView('table')">Odds</button>
+      <button id="odds-view-bubble" class="bracket-tab-btn" onclick="setOddsView('bubble')">PSR bubble</button>
+    </div>
+  </div>
   <div class="bk-meta" id="odds-note"></div>
-  <div class="tbl-wrap">
+  <div id="odds-bubble"></div>
+  <div class="tbl-wrap" id="odds-table-wrap">
     <table class="odds-table">
       <thead id="odds-head">
         <tr>
@@ -384,7 +400,9 @@
     <p style="margin-top:6px"><strong>Playoff odds</strong> simulate the rest of the season: unplayed region games
     (assumed once or twice per pair until schedules are posted), region standings with the GHSA tiebreakers,
     PSR, seeding and the bracket. Until GHSA posts the bracket, the Brackets tab shows the field <em>if the season
-    ended today</em>.</p>
+    ended today</em>. The <strong>PSR bubble</strong> view lists, for each class, the teams between 5% and 95% to make
+    the field, ordered by projected end-of-season PSR, against the projected cut line: the PSR of the last team in
+    (seed 32), the median over the simulations.</p>
   </div>
 
   <div class="method-section">
@@ -905,6 +923,9 @@ function renderBrackets() {
 // ============================================================
 function renderOdds() {
   if (playoffData) return renderPlayoffOdds();
+  document.getElementById('odds-view').style.display = 'none';
+  document.getElementById('odds-bubble').style.display = 'none';
+  document.getElementById('odds-table-wrap').style.display = '';
   if (!oddsData) return;
   const brackets = currentOddsBracket ? oddsData.filter(b => b.bracket === currentOddsBracket) : oddsData;
 
@@ -974,7 +995,24 @@ function renderOdds() {
 // Season playoff odds (2026-27 format): simulate the rest of the season,
 // region champions, PSR at-large bids and seeding, then the bracket.
 let poSort = 'champ';
+let oddsView = 'table';
+function setOddsView(v) {
+  oddsView = v;
+  ['table', 'bubble'].forEach(k => document.getElementById('odds-view-' + k).classList.toggle('active', v === k));
+  renderOdds();
+}
+
 function renderPlayoffOdds() {
+  document.getElementById('odds-view').style.display = '';
+  const bubbleEl = document.getElementById('odds-bubble');
+  document.getElementById('odds-table-wrap').style.display = oddsView === 'bubble' ? 'none' : '';
+  bubbleEl.style.display = oddsView === 'bubble' ? '' : 'none';
+  if (oddsView === 'bubble') {
+    const entries = playoffData.teams.filter(t => !currentOddsBracket || t.bracket === currentOddsBracket)
+      .map(t => ({ team_id: t.team_id, name: t.name, region: t.region, bracket: t.bracket, po: t,
+                   psr_now: t.psr_now, contests: t.contests }));
+    bubbleEl.innerHTML = bubbleHtml(entries, playoffData.brackets || {}, playoffData.min_contests, 'openTeamPanel');
+  }
   const rows = playoffData.teams
     .filter(t => !currentOddsBracket || t.bracket === currentOddsBracket)
     .map(t => ({ ...t, region_title: t.p_region_champion, playoffs: t.p_playoffs, home: t.p_home,
@@ -1149,6 +1187,8 @@ async function loadPreseason() {
     b.onclick = () => { psClass = c; nav.querySelectorAll('button').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderPreseason(); };
     nav.appendChild(b);
   });
+  document.getElementById('ps-view-bubble').style.display = preseasonData.playoffs ? '' : 'none';
+  if (psView === 'bubble' && !preseasonData.playoffs) psView = 'rank';
   renderPreseason();
   // Before the season's own ratings exist, the preseason is the front page.
   if (!ratingsData || ratingsData.season !== preseasonData.season) showTab('preseason');
@@ -1161,9 +1201,71 @@ function classLabel(c) {
 
 function setPsView(v) {
   psView = v;
-  document.getElementById('ps-view-rank').classList.toggle('active', v === 'rank');
-  document.getElementById('ps-view-region').classList.toggle('active', v === 'region');
+  ['rank', 'region', 'bubble'].forEach(k =>
+    document.getElementById('ps-view-' + k).classList.toggle('active', v === k));
   renderPreseason();
+}
+
+// PSR bubble: for each bracket, the teams whose place in the 32-team field is
+// in doubt (5–95% to make it; up to 10 each side of the line), ordered by
+// projected season-end PSR, with the
+// projected cut line (PSR of the last team in, median over simulations).
+// entries: [{team_id, name, region, bracket, po: playoff odds, psr_now?, contests?}]
+function bubbleHtml(entries, brackets, minContests, onClick) {
+  const keys = [...new Set(entries.map(e => e.bracket))].sort((a, b) => classOrderIndex(a) - classOrderIndex(b));
+  const inSeason = entries.some(e => e.contests);
+  const cards = keys.map(k => {
+    const info = brackets[k] || {};
+    const ts = entries.filter(e => e.bracket === k && e.po);
+    const head = `<h4>${esc(classLabel(k))}<small>${info.n_teams ?? ts.length} teams</small></h4>`;
+    if ((info.n_teams ?? ts.length) <= 32) {
+      return `<div class="ps-region">${head}<div class="bub-foot" style="border:0">No bubble: the bracket has room for every team${minContests ? ` that plays ${minContests} games` : ''}.</div></div>`;
+    }
+    const cut = info.median_cut_psr;
+    const near = ts.filter(e => e.po.p_playoffs >= 0.05 && e.po.p_playoffs <= 0.95)
+      .sort((a, b) => b.po.mean_psr - a.po.mean_psr);
+    // the 10 nearest the line on each side
+    const above = near.filter(e => cut == null || e.po.mean_psr >= cut);
+    const below = near.filter(e => cut != null && e.po.mean_psr < cut);
+    const bub = [...above.slice(-BUBBLE_EACH_SIDE), ...below.slice(0, BUBBLE_EACH_SIDE)];
+    const hidden_above = above.length - Math.min(above.length, BUBBLE_EACH_SIDE);
+    const hidden_below = below.length - Math.min(below.length, BUBBLE_EACH_SIDE);
+    const safe = ts.filter(e => e.po.p_playoffs > 0.95).length;
+    const out = ts.filter(e => e.po.p_playoffs < 0.05).length;
+    let crossed = cut == null;
+    const rows = bub.map(e => {
+      let line = '';
+      if (!crossed && e.po.mean_psr < cut) {
+        crossed = true;
+        line = `<tr class="bub-cut"><td colspan="${inSeason ? 6 : 5}">projected cut · PSR ${cut.toFixed(3)}</td></tr>`;
+      }
+      const d = cut == null ? null : e.po.mean_psr - cut;
+      return line + `<tr onclick="${onClick}(${e.team_id})" style="cursor:pointer">
+        <td>${esc(e.name)} <span style="color:var(--muted);font-size:11px">${esc(shortRegion(e.region))}</span></td>
+        ${inSeason ? `<td class="ps-pct" style="font-weight:400">${e.contests ? e.psr_now.toFixed(3) : '—'}</td>` : ''}
+        <td class="ps-pct" style="font-weight:400">${e.po.mean_psr.toFixed(3)}</td>
+        <td class="ps-pct ${d == null ? '' : d >= 0 ? 'bub-up' : 'bub-dn'}" style="font-weight:400">${d == null ? '—' : (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(3)}</td>
+        <td class="ps-pct" style="font-weight:400">${pct(e.po.p_region_champion)}</td>
+        <td class="ps-pct">${pct(e.po.p_playoffs)}</td></tr>`;
+    }).join('') + (!crossed && bub.length
+      ? `<tr class="bub-cut"><td colspan="${inSeason ? 6 : 5}">projected cut · PSR ${cut.toFixed(3)}</td></tr>` : '');
+    const range = info.cut_psr_p10 != null ? ` The cut falls between ${info.cut_psr_p10.toFixed(3)} and ${info.cut_psr_p90.toFixed(3)} in 80% of simulations.` : '';
+    return `<div class="ps-region">${head}
+      ${bub.length ? `<table><thead><tr><th>Team</th>${inSeason ? '<th title="PSR from games played so far">PSR now</th>' : ''}
+        <th title="Average projected PSR at the end of the regular season">Proj. PSR</th>
+        <th title="Projected PSR minus the projected cut line">vs cut</th>
+        <th title="Win the region: automatic bid">Region</th><th title="Make the 32-team field">Playoffs</th></tr></thead>
+        <tbody>${rows}</tbody></table>` : '<div class="bub-foot" style="border:0">No team is between 5% and 95% to make the field.</div>'}
+      <div class="bub-foot">Not shown: ${safe + hidden_above} ${safe + hidden_above === 1 ? 'team' : 'teams'} further above the line${hidden_above ? ` (${hidden_above} still under 95%)` : ''}, ${out + hidden_below} below${hidden_below ? ` (${hidden_below} still over 5%)` : ''}.${range}</div></div>`;
+  });
+  return `<div class="bub-grid">${cards.join('')}</div>`;
+}
+
+const BUBBLE_EACH_SIDE = 10;
+function shortRegion(r) {
+  if (!r) return '';
+  const i = r.indexOf('-');
+  return i < 0 ? r : r.slice(0, i + 1) + classLabel(r.slice(i + 1));
 }
 
 function pct(p, digits = 0) {
@@ -1187,6 +1289,12 @@ function renderPreseason() {
   const body = document.getElementById('ps-body');
   if (!teams.length) { body.innerHTML = '<div class="loading">No teams match.</div>'; return; }
   const maxR = Math.max(...preseasonData.teams.map(t => t.rating));
+  if (psView === 'bubble' && preseasonData.playoffs) {
+    const entries = teams.filter(t => t.playoff_odds).map(t => ({ team_id: t.team_id, name: t.name, region: t.region,
+      bracket: t.playoff_odds.bracket, po: t.playoff_odds }));
+    body.innerHTML = bubbleHtml(entries, preseasonData.playoffs.brackets || {}, preseasonData.playoffs.min_contests, 'openPreseasonPanel');
+    return;
+  }
   if (psView === 'rank') {
     const hasPo = teams.some(t => t.playoff_odds);
     const rows = teams.map(t => {

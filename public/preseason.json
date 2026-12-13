@@ -1,7 +1,7 @@
 {
  "season": "2026-27",
  "previous_season": "2025-26",
- "built_at": "2026-12-12T23:57:52+00:00",
+ "built_at": "2026-12-13T00:00:30+00:00",
  "carryover": 0.6,
  "calibration": [
   {
@@ -673,35 +673,51 @@
   "brackets": {
    "AAAAAA": {
     "n_teams": 64,
-    "median_cut_psr": 0.5
+    "median_cut_psr": 0.5,
+    "cut_psr_p10": 0.5,
+    "cut_psr_p90": 0.5
    },
    "AAAAA": {
     "n_teams": 61,
-    "median_cut_psr": 0.5
+    "median_cut_psr": 0.5,
+    "cut_psr_p10": 0.475,
+    "cut_psr_p90": 0.5
    },
    "Private": {
     "n_teams": 31,
-    "median_cut_psr": 0.3639
+    "median_cut_psr": 0.3639,
+    "cut_psr_p10": 0.325,
+    "cut_psr_p90": 0.3639
    },
    "AAAAAAA": {
     "n_teams": 50,
-    "median_cut_psr": 0.465
+    "median_cut_psr": 0.465,
+    "cut_psr_p10": 0.4417,
+    "cut_psr_p90": 0.5
    },
    "AAA": {
     "n_teams": 53,
-    "median_cut_psr": 0.465
+    "median_cut_psr": 0.465,
+    "cut_psr_p10": 0.4562,
+    "cut_psr_p90": 0.475
    },
    "AAAA": {
     "n_teams": 57,
-    "median_cut_psr": 0.475
+    "median_cut_psr": 0.475,
+    "cut_psr_p10": 0.465,
+    "cut_psr_p90": 0.5
    },
    "AA": {
     "n_teams": 46,
-    "median_cut_psr": 0.4417
+    "median_cut_psr": 0.4417,
+    "cut_psr_p10": 0.4028,
+    "cut_psr_p90": 0.4417
    },
    "A": {
     "n_teams": 27,
-    "median_cut_psr": 0.325
+    "median_cut_psr": 0.325,
+    "cut_psr_p10": 0.325,
+    "cut_psr_p90": 0.325
    }
   }
  },

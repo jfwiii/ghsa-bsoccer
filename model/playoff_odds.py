@@ -270,7 +270,10 @@ def simulate_season(model: dict,
         }
     out_brackets = {
         key: {"n_teams": len(ts),
-              "median_cut_psr": round(float(np.median(cut_psr[key])), 4) if cut_psr[key] else None}
+              # PSR of the last team in (seed 32) — the at-large cut line
+              "median_cut_psr": round(float(np.median(cut_psr[key])), 4) if cut_psr[key] else None,
+              "cut_psr_p10": round(float(np.quantile(cut_psr[key], 0.1)), 4) if cut_psr[key] else None,
+              "cut_psr_p90": round(float(np.quantile(cut_psr[key], 0.9)), 4) if cut_psr[key] else None}
         for key, ts in brackets.items()
     }
     return {"n_simulations": n_sims, "teams": out_teams, "brackets": out_brackets}
