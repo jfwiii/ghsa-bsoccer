@@ -125,3 +125,45 @@ def test_current_field_seeds_leaders():
     field = playoff_odds.current_field(teams, regions, played)["AA"]
     assert set(field) == set(teams)
     assert field[1] <= 2 and field[5] <= 2
+
+
+def _tied_values(psr_vals, wp, wins_vs, games_vs):
+    n = len(psr_vals)
+    return {"psr": np.array(psr_vals, float), "wp": np.array(wp, float),
+            "owp": np.zeros(n), "oowp": np.zeros(n),
+            "wins_vs": np.array(wins_vs, float), "games_vs": np.array(games_vs, float)}
+
+
+def test_head_to_head_breaks_a_psr_tie_before_wp():
+    # teams 1 and 2 tie on PSR (to 5 dp); 1 has the better WP but 2 beat 1
+    v = _tied_values([0.600001, 0.600002, 0.7], [0.8, 0.6, 0.5],
+                     [[0, 0, 0], [1, 0, 0], [0, 0, 0]], [[0, 1, 0], [1, 0, 0], [0, 0, 0]])
+    idx = {1: 0, 2: 1, 3: 2}
+    assert psr.rank_order([1, 2, 3], v, idx) == [3, 2, 1]
+    # without a meeting, WP decides
+    v["games_vs"][:] = 0; v["wins_vs"][:] = 0
+    assert psr.rank_order([1, 2, 3], v, idx) == [3, 1, 2]
+
+
+def test_head_to_head_among_three_needs_every_pair_to_have_met():
+    # 3 beat 1 and 2; 1 beat 2: head-to-head order 3, 1, 2 (WP says 2, 1, 3)
+    wins = [[0, 1, 0], [0, 0, 0], [1, 1, 0]]
+    games = [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
+    v = _tied_values([0.5, 0.5, 0.5], [0.6, 0.7, 0.5], wins, games)
+    idx = {1: 0, 2: 1, 3: 2}
+    assert psr.rank_order([1, 2, 3], v, idx) == [3, 1, 2]
+    v["games_vs"][0, 1] = v["games_vs"][1, 0] = 0      # 1 and 2 never met
+    v["wins_vs"][0, 1] = 0
+    assert psr.rank_order([1, 2, 3], v, idx) == [2, 1, 3]
+
+
+def test_level_finals_are_listed():
+    import pandas as pd
+    import scripts.run_full_pipeline as rfp
+    games = pd.DataFrame({"date": pd.to_datetime(["2027-02-10", "2027-02-11", "2027-02-12"]),
+                          "home_team_id": [1, 2, 1], "away_team_id": [2, 3, 3],
+                          "home_goals": [0, 2, 1], "away_goals": [0, 1, 1],
+                          "went_to_shootout": [False, False, True]})
+    teams = pd.DataFrame({"team_id": [1, 2, 3], "name": ["Alpha", "Beta", "Gamma"]})
+    assert rfp.level_finals(games, teams) == ["2027-02-10 Alpha 0-0 Beta",
+                                              "2027-02-12 Alpha 1-1 Gamma (shootout, winner missing)"]

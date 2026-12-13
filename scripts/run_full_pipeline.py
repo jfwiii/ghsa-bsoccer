@@ -352,6 +352,38 @@ def load_season_prior(label: str) -> dict | None:
     return None
 
 
+def level_finals(games_df: pd.DataFrame, teams_df: pd.DataFrame) -> list[str]:
+    """
+    Games recorded level. From 2026-27 every game is played to a result
+    (overtime, then penalty kicks), so a level final is a forfeit, a shootout
+    entered without its winner, a game against an out-of-state team that
+    allowed a draw, or a called game. (A shootout winner is credited one goal,
+    so a level shootout game means the winner wasn't recorded.) PSR treats a level game between two GHSA
+    teams as a loss for both and against a non-GHSA team as no contest.
+    """
+    if games_df.empty:
+        return []
+    names = dict(zip(teams_df["team_id"].astype(int), teams_df["name"])) if "name" in teams_df else {}
+    level = games_df[games_df["home_goals"].notna() & (games_df["home_goals"] == games_df["away_goals"])]
+    out = []
+    for g in level.itertuples():
+        def nm(tid, raw):
+            return names.get(int(tid)) if pd.notna(tid) and int(tid) in names else (raw or f"team {tid}")
+        flag = getattr(g, "went_to_shootout", None)
+        so = " (shootout, winner missing)" if flag is not None and not pd.isna(flag) and bool(flag) else ""
+        out.append(f"{pd.Timestamp(g.date).date()} {nm(g.home_team_id, getattr(g, 'home_name_raw', None))} "
+                   f"{int(g.home_goals)}-{int(g.away_goals)} {nm(g.away_team_id, getattr(g, 'away_name_raw', None))}{so}")
+    return out
+
+
+def warn_level_finals(games_df: pd.DataFrame, teams_df: pd.DataFrame) -> None:
+    level = level_finals(games_df, teams_df)
+    if level:
+        log.warning("%d game(s) recorded level, though 2026-27 games are played to a result "
+                    "(PSR counts a level game between GHSA teams as a loss for both): %s",
+                    len(level), "; ".join(level))
+
+
 def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
                       team_regions: dict[int, str], enrichment_coverage: dict,
                       brackets: list[dict] | None, args,
@@ -359,6 +391,8 @@ def model_and_publish(teams_df: pd.DataFrame, games_df: pd.DataFrame,
                       season: str | None = None, roll: bool = True,
                       schedule: "ghsa_schedule.Schedule | None" = None) -> None:
     """M4–M6: fit models, evaluate, write public/ratings.json and bracket odds."""
+    if playoff_odds_module.uses_psr_format(season or archive_module.season_label()):
+        warn_level_finals(games_df, teams_df)
     # -----------------------------------------------------------------------
     # M4: Massey warm start
     # -----------------------------------------------------------------------

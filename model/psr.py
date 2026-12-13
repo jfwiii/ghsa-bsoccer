@@ -20,8 +20,10 @@ PSR (Constitution, Appendix PSR, 2026-28):
     left out.
   - OOWP: the average, per game, of each opponent's OWP (rounded to 5
     decimals; the team itself included).
-  - Ties on PSR: head-to-head, WP, OWP, OOWP, coin toss. Head-to-head is
-    skipped here; exact PSR ties are very rare.
+  - Ties on PSR (to GHSA's 5 decimals): head-to-head, WP, OWP, OOWP, coin
+    toss. Head-to-head between two teams is their results against each
+    other; among three or more it is each team's win % in games within the
+    group, used only when every pair has met (else it falls to WP).
 
 Checked against GHSA's final 2026 football PSR table (401 teams, from the
 season schedule CSV): WP, OWP and OOWP match to all 5 decimals for every
@@ -145,7 +147,8 @@ class PSRTable:
         oowp = np.divide(games_vs @ _round5(owp), ghsa_games, out=np.zeros(n), where=ghsa_games > 0)
         psr = 0.35 * wp + 0.35 * owp + 0.30 * oowp
         return {"wp": wp, "owp": owp, "oowp": oowp, "psr": psr,
-                "contests": played, "wins": ghsa_wins + counted}
+                "contests": played, "wins": ghsa_wins + counted,
+                "wins_vs": wins_vs, "games_vs": games_vs}
 
 
 def _round5(x: np.ndarray) -> np.ndarray:
@@ -173,15 +176,42 @@ def psr_table(teams: Sequence[int], games,
 
 def rank_order(team_ids: Sequence[int], values: dict[str, np.ndarray],
                index: dict[int, int], rng: Optional[np.random.Generator] = None) -> list[int]:
-    """Team ids best-first by PSR, then WP, OWP, OOWP, then a coin toss."""
+    """
+    Team ids best-first by PSR (5 decimals, as GHSA publishes it), ties broken
+    by head-to-head, then WP, OWP, OOWP, then a coin toss.
+    """
     ids = list(team_ids)
     if not ids:
         return []
     ii = np.array([index[t] for t in ids])
     coin = rng.random(len(ids)) if rng is not None else np.arange(len(ids), dtype=float)
-    keys = (coin, -values["oowp"][ii], -values["owp"][ii], -values["wp"][ii],
-            -np.round(values["psr"][ii], 10))
-    return [ids[k] for k in np.lexsort(keys)]
+    psr5 = _round5(values["psr"][ii])
+    keys = (coin, -values["oowp"][ii], -values["owp"][ii], -values["wp"][ii], -psr5)
+    order = [int(k) for k in np.lexsort(keys)]
+    if "wins_vs" not in values:
+        return [ids[k] for k in order]
+    out: list[int] = []
+    start = 0
+    while start < len(order):
+        end = start + 1
+        while end < len(order) and psr5[order[end]] == psr5[order[start]]:
+            end += 1
+        group = [ids[k] for k in order[start:end]]
+        out += _head_to_head(group, values, index) if len(group) > 1 else group
+        start = end
+    return out
+
+
+def _head_to_head(group: list[int], values: dict, index: dict[int, int]) -> list[int]:
+    """Reorder teams tied on PSR by head-to-head; `group` is in fallback order."""
+    ii = np.array([index[t] for t in group])
+    w = values["wins_vs"][np.ix_(ii, ii)]
+    g = values["games_vs"][np.ix_(ii, ii)]
+    off = ~np.eye(len(group), dtype=bool)
+    if not (g[off] > 0).all():
+        return group                            # not everyone has met: skip to WP
+    pct = w.sum(1) / g.sum(1)
+    return [group[k] for k in sorted(range(len(group)), key=lambda k: -pct[k])]  # stable
 
 
 # ---------------------------------------------------------------------------
